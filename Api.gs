@@ -15,7 +15,7 @@ const BOLEH = [
   // Pin.gs
   'catatPin',
   // Game.gs
-  'profilSaya', 'profilKelas', 'simpanKulit', 'beli', 'pakaiBarang', 'klaimNilai', 'beliMakan', 'makanMakanan',
+  'profilSaya', 'profilKelas', 'simpanKulit', 'setGender', 'beli', 'pakaiBarang', 'klaimNilai', 'beliMakan', 'makanMakanan',
   'kantinSinkron', 'catatMasak', 'ackSoal', 'ackStatus', 'jawabPanjang', 'jawabanLengkap', 'kirimChatPanjang',
   // Fitur.gs
   'catatGame', 'prestasiSaya', 'peringkat', 'reaksiKirim', 'reaksiStatus', 'reaksiReset',
