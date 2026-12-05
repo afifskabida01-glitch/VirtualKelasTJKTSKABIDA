@@ -12,14 +12,53 @@ const RIWAYAT_MAKS = 15;
 // warna aksesori (nama -> kode warna)
 const WARNA = {
   merah: '#e53935', biru: '#1e88e5', hijau: '#43a047', kuning: '#fdd835', hitam: '#212121',
-  putih: '#f5f5f5', ungu: '#8e44ad', emas: '#d4af37', perak: '#b0bec5', pink: '#ec407a'
+  putih: '#f5f5f5', ungu: '#8e44ad', emas: '#d4af37', perak: '#b0bec5', pink: '#ec407a',
+  cokelat: '#6d4c41', pirang: '#e6c35c', abu: '#9e9e9e', navy: '#1a237e', oranye: '#fb8c00'
 };
-// h = harga (Rp) termasuk warna pertama (w[0]); cw = tambahan harga per warna lain; t = tempat pakai (topi / mata)
+// tempat pakai (slot) yang boleh dipasang di avatar
+const SLOT_ = ['topi', 'mata', 'rambut', 'atasan', 'jaket', 'gaun', 'sepatu', 'syal'];
+const WNAT = ['hitam', 'cokelat', 'pirang', 'merah', 'biru', 'ungu', 'pink'];   // pilihan warna rambut
+// h = harga (Rp) termasuk warna pertama (w[0]); cw = tambahan harga per warna lain; t = tempat pakai (slot)
+// g = khusus gender ('L' laki-laki, 'P' perempuan); tanpa g = untuk semua
 const TOKO = {
+  // topi
   topi:           { n: 'Topi',           h: 15000, cw: 3000,  t: 'topi', w: ['merah', 'biru', 'hijau', 'kuning', 'hitam', 'putih', 'ungu'] },
   mahkota:        { n: 'Mahkota',        h: 60000, cw: 10000, t: 'topi', w: ['emas', 'perak', 'pink'] },
+  peci:           { n: 'Peci',           h: 20000, cw: 3000,  t: 'topi', g: 'L', w: ['hitam', 'putih', 'merah'] },
+  pita:           { n: 'Pita Rambut',    h: 10000, cw: 2000,  t: 'topi', g: 'P', w: ['merah', 'pink', 'putih', 'biru', 'kuning'] },
+  // kacamata
   kacamata_hitam: { n: 'Kacamata Hitam', h: 20000, cw: 4000,  t: 'mata', w: ['hitam', 'biru', 'merah', 'hijau'] },
-  kacamata_bulat: { n: 'Kacamata Bulat', h: 15000, cw: 3000,  t: 'mata', w: ['hitam', 'emas', 'merah', 'biru'] }
+  kacamata_bulat: { n: 'Kacamata Bulat', h: 15000, cw: 3000,  t: 'mata', w: ['hitam', 'emas', 'merah', 'biru'] },
+  // salon pria
+  h_cepak:        { n: 'Cepak',               h: 12000, cw: 3000, t: 'rambut', g: 'L', w: WNAT },
+  h_rapi:         { n: 'Rapi Belah Samping',  h: 15000, cw: 3000, t: 'rambut', g: 'L', w: WNAT },
+  h_jambul:       { n: 'Jambul',              h: 18000, cw: 3000, t: 'rambut', g: 'L', w: WNAT },
+  h_keriting:     { n: 'Keriting',            h: 18000, cw: 3000, t: 'rambut', g: 'L', w: WNAT },
+  h_gondrong:     { n: 'Gondrong',            h: 22000, cw: 3000, t: 'rambut', g: 'L', w: WNAT },
+  // salon wanita
+  h_bob:          { n: 'Bob',                 h: 15000, cw: 3000, t: 'rambut', g: 'P', w: WNAT },
+  h_kuncir:       { n: 'Kuncir Kuda',         h: 15000, cw: 3000, t: 'rambut', g: 'P', w: WNAT },
+  h_kepang:       { n: 'Kepang Dua',          h: 20000, cw: 3000, t: 'rambut', g: 'P', w: WNAT },
+  h_cepol:        { n: 'Cepol',               h: 18000, cw: 3000, t: 'rambut', g: 'P', w: WNAT },
+  h_poni:         { n: 'Poni Panjang',        h: 22000, cw: 3000, t: 'rambut', g: 'P', w: WNAT },
+  // baju
+  a_kemeja:       { n: 'Kemeja',         h: 25000, cw: 4000,  t: 'atasan', w: ['putih', 'biru', 'hijau', 'merah', 'kuning', 'hitam'] },
+  a_garis:        { n: 'Kaos Garis',     h: 20000, cw: 3000,  t: 'atasan', w: ['merah', 'biru', 'hijau', 'hitam', 'ungu'] },
+  a_batik:        { n: 'Batik',          h: 30000, cw: 4000,  t: 'atasan', w: ['cokelat', 'biru', 'hijau', 'merah', 'ungu'] },
+  // jaket
+  j_jaket:        { n: 'Jaket',          h: 40000, cw: 5000,  t: 'jaket', w: ['hitam', 'biru', 'merah', 'hijau', 'abu', 'navy'] },
+  j_hoodie:       { n: 'Hoodie',         h: 45000, cw: 5000,  t: 'jaket', w: ['abu', 'hitam', 'pink', 'biru', 'hijau', 'kuning'] },
+  j_blazer:       { n: 'Blazer',         h: 50000, cw: 6000,  t: 'jaket', w: ['hitam', 'navy', 'abu', 'merah'] },
+  // gaun
+  g_gaun:         { n: 'Gaun',           h: 60000, cw: 8000,  t: 'gaun', g: 'P', w: ['merah', 'biru', 'pink', 'ungu', 'hijau', 'hitam', 'putih'] },
+  g_pesta:        { n: 'Gaun Pesta',     h: 90000, cw: 10000, t: 'gaun', g: 'P', w: ['emas', 'merah', 'ungu', 'navy', 'hitam'] },
+  // sepatu
+  s_kets:         { n: 'Sepatu Kets',    h: 30000, cw: 4000,  t: 'sepatu', w: ['putih', 'hitam', 'merah', 'biru', 'pink'] },
+  s_pantofel:     { n: 'Pantofel',       h: 35000, cw: 4000,  t: 'sepatu', g: 'L', w: ['hitam', 'cokelat'] },
+  s_hak:          { n: 'Sepatu Hak',     h: 40000, cw: 5000,  t: 'sepatu', g: 'P', w: ['hitam', 'merah', 'pink', 'putih', 'emas'] },
+  s_sandal:       { n: 'Sandal',         h: 12000, cw: 3000,  t: 'sepatu', w: ['cokelat', 'hitam', 'biru', 'pink'] },
+  // syal
+  y_syal:         { n: 'Syal',           h: 15000, cw: 3000,  t: 'syal', w: ['merah', 'biru', 'hijau', 'kuning', 'ungu', 'pink'] }
 };
 // menu kantin Bu Siti (harga Rp)
 const KANTIN = {
@@ -34,7 +73,7 @@ const KANTIN = {
   air:       { n: 'Air Mineral', e: '💧', h: 2000 }
 };
 
-const PROFIL_HEAD = ['id', 'nama', 'kulit', 'saldo_rp', 'barang', 'pakai', 'poin', 'riwayat', 'masak', 'prestasi'];
+const PROFIL_HEAD = ['id', 'nama', 'kulit', 'saldo_rp', 'barang', 'pakai', 'poin', 'riwayat', 'masak', 'prestasi', 'gender'];
 
 function parseJ_(t, d) { try { const x = JSON.parse(t); return x === null || x === undefined ? d : x; } catch (e) { return d; } }
 function profSheet_() {
@@ -47,6 +86,7 @@ function profSheet_() {
     if (n > 0) { s.getRange(2, 4, n, 1).setValue(0); s.getRange(2, 5, n, 2).setValue('{}'); }
   }
   if (String(s.getRange(1, 10).getValue()) !== 'prestasi') s.getRange(1, 10).setValue('prestasi');
+  if (String(s.getRange(1, 11).getValue()) !== 'gender') s.getRange(1, 11).setValue('gender');
   return s;
 }
 function profBaris_(baris, r) {
@@ -54,29 +94,29 @@ function profBaris_(baris, r) {
   if (!barang || typeof barang !== 'object' || Array.isArray(barang)) barang = {};
   let pakai = parseJ_(r[5], {});
   if (!pakai || typeof pakai !== 'object' || Array.isArray(pakai)) pakai = {};
-  ['topi', 'mata'].forEach(j => { if (pakai[j] && typeof pakai[j] !== 'object') delete pakai[j]; });
+  SLOT_.forEach(j => { if (pakai[j] && typeof pakai[j] !== 'object') delete pakai[j]; });
   let riw = parseJ_(r[7], []);
   if (!Array.isArray(riw)) riw = [];
   let pres = parseJ_(r[9], {});
   if (!pres || typeof pres !== 'object' || Array.isArray(pres)) pres = {};
-  return { baris: baris, kulit: r[2] || '', saldo: Number(r[3]) || 0, barang: barang, pakai: pakai, poin: Number(r[6]) || 0, riwayat: riw, masak: Number(r[8]) || 0, pres: pres };
+  return { baris: baris, kulit: r[2] || '', saldo: Number(r[3]) || 0, barang: barang, pakai: pakai, poin: Number(r[6]) || 0, riwayat: riw, masak: Number(r[8]) || 0, pres: pres, gender: (r[10] === 'L' || r[10] === 'P') ? r[10] : '' };
 }
 function profMuat_(m) {
   const s = profSheet_(), v = s.getDataRange().getValues();
   for (let i = 1; i < v.length; i++) if (v[i][0] === m.id) return profBaris_(i + 1, v[i]);
-  const baru = [m.id, m.name, '', 0, '{}', '{}', 0, '[]', 0, '{}'];
+  const baru = [m.id, m.name, '', 0, '{}', '{}', 0, '[]', 0, '{}', ''];
   s.appendRow(baru);
   return profBaris_(s.getLastRow(), baru);
 }
 function profTulis_(p) {
-  profSheet_().getRange(p.baris, 3, 1, 8).setValues([[p.kulit, p.saldo, JSON.stringify(p.barang), JSON.stringify(p.pakai), p.poin, JSON.stringify(p.riwayat), p.masak, JSON.stringify(p.pres || {})]]);
-  cache().remove('pk2');
+  profSheet_().getRange(p.baris, 3, 1, 9).setValues([[p.kulit, p.saldo, JSON.stringify(p.barang), JSON.stringify(p.pakai), p.poin, JSON.stringify(p.riwayat), p.masak, JSON.stringify(p.pres || {}), p.gender || '']]);
+  cache().remove('pk3');
 }
 function riwayat_(p, tanda, teks, jumlah) {
   p.riwayat.push({ k: tanda, t: String(teks).slice(0, 30), n: jumlah, w: Date.now() });
   if (p.riwayat.length > RIWAYAT_MAKS) p.riwayat = p.riwayat.slice(-RIWAYAT_MAKS);
 }
-function profOut_(p) { return { kulit: p.kulit, saldo: p.saldo, barang: p.barang, pakai: p.pakai, poin: p.poin, riwayat: p.riwayat, masak: p.masak, pres: p.pres || {} }; }
+function profOut_(p) { return { kulit: p.kulit, saldo: p.saldo, barang: p.barang, pakai: p.pakai, poin: p.poin, riwayat: p.riwayat, masak: p.masak, pres: p.pres || {}, gender: p.gender || '' }; }
 
 // data milik sendiri
 function profilSaya(token) {
@@ -88,21 +128,41 @@ function profilSaya(token) {
   return o;
 }
 
-// tampilan semua orang: warna kulit dan aksesori yang dipakai (tanpa uang)
+// tampilan semua orang: warna kulit, gender, dan semua aksesori yang dipakai (tanpa uang)
 function profilKelas(token) {
   need(token);
-  let r = jget('pk2', null);
+  let r = jget('pk3', null);
   if (!r) {
     r = {};
     const v = profSheet_().getDataRange().getValues();
     for (let i = 1; i < v.length; i++) {
-      const pk = parseJ_(v[i][5], {});
-      const t = pk && pk.topi && pk.topi.i ? pk.topi : '', mt = pk && pk.mata && pk.mata.i ? pk.mata : '';
-      if (v[i][2] || t || mt) r[v[i][0]] = { k: v[i][2] || '', t: t, m: mt };
+      const pk = parseJ_(v[i][5], {}), p = {};
+      SLOT_.forEach(j => { if (pk && pk[j] && pk[j].i) p[j] = pk[j]; });
+      const gd = (v[i][10] === 'L' || v[i][10] === 'P') ? v[i][10] : '';
+      if (v[i][2] || gd || Object.keys(p).length) r[v[i][0]] = { k: v[i][2] || '', g: gd, p: p };
     }
-    cache().put('pk2', JSON.stringify(r), 30);
+    cache().put('pk3', JSON.stringify(r), 30);
   }
   return r;
+}
+
+// gender hanya boleh dipilih SEKALI (permanen)
+function setGender(token, gd) {
+  const m = need(token, 'siswa');
+  if (gd !== 'L' && gd !== 'P') throw new Error('Pilihan gender salah');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const p = profMuat_(m);
+    if (p.gender) throw new Error('Gender sudah dipilih dan tidak bisa diubah lagi');
+    p.gender = gd;
+    profTulis_(p);
+    return profOut_(p);
+  } finally { lock.releaseLock(); }
+}
+function cekGender_(p, b) {
+  if (!b.g || p.gender === b.g) return;
+  throw new Error(p.gender ? 'Barang ini khusus ' + (b.g === 'L' ? 'laki-laki' : 'perempuan') : 'Pilih gender dulu di panel Avatar');
 }
 
 function simpanKulit(token, warna) {
@@ -127,6 +187,7 @@ function beli(token, item, warna) {
   lock.waitLock(10000);
   try {
     const p = profMuat_(m), punya = p.barang[item] || [];
+    cekGender_(p, b);
     if (punya.indexOf(warna) >= 0) throw new Error('Warna ini sudah kamu punya');
     const harga = punya.length ? b.cw : b.h + (warna === b.w[0] ? 0 : b.cw);
     if (p.saldo < harga) throw new Error('Saldo wallet belum cukup');
@@ -143,7 +204,7 @@ function beli(token, item, warna) {
 // pasang atau lepas aksesori (item kosong = lepas jenis tersebut)
 function pakaiBarang(token, jenis, item, warna) {
   const m = need(token, 'siswa');
-  if (jenis !== 'topi' && jenis !== 'mata') throw new Error('Jenis salah');
+  if (SLOT_.indexOf(jenis) < 0) throw new Error('Jenis salah');
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -151,6 +212,7 @@ function pakaiBarang(token, jenis, item, warna) {
     if (item) {
       const b = TOKO[item];
       if (!b || b.t !== jenis) throw new Error('Jenis barang salah');
+      cekGender_(p, b);
       if ((p.barang[item] || []).indexOf(warna) < 0) throw new Error('Warna ini belum kamu beli');
       p.pakai[jenis] = { i: item, c: warna };
     } else delete p.pakai[jenis];
