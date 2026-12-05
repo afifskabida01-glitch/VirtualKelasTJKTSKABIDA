@@ -459,7 +459,7 @@ S.forEach(s=>{s.st=null;s.hand=false;s.walk=false;s.off=false;s.kick=false;s.cur
 store(null);PK={};PROF={kulit:"",saldo:0,barang:{},pakai:{},poin:0,riwayat:[],masak:0};GSK="";GT="";GM2="";FOOD={};TSEL={};tutupKantin();paintGuru();TOKEN="";ROLE=null;ME=null;ST={};seenSt="";JW=[];SOAL=null;SV=-1;ED=null;mine=null;KICKED=false;TANYA=[];tqSig="";PANT={};ONL=[];KICKS=[];SEL=-1;RUN=null;NILAI=null;warn=null;bypass=false;wasFull=false;lockKey="";curSid=-1;rosterV=-1;wasRun=false;lastView="";busy=false;phase=0;LUAR="";jwSig="";syncing=false;
 me.walk=false;T.x=400;T.y=135;T.a=Math.PI/2;Tt.x=400;Tt.y=135;LOC="kelas";PASS=null;WCS=null;WCQ=[];WCM={};camManual=false;OFFS=0;wcSig="";LUARF=false;setFloor(0);
 document.body.classList.remove("guru");$("#top").classList.remove("t","s","g");E("qside").style.display="none";E("qtitle").textContent="Atur soal";E("qbody").innerHTML="";E("qfoot").innerHTML="";
-$("#panel").style.display="";$("#panel").innerHTML="";E("who").textContent="";tutupJawab();tutupRekap();KZ=null;KZG=null;RX="";RXS={};E("net").textContent="";clearTimeout(SYNC_T);SYNC_ERR=0;
+$("#panel").style.display="";$("#panel").innerHTML="";E("who").textContent="";tutupJawab();tutupRekap();tutupGender();KZ=null;KZG=null;RX="";RXS={};E("net").textContent="";clearTimeout(SYNC_T);SYNC_ERR=0;
 ["endbtn","lo","kuncibtn","gamebtn","rekapbtn","mutebtn","ctrl","flr"].forEach(id=>{E(id).style.display="none"});E("endbtn").textContent="Akhiri kelas";
 ["lock","kick"].forEach(id=>{E(id).style.display="none"});
 ["pant","tq","wcb","sbox","feed","pin"].forEach(id=>{E(id).innerHTML=""});
@@ -489,7 +489,7 @@ const p=m==="masuk"?gs("masuk",v("nama"),v("pw")):gs("daftar",v("nama"),v("kelas
 p.then(r=>{TOKEN=r.token;store(TOKEN);(/^\d{4}$/.test(pv)?gt("catatPin",pv).catch(()=>{}):Promise.resolve()).then(boot)}).catch(e=>E("rm").textContent=e.message)}}
 // ---- roster dan sinkronisasi ----
 let rosterV=-1;
-function applyRoster(r){S.forEach((s,i)=>{const x=r[i];if(x){s.n=x.name;s.id=x.id||"";s.kelas=x.kelas||"";s.asrama=x.asrama||"";s.empty=false;s.baju=x.baju||BAJU_P[hs(s.id)%BAJU_P.length];s.celana=x.celana||CELANA_P[hs(s.id+"c")%CELANA_P.length];s.skin=skinOf(s.id);s.topi=(PK[s.id]||{}).t||"";s.mata=(PK[s.id]||{}).m||"";s.hair=HAIRS[hs(s.id+"h")%HAIRS.length]}else{s.empty=true;s.id="";s.n="";s.st=null;s.hand=false;s.walk=false}
+function applyRoster(r){S.forEach((s,i)=>{const x=r[i];if(x){s.n=x.name;s.id=x.id||"";s.kelas=x.kelas||"";s.asrama=x.asrama||"";s.empty=false;s.baju=x.baju||BAJU_P[hs(s.id)%BAJU_P.length];s.celana=x.celana||CELANA_P[hs(s.id+"c")%CELANA_P.length];s.skin=skinOf(s.id);setLook(s)}else{s.empty=true;s.id="";s.n="";s.st=null;s.hand=false;s.walk=false}
 const t=lbl(s);E("s"+i).querySelector(".nm").textContent=t;E("w"+i).querySelector(".nm").textContent=t;if(!s.empty)paintS(s);drawS(s)});
 mine=ME&&ME.role==="siswa"?S.find(s=>s.id===ME.id)||null:null;if(phase===1&&ROLE==="guru")render1();renderRoster();kunciUI()}
 const myPos=()=>ROLE==="guru"?{x:T.x,y:T.y,s:0}:(me.walk?{x:me.x,y:me.y,s:0}:{x:0,y:0,s:1});
@@ -606,12 +606,12 @@ E("qbody").innerHTML=(ED.length?"":'<p class="mut" style="margin:0">Belum ada so
 <textarea class="qq" ${EI} rows="3" maxlength="1000" placeholder="Pertanyaan (maks. 1.000 huruf)">${esc(q.q)}</textarea>
 ${q.tipe==="pg"?[0,1,2,3].map(k=>`<label style="display:flex;gap:6px;align-items:center"><input type="radio" name="qa${i}" class="qa" value="${k}" ${q.a===k?"checked":""}><input class="qo" ${EI} maxlength="200" placeholder="Pilihan ${"ABCD"[k]}" value="${esc(q.o[k]||"")}"></label>`).join(""):""}
 <label class="mut" style="font-size:13px">Poin <input class="qp" type="number" min="1" max="100" value="${q.poin||10}" style="width:64px;padding:3px 6px"></label></div>`).join("");
-E("qfoot").innerHTML=`<div class="row" style="margin:0 0 6px"><button onclick="grab();addQ('pg')">+ Pilihan ganda</button><button onclick="grab();addQ('tulis')">+ Tertulis</button><button onclick="saveEd()">Simpan</button></div><label class="mut" style="display:block;font-size:12px;margin:0 0 4px">Kurs uang: 1 poin = Rp <input id="kurs" type="number" min="0" max="100000" step="50" value="${ST.kurs===0?0:(ST.kurs||500)}" style="width:84px;padding:3px 6px" onchange="setKurs(this.value)"></label><label class="mut" style="display:block;font-size:12px;margin:0 0 4px"><input type="checkbox" id="ujc" ${UJP.on?"checked":""}> 📝 Mode ujian (mandiri, soal diacak) · <input id="ujm" type="number" min="1" max="240" value="${UJP.menit}" style="width:56px;padding:3px 6px"> menit</label>${kapasitasNote()}<p id="em" class="mut" style="margin:0 0 6px;min-height:16px"></p><button class="pri" style="width:100%" onclick="mulaiSoal()" ${run?"":"disabled"}>▶ Mulai soal (${ED.length})</button>${run?"":'<p class="mut" style="margin:6px 0 0;font-size:12px">Mulai kelas dulu untuk memberikan soal.</p>'}`}
+E("qfoot").innerHTML=`<div class="row" style="margin:0 0 6px"><button onclick="grab();addQ('pg')">+ Pilihan ganda</button><button onclick="grab();addQ('tulis')">+ Tertulis</button><button onclick="saveEd()">Simpan</button></div><label class="mut" style="display:block;font-size:12px;margin:0 0 4px">Kurs uang: 1 poin = Rp <input id="kurs" type="number" min="0" max="100000" step="50" value="${ST.kurs===0?0:(ST.kurs||500)}" style="width:84px;padding:3px 6px" onchange="setKurs(this.value)"></label><div style="border:2px solid ${UJP.on?"var(--acc)":"var(--line)"};border-radius:10px;padding:6px 8px;margin:0 0 6px"><label style="display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="ujc" ${UJP.on?"checked":""} onchange="ujToggle(this.checked)"><b>📝 Mode ujian mandiri</b></label><div class="mut" style="font-size:12px;margin:2px 0">${UJP.on?"AKTIF: murid mengerjakan sendiri dan pindah soal sendiri (tombol Berikutnya). Soal dan pilihan diacak.":"Nonaktif: Bapak yang menggerakkan soal satu per satu."}</div>${UJP.on?`<label class="mut" style="font-size:12px">Waktu <input id="ujm" type="number" min="1" max="240" value="${UJP.menit}" style="width:60px;padding:3px 6px" onchange="UJP.menit=Math.max(1,Math.min(240,Math.round(+this.value||30)))"> menit</label>`:""}</div>${kapasitasNote()}<p id="em" class="mut" style="margin:0 0 6px;min-height:16px"></p><button class="pri" style="width:100%" onclick="mulaiSoal()" ${run?"":"disabled"}>▶ Mulai ${UJP.on?"ujian mandiri":"soal"} (${ED.length})</button>${run?"":'<p class="mut" style="margin:6px 0 0;font-size:12px">Mulai kelas dulu untuk memberikan soal.</p>'}`}
 async function saveEd(){grab();const say=t=>{if(E("em"))E("em").textContent=t};
 if(ED.some(q=>!q.q.trim())){say("Setiap soal harus ada pertanyaannya.");return false}
 if(ED.some(q=>q.tipe==="pg"&&q.o.some(o=>!o.trim()))){say("Soal pilihan ganda harus punya 4 pilihan.");return false}
 try{await gt("simpanSoal",JSON.stringify(ED));SOAL=JSON.parse(JSON.stringify(ED));SV=Date.now();await push({sv:SV});say("Tersimpan ✓");return true}catch(e){say(e.message);return false}}
-async function mulaiSoal(){const ujOn=!!(E("ujc")&&E("ujc").checked),ujMenit=Math.max(1,Math.min(240,Math.round(+(E("ujm")||{}).value||30)));UJP={on:ujOn,menit:ujMenit};if(!(await saveEd()))return;if(!SOAL.length){E("em").textContent="Belum ada soal.";return}
+async function mulaiSoal(){const ujOn=!!UJP.on,ujMenit=Math.max(1,Math.min(240,Math.round(+UJP.menit||30)));if(!(await saveEd()))return;if(!SOAL.length){E("em").textContent="Belum ada soal.";return}
 JW=[];const ok=await push({fase:3,q:0,rd:(ST.rd||0)+1,ujian:ujOn?{dur:ujMenit,t0:nowS()}:null});view();cap(ok?"Soal dimulai. Siswa menjawab di layar masing-masing.":"Soal dimulai di layarmu, tetapi GAGAL terkirim ke siswa. Klik Sinkronkan ulang.")}
 function hitung(id){const jw=JW.filter(x=>x.id===id);let skor=0,belum=0;jw.forEach(x=>{if(x.skor==null)belum++;else skor+=x.skor});const maks=SOAL.reduce((a,q)=>a+(q.poin||10),0);return{skor,maks,nilai:maks?Math.round(skor/maks*100):0,n:jw.length,belum}}
 function tabelSkor(){return`<table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="mut"><td>Nama</td><td>Jawab</td><td>Skor</td><td>Nilai</td><td>Rp</td></tr>${real().map(s=>{const h=hitung(s.id);return`<tr><td>${esc(s.n)}</td><td>${h.n}/${SOAL.length}</td><td>${h.skor}/${h.maks}${h.belum?" ⚠":""}</td><td><b>${h.nilai}</b></td><td>${rp(h.skor*(ST.kurs===0?0:(ST.kurs||500)))}</td></tr>`}).join("")}</table>`}
@@ -743,16 +743,60 @@ function deskTeardown(){gameStop();showDesk(false);APPS.forEach(k=>{WIN[k].open=
 const put=(id,h)=>h.p.insertBefore(E(id),h.n);put("qside",HOME.q);put("side",HOME.s);put("pin",HOME.pin);E("dwqb").innerHTML="";E("dguru").innerHTML="";E("pin").classList.remove("open");
 $("#top").classList.remove("s","g");E("lapbtn").style.display="none";E("rside").style.display="none";autoKey="";Object.keys(LAPS).forEach(k=>LAPS[k].classList.remove("nt"))}
 // ---- avatar siswa di sisi kanan + ganti warna pakaian ----
+// ---- gender: boleh dipilih sekali saja (permanen) ----
+const GENDER_NM={L:"Laki-laki",P:"Perempuan"};
+function genderHTML(){if(!mine)return"";if(mine.gen)return `<div style="font-size:12px;margin:2px 0 6px"><b>${mine.gen==="L"?"♂":"♀"} ${GENDER_NM[mine.gen]}</b> 🔒 <span class="mut">permanen</span></div>`;
+return `<div class="row" style="margin:2px 0;gap:4px"><button style="padding:2px 8px;font-size:12px" onclick="genderAsk('L')">♂ Laki-laki</button><button style="padding:2px 8px;font-size:12px" onclick="genderAsk('P')">♀ Perempuan</button></div><div class="mut" style="font-size:10.5px;margin-bottom:6px">Pilih sekali, tidak bisa diubah.</div>`}
+function tutupGender(){const m=E("gdm");if(m)m.remove()}
+function genderAsk(g){tutupGender();const m=document.createElement("div");m.id="gdm";m.style.cssText="position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px";
+m.innerHTML=`<div style="background:#fff;color:#1b2430;border-radius:12px;max-width:380px;width:100%;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5);text-align:center"><div style="font-size:42px">${g==="L"?"👦":"👧"}</div><h3 style="margin:6px 0">Pilih ${GENDER_NM[g]}?</h3><p style="margin:6px 0;color:#b00020"><b>Peringatan:</b> pilihan gender bersifat <b>PERMANEN</b> dan tidak bisa diubah lagi.</p><p style="margin:6px 0;font-size:13px;color:#5b6672">Gender menentukan model rambut dan pakaian khusus yang bisa kamu beli di Toko.</p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button onclick="tutupGender()" style="background:#fff;color:#1b2430;border:1px solid #cfd6dd;border-radius:8px;padding:7px 16px;cursor:pointer">Batal</button><button id="gdy" onclick="genderYa('${g}')" style="background:#b00020;color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font-weight:700">Ya, saya yakin</button></div><p id="gdm2" style="margin:8px 0 0;font-size:12px;color:#b00020"></p></div>`;
+document.body.appendChild(m)}
+function genderYa(g){const b=E("gdy");if(b)b.disabled=true;gt("setGender",g).then(p=>{terapProf(p);tutupGender();cap("Gender dipilih: "+GENDER_NM[g]+" (permanen).")}).catch(e=>{const t=E("gdm2");if(t)t.textContent=e.message;if(b)b.disabled=false;loadProf()})}
+
 const BAJU_P=["#e53935","#fb8c00","#fdd835","#43a047","#00acc1","#1e88e5","#5e35b1","#d81b60","#8d6e63","#546e7a","#ffffff","#212121"],CELANA_P=["#263238","#37474f","#1a237e","#4e342e","#6d4c41","#455a64","#33691e","#b71c1c","#bdbdbd","#000000"];
 const SKINS=["#f3d2b3","#e8b88f","#cf9566","#a56b44","#7a4a2e"],HAIRS=["#1c1410","#2a1e17","#3b2a1d","#5a3b22","#14110f"];
 const hs=id=>{let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
-function paintS(x){[E("s"+x.i),E("w"+x.i)].forEach((r,k)=>{r.querySelectorAll(".shoulder").forEach(e=>{e.style.fill=x.baju||""});r.querySelectorAll(".head").forEach(e=>{e.style.fill=x.skin||""});r.querySelectorAll(".hair").forEach(e=>{e.style.fill=x.hair||""});const a=r.querySelector(".acc");if(a)a.innerHTML=k?accTop(x.topi,0,0,8):accTop(x.topi,sx(x),D[x.d].y+54,8)})}
-function avatarSVG(baju,celana,skin,hair,w,topi,mata){const edge=baju==="#ffffff"?"#c9ced4":"rgba(0,0,0,.18)";
-return `<svg viewBox="0 0 60 112" width="${w}" height="${Math.round(w*112/60)}" role="img"><ellipse cx="30" cy="108" rx="17" ry="3" fill="rgba(0,0,0,.16)"/><rect x="19" y="68" width="9" height="34" rx="4" fill="${celana}"/><rect x="32" y="68" width="9" height="34" rx="4" fill="${celana}"/><rect x="17" y="99" width="12" height="7" rx="3" fill="#2b2b2b"/><rect x="31" y="99" width="12" height="7" rx="3" fill="#2b2b2b"/><rect x="6" y="42" width="10" height="26" rx="5" fill="${baju}" stroke="${edge}" transform="rotate(8 11 44)"/><rect x="44" y="42" width="10" height="26" rx="5" fill="${baju}" stroke="${edge}" transform="rotate(-8 49 44)"/><circle cx="9" cy="69" r="4.5" fill="${skin}"/><circle cx="51" cy="69" r="4.5" fill="${skin}"/><rect x="16" y="40" width="28" height="34" rx="9" fill="${baju}" stroke="${edge}"/><rect x="26" y="34" width="8" height="9" fill="${skin}"/><circle cx="30" cy="22" r="15" fill="${skin}"/><path d="M15 21a15 15 0 0 1 30 0c-4-6-9-8-15-8s-11 2-15 8z" fill="${hair}"/><circle cx="25" cy="24" r="1.8" fill="#222"/><circle cx="35" cy="24" r="1.8" fill="#222"/><path d="M25 30q5 4 10 0" stroke="#7a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>${accFront(topi,mata)}</svg>`}
+const tdBaju=x=>{const p=x.pk||{},W=t=>t&&t.i&&WARNA[t.c];return W(p.jaket)||W(p.gaun)||W(p.atasan)||x.baju};
+const topX=(x,cx,cy,r)=>tdHair(hairStyle(x.pk,x.gen),x.hair,cx,cy)+accTop((x.pk||{}).topi,cx,cy,r);
+function paintS(x){[E("s"+x.i),E("w"+x.i)].forEach((r,k)=>{r.querySelectorAll(".shoulder").forEach(e=>{e.style.fill=tdBaju(x)||""});r.querySelectorAll(".head").forEach(e=>{e.style.fill=x.skin||""});r.querySelectorAll(".hair").forEach(e=>{e.style.fill=x.hair||""});const a=r.querySelector(".acc");if(a)a.innerHTML=k?topX(x,0,0,8):topX(x,sx(x),D[x.d].y+54,8)})}
+function shoeSVG(it,skin){if(!it)return `<rect x="17" y="99" width="12" height="7" rx="3" fill="#2b2b2b"/><rect x="31" y="99" width="12" height="7" rx="3" fill="#2b2b2b"/>`;
+const c=WARNA[it.c]||"#999";let a;
+if(it.i==="s_kets")a=`<rect x="16.5" y="97.5" width="13" height="9" rx="3.5" fill="${c}" stroke="rgba(0,0,0,.3)"/><rect x="16.5" y="104.2" width="13" height="2.6" rx="1.3" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".5"/><path d="M20 100.5h6M20.5 102.5h5" stroke="rgba(255,255,255,.8)" stroke-width=".9"/>`;
+else if(it.i==="s_pantofel")a=`<path d="M17 98h11.5l2 5.5q.6 3.2-2.5 3.2H17z" fill="${c}" stroke="rgba(0,0,0,.35)"/><path d="M19 100h6" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>`;
+else if(it.i==="s_hak")a=`<path d="M17.5 98h10l1 5.5q0 3-3 3h-8z" fill="${c}" stroke="rgba(0,0,0,.3)"/><rect x="19" y="106" width="2.4" height="4" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width=".6"/>`;
+else if(it.i==="s_sandal")a=`<rect x="17" y="99.5" width="12" height="6" rx="3" fill="${skin}"/><rect x="16.5" y="104.5" width="13" height="2.6" rx="1.3" fill="${c}"/><path d="M19 99.5l4.5 5M27.5 99.5l-4.5 5" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
+else a=`<rect x="17" y="99" width="12" height="7" rx="3" fill="#2b2b2b"/>`;
+return a+`<g transform="translate(14 0)">${a}</g>`}
+function atasanSVG(a){if(!a)return"";
+if(a.i==="a_kemeja")return `<path d="M23.5 40.5L30 49.5L36.5 40.5L33.5 38L30 42.5L26.5 38z" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".7"/><path d="M30 49.5V73" stroke="rgba(0,0,0,.28)" stroke-width=".8"/>`+[55,61,67].map(y=>`<circle cx="30" cy="${y}" r=".9" fill="rgba(0,0,0,.4)"/>`).join("");
+if(a.i==="a_garis")return [50,56,62].map(y=>`<rect x="16.4" y="${y}" width="27.2" height="2.6" fill="rgba(255,255,255,.6)"/>`).join("")+`<rect x="19" y="68" width="22" height="2.4" fill="rgba(255,255,255,.6)"/>`;
+if(a.i==="a_batik")return [[22,52],[30,52],[38,52],[26,59],[34,59],[22,66],[30,66],[38,66]].map(p=>`<path d="M${p[0]} ${p[1]-2.4}l2.4 2.4-2.4 2.4-2.4-2.4z" fill="rgba(255,255,255,.55)"/>`).join("");
+return""}
+function jaketSVG(i,c,shirt,ed){const body=`<rect x="16" y="40" width="28" height="34" rx="9" fill="${c}" stroke="${ed}"/>`;
+if(i==="j_hoodie")return body+`<path d="M19 41.5Q30 30 41 41.5Q37 47.5 30 47.5Q23 47.5 19 41.5z" fill="${c}" stroke="${ed}"/><path d="M27.5 47.5v9M32.5 47.5v9" stroke="#fff" stroke-width="1"/><path d="M21 63h18l1.5 8h-21z" fill="rgba(0,0,0,.14)"/>`;
+if(i==="j_blazer")return body+`<path d="M24 40L30 59L36 40z" fill="${shirt}"/><path d="M23.5 40L29 58M36.5 40L31 58" stroke="rgba(0,0,0,.4)" stroke-width="1" fill="none"/><circle cx="30" cy="62" r="1" fill="rgba(0,0,0,.45)"/><circle cx="30" cy="68" r="1" fill="rgba(0,0,0,.45)"/>`;
+return body+`<path d="M30 41V74" stroke="rgba(0,0,0,.4)" stroke-width="1"/><path d="M22 64h5M33 64h5" stroke="rgba(0,0,0,.25)" stroke-width="1"/><path d="M24 40.5L30 44L36 40.5" fill="none" stroke="rgba(0,0,0,.3)"/>`}
+function gaunSVG(i,c,ed){return `<path d="M17 41Q30 37 43 41L44 63L53 93Q30 99 7 93L16 63Z" fill="${c}" stroke="${ed}"/>`+(i==="g_pesta"?`<path d="M16 63H44" stroke="#d4af37" stroke-width="3"/><path d="M17 82Q30 86 43 82M13 90Q30 95 47 90" stroke="rgba(255,255,255,.4)" fill="none"/>`+[[22,73],[36,77],[28,88],[40,86],[19,86]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1" fill="#fff6c8"/>`).join(""):`<rect x="16" y="62" width="28" height="3" fill="rgba(255,255,255,.45)"/>`)}
+const syalSVG=c=>`<rect x="21" y="37" width="18" height="6" rx="3" fill="${c}" stroke="rgba(0,0,0,.25)"/><rect x="34.5" y="39" width="5.5" height="15" rx="2.5" fill="${c}" stroke="rgba(0,0,0,.25)"/>`;
+// pk = pakaian yang dipakai ({slot:{i,c}}), gen = "L" / "P" / ""
+function avatarSVG(baju,celana,skin,hair,w,pk,gen){pk=pk||{};
+const f=j=>pk[j]&&pk[j].i?pk[j]:null,W=t=>(t&&WARNA[t.c])||"#999",ed=c=>/^#(fff|ffffff|f5f5f5)$/i.test(c)?"#c9ced4":"rgba(0,0,0,.2)";
+const at=f("atasan"),jk=f("jaket"),gn=f("gaun"),sp=f("sepatu"),sy=f("syal"),hr=f("rambut");
+const shirt=at?W(at):baju,jc=jk?W(jk):"",gc=gn?W(gn):"",armC=jk?jc:(gn?gc:shirt);
+const hc=(hr&&WARNA[hr.c])||hair,H=hairSVG(hairStyle(pk,gen),hc),legC=gn?skin:celana;
+let o=`<svg viewBox="0 0 60 112" width="${w}" height="${Math.round(w*112/60)}" role="img"><ellipse cx="30" cy="108" rx="17" ry="3" fill="rgba(0,0,0,.16)"/><rect x="19" y="68" width="9" height="34" rx="4" fill="${legC}"/><rect x="32" y="68" width="9" height="34" rx="4" fill="${legC}"/>`;
+o+=shoeSVG(sp,skin)+H.b;
+o+=`<rect x="6" y="42" width="10" height="26" rx="5" fill="${armC}" stroke="${ed(armC)}" transform="rotate(8 11 44)"/><rect x="44" y="42" width="10" height="26" rx="5" fill="${armC}" stroke="${ed(armC)}" transform="rotate(-8 49 44)"/><circle cx="9" cy="69" r="4.5" fill="${skin}"/><circle cx="51" cy="69" r="4.5" fill="${skin}"/>`;
+o+=`<rect x="16" y="40" width="28" height="34" rx="9" fill="${shirt}" stroke="${ed(shirt)}"/><rect x="26" y="34" width="8" height="9" fill="${skin}"/>`+atasanSVG(at);
+if(gn)o+=gaunSVG(gn.i,gc,ed(gc));
+if(jk)o+=jaketSVG(jk.i,jc,shirt,ed(jc));
+o+=`<circle cx="30" cy="22" r="15" fill="${skin}"/>`+H.f+`<circle cx="25" cy="24" r="1.8" fill="#222"/><circle cx="35" cy="24" r="1.8" fill="#222"/>`+(gen==="P"?`<path d="M22.6 22.8l-1.8-1.2M37.4 22.8l1.8-1.2" stroke="#222" stroke-width="1.1" stroke-linecap="round"/>`:"")+`<path d="M25 30q5 4 10 0" stroke="#7a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+if(sy)o+=syalSVG(W(sy));
+return o+accFront(f("topi"),f("mata"))+`</svg>`}
 const swatches=(list,cur,fn)=>list.map(c=>`<button class="sw${c===cur?" on":""}" style="background:${c}" title="${c}" onclick="${fn}('${c}')"></button>`).join("");
 function renderRoster(){const rl=E("rlist");if(!rl)return;const L=real();E("rcount").textContent=L.length?"("+L.length+")":"";
-rl.innerHTML=`<div class="rc"><div class="av">${avatarSVG("#0a8f7a","#263238",GSK||"#e8b88f","#2a1e17",52,GT,GM2)}</div><div class="rt"><b>Pak Afif Jauhar</b><span>Guru</span><span>TJKT</span></div></div>`+L.map(x=>`<div class="rc${x===mine?" me":""}"><div class="av">${avatarSVG(x.baju,x.celana,x.skin,x.hair,52,x.topi,x.mata)}</div><div class="rt"><b>${esc(x.n)}</b><span>${esc(x.kelas)}</span><span>${esc(x.asrama)}</span></div></div>`).join("");
-const rm=E("rme");if(!rm)return;if(mine&&ROLE==="siswa"){rm.style.display="";rm.innerHTML=`${walletHTML()}<div class="rmt"><div>${avatarSVG(mine.baju,mine.celana,mine.skin,mine.hair,66,mine.topi,mine.mata)}</div><div class="rmc"><b>Avatarmu</b><div class="mut">Warna baju</div><div class="sws">${swatches(BAJU_P,mine.baju,"setBaju")}</div><div class="mut">Warna celana</div><div class="sws">${swatches(CELANA_P,mine.celana,"setCelana")}</div><div class="mut">Warna kulit</div><div class="sws">${swatches(SKINS,mine.skin,"setKulit")}</div>${WM?`<div style="color:var(--bad)">${esc(WM)}</div>`:""}</div></div>`}else if(ROLE==="guru"){rm.style.display="";rm.innerHTML=`<div class="rmt"><div>${avatarSVG("#0a8f7a","#263238",GSK||"#e8b88f","#2a1e17",66,GT,GM2)}</div><div class="rmc"><b>Avatar Pak Afif</b><div class="mut">Warna kulit</div><div class="sws">${swatches(SKINS,GSK||"#e8b88f","setKulit")}</div>${WM?`<div style="color:var(--bad)">${esc(WM)}</div>`:""}</div></div>`}else{rm.style.display="none";rm.innerHTML=""}}
+rl.innerHTML=`<div class="rc"><div class="av">${avatarSVG("#0a8f7a","#263238",GSK||"#e8b88f","#2a1e17",52,{topi:GT,mata:GM2},"L")}</div><div class="rt"><b>Pak Afif Jauhar</b><span>Guru</span><span>TJKT</span></div></div>`+L.map(x=>`<div class="rc${x===mine?" me":""}"><div class="av">${avatarSVG(x.baju,x.celana,x.skin,x.hair,52,x.pk,x.gen)}</div><div class="rt"><b>${esc(x.n)}</b><span>${esc(x.kelas)}</span><span>${esc(x.asrama)}</span></div></div>`).join("");
+const rm=E("rme");if(!rm)return;if(mine&&ROLE==="siswa"){rm.style.display="";rm.innerHTML=`${walletHTML()}<div class="rmt"><div>${avatarSVG(mine.baju,mine.celana,mine.skin,mine.hair,66,mine.pk,mine.gen)}</div><div class="rmc"><b>Avatarmu</b><div class="mut">Warna baju</div><div class="sws">${swatches(BAJU_P,mine.baju,"setBaju")}</div><div class="mut">Warna celana</div><div class="sws">${swatches(CELANA_P,mine.celana,"setCelana")}</div><div class="mut">Warna kulit</div><div class="sws">${swatches(SKINS,mine.skin,"setKulit")}</div><div class="mut">Gender</div>${genderHTML()}${WM?`<div style="color:var(--bad)">${esc(WM)}</div>`:""}</div></div>`}else if(ROLE==="guru"){rm.style.display="";rm.innerHTML=`<div class="rmt"><div>${avatarSVG("#0a8f7a","#263238",GSK||"#e8b88f","#2a1e17",66,{topi:GT,mata:GM2},"L")}</div><div class="rmc"><b>Avatar Pak Afif</b><div class="mut">Warna kulit</div><div class="sws">${swatches(SKINS,GSK||"#e8b88f","setKulit")}</div>${WM?`<div style="color:var(--bad)">${esc(WM)}</div>`:""}</div></div>`}else{rm.style.display="none";rm.innerHTML=""}}
 // ---- fitur kelas: reaksi paham, kuis kilat, bonus, prestasi, materi, rekap ----
 let MISI_D=[],LEN_D={},RX="",RXV,RXS={},RXT=0,KZ=null,KZG=null,KZT=0,MT=[];
 const tglHariIni=()=>new Date(nowS()).toLocaleDateString("sv-SE",{timeZone:"Asia/Jakarta"});
@@ -829,6 +873,7 @@ function ujAcak(n,rng){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const
 function qRunUjian(){E("qtitle").textContent="Mode ujian";
 E("qbody").innerHTML=`<p style="margin:0 0 6px">📝 <b>Ujian mandiri</b>: ${SOAL.length} soal, urutan soal dan pilihan diacak untuk tiap siswa.</p><div class="row" style="margin:0"><b id="ujt" style="font-size:22px"></b><span class="mut">sisa waktu</span></div><div id="ak" class="mut" style="font-size:12px;margin:6px 0 0"></div><h3 style="margin:10px 0 4px;font-size:14px">Progres siswa</h3><div id="sk"></div>`;
 E("qfoot").innerHTML=`<div class="row" style="margin:0"><button style="width:100%" onclick="ujTambah()">+ Tambah waktu 5 menit</button></div><div class="row" style="margin:6px 0 0"><button style="width:100%" onclick="selesaiSoal()">■ Selesai &amp; tampilkan nilai</button></div>`;renderSkor();ujTick()}
+function ujToggle(v){UJP.on=!!v;grab();drawEd()}
 function ujTambah(){const u=ST.ujian;if(!u)return;push({ujian:Object.assign({},u,{dur:u.dur+5})});cap("Waktu ujian ditambah 5 menit.")}
 function ujTick(){const e=E("ujt");if(!e||!ST.ujian)return;const ms=ST.ujian.t0+ST.ujian.dur*60000-nowS();e.textContent=ms>0?fmt(ms):"Waktu habis";e.style.color=ms<60000?"var(--bad)":""}
 function stuUjian(){setPhase(3);
@@ -839,14 +884,21 @@ if(!UJ||UJ.key!==key||UJ.n!==SOAL.length){const rng=ujRng(hs(ME.id+":"+key));UJ=
 gt("ujianStatus").then(l=>{l.forEach(n=>{UJ.done[n]=1});ujDraw()}).catch(()=>{})}
 ujDraw();autoQ(key+":3")}
 function ujDraw(){if(!UJ||phase!==3||!ST.ujian||!SOAL)return;const u=ST.ujian,ms=u.t0+u.dur*60000-nowS(),habis=ms<=0;UJ.habis=habis;
-const idx=UJ.order[UJ.cur],q=SOAL[idx],n=Object.keys(UJ.done).length;
+const idx=UJ.order[UJ.cur],q=SOAL[idx],n=Object.keys(UJ.done).length,sisa=UJ.n-n,last=UJ.cur>=UJ.n-1;
 const nav=UJ.order.map((no,i)=>`<button class="ujn${i===UJ.cur?" cur":""}${UJ.done[no]?" ok":""}" onclick="ujGo(${i})">${i+1}</button>`).join("");
-const body=habis?`<h2>⏰ Waktu habis</h2><p>Terima kasih. Tunggu Pak Afif menampilkan nilai.</p>`:`<div style="margin:6px 0;white-space:pre-wrap;word-break:break-word"><b>${UJ.cur+1}. ${esc(q.q)}</b> </div>`+(UJ.done[idx]?`<p style="color:var(--ok)">✔ Jawaban soal ini sudah terkirim.</p>`:(q.tipe==="pg"?UJ.opt[idx].map((oi,k)=>`<button class="opt" onclick="ujJawab(${idx},${oi})">${"ABCD"[k]}. ${esc(q.o[oi])}</button>`).join(""):`<textarea id="ta" rows="8" maxlength="20000" placeholder="Tulis jawabanmu..." style="width:100%;padding:6px;margin:2px 0;resize:vertical" oninput="ujDraf(${idx},this)">${esc(DRAFT["u"+UJ.key+":"+idx]||"")}</textarea><div id="tac" class="mut" style="font-size:12px;text-align:right"></div><button class="pri" onclick="ujKirimTulis(${idx})">Kirim jawaban</button>`));
-qpanel(`<div class="row" style="margin:0 0 2px"><b>📝 Ujian</b><span style="margin-left:auto"><b id="ujs">${habis?"0:00":fmt(ms)}</b> · ${n}/${SOAL.length} terjawab</span></div><div class="ujnav">${nav}</div>${body}<p id="fb" style="margin:6px 0 0">${esc(UJ.msg||"")}</p><div class="row"><button onclick="ujGo(UJ.cur-1)" ${UJ.cur===0?"disabled":""}>◀ Sebelumnya</button><button onclick="ujGo(UJ.cur+1)" ${UJ.cur>=SOAL.length-1?"disabled":""}>Berikutnya ▶</button></div>`);tCount()}
-function ujGo(i){if(!UJ||i<0||i>=UJ.n)return;UJ.cur=i;UJ.msg="";ujDraw()}
+let body;
+if(habis)body=`<h2>⏰ Waktu habis</h2><p>Terima kasih. Tunggu Pak Afif menampilkan nilai.</p>`;
+else if(UJ.fin)body=`<h2>✅ Ujian selesai</h2><p>Kamu menjawab <b>${n}</b> dari <b>${UJ.n}</b> soal.${sisa?` Masih ada <b>${sisa}</b> soal belum dijawab.`:""}</p><p class="mut">Tunggu Pak Afif menampilkan nilai.</p><button onclick="UJ.fin=false;ujDraw()">◀ Kembali ke soal</button>`;
+else body=`<div style="margin:6px 0;white-space:pre-wrap;word-break:break-word"><b>${UJ.cur+1}. ${esc(q.q)}</b> </div>`+(UJ.done[idx]?`<p style="color:var(--ok)">✔ Jawaban soal ini sudah terkirim.</p>`:(q.tipe==="pg"?UJ.opt[idx].map((oi,k)=>`<button class="opt" onclick="ujJawab(${idx},${oi})">${"ABCD"[k]}. ${esc(q.o[oi])}</button>`).join(""):`<textarea id="ta" rows="8" maxlength="20000" placeholder="Tulis jawabanmu..." style="width:100%;padding:6px;margin:2px 0;resize:vertical" oninput="ujDraf(${idx},this)">${esc(DRAFT["u"+UJ.key+":"+idx]||"")}</textarea><div id="tac" class="mut" style="font-size:12px;text-align:right"></div><button class="pri" onclick="ujKirimTulis(${idx})">Kirim jawaban</button>`));
+const kontrol=(habis||UJ.fin)?"":`<div class="row"><button onclick="ujGo(UJ.cur-1)" ${UJ.cur===0?"disabled":""}>◀ Sebelumnya</button><button class="pri" onclick="ujGo(UJ.cur+1)" ${last?"disabled":""}>Berikutnya ▶</button><button style="margin-left:auto" onclick="ujSelesai()">✔ Selesai ujian</button></div>`;
+qpanel(`<div class="row" style="margin:0 0 2px"><b>📝 Ujian</b><span style="margin-left:auto"><b id="ujs">${habis?"0:00":fmt(ms)}</b> · ${n}/${UJ.n} terjawab</span></div><div class="ujnav">${nav}</div>${body}<p id="fb" style="margin:6px 0 0">${esc(UJ.msg||"")}</p>${kontrol}`);tCount()}
+function ujGo(i){if(!UJ||i<0||i>=UJ.n)return;UJ.cur=i;UJ.msg="";UJ.konf=false;ujDraw()}
+function ujSelesai(){if(!UJ)return;const sisa=UJ.n-Object.keys(UJ.done).length;if(sisa>0&&!UJ.konf){UJ.konf=true;UJ.msg="Masih "+sisa+" soal belum dijawab. Klik \"Selesai ujian\" sekali lagi untuk mengakhiri.";ujDraw();return}UJ.fin=true;UJ.konf=false;UJ.msg="";ujDraw()}
 function ujDraf(idx,el){DRAFT["u"+UJ.key+":"+idx]=el.value;tCount()}
+// setelah jawaban terkirim, pindah otomatis ke soal berikutnya yang belum dijawab
+function ujLanjut(){const cur=UJ.cur;setTimeout(()=>{if(!UJ||UJ.cur!==cur||UJ.fin)return;for(let k=1;k<=UJ.n;k++){const i=(cur+k)%UJ.n;if(!UJ.done[UJ.order[i]]){UJ.cur=i;UJ.msg="";ujDraw();return}}UJ.msg="Semua soal sudah terjawab ✓ Klik \"Selesai ujian\".";ujDraw()},700)}
 function ujKirim(idx,v,tulis){if(!UJ||UJ.busy)return;UJ.busy=true;UJ.msg="Mengirim...";
-gt("jawabUjian",idx,v).then(()=>{UJ.done[idx]=1;UJ.msg="Jawaban terkirim ✓";if(tulis)delete DRAFT["u"+UJ.key+":"+idx]}).catch(e=>{if(/sudah menjawab/.test(e.message))UJ.done[idx]=1;UJ.msg=/sudah menjawab/.test(e.message)?"Jawabanmu sudah tercatat.":e.message}).finally(()=>{UJ.busy=false;ujDraw()})}
+gt("jawabUjian",idx,v).then(()=>{UJ.done[idx]=1;UJ.msg="Jawaban terkirim ✓";if(tulis)delete DRAFT["u"+UJ.key+":"+idx];ujLanjut()}).catch(e=>{if(/sudah menjawab/.test(e.message)){UJ.done[idx]=1;ujLanjut()}UJ.msg=/sudah menjawab/.test(e.message)?"Jawabanmu sudah tercatat.":e.message}).finally(()=>{UJ.busy=false;ujDraw()})}
 function ujJawab(idx,oi){ujKirim(idx,oi,false)}
 function ujKirimTulis(idx){const t=E("ta");if(!t)return;if(!t.value.trim()){UJ.msg="Tulis jawabanmu dulu.";ujDraw();return}ujKirim(idx,t.value,true)}
 function ujSiswaTick(){if(!UJ||phase!==3||!ST.ujian)return;const e=E("ujs");if(!e)return;const ms=ST.ujian.t0+ST.ujian.dur*60000-nowS();e.textContent=ms>0?fmt(ms):"0:00";if(ms<=0&&!UJ.habis)ujDraw()}
@@ -881,37 +933,80 @@ return `<p style="color:var(--warn);font-size:12px;margin:0 0 6px">⚠ Terlalu b
 let PROF={kulit:"",saldo:0,barang:{},pakai:{},poin:0,riwayat:[],masak:0},TOKO={},WARNA={},KANTIN={},PK={},GSK="",GT="",GM2="",FOOD={},TSEL={},KANT_OPEN=false,HINT="";
 const rp=n=>"Rp "+Math.max(0,Math.round(Number(n)||0)).toLocaleString("id-ID");
 function skinOf(id){const q=PK[id];return(q&&q.k)||SKINS[hs(id+"s")%SKINS.length]}
+// gaya siswa dari data kelas: pakaian, gender, dan warna rambut
+function setLook(s){const q=PK[s.id]||{};s.pk=q.p||{};s.gen=q.g||"";const r=s.pk.rambut;s.hair=(r&&r.i&&WARNA[r.c])||HAIRS[hs(s.id+"h")%HAIRS.length]}
 const wc=t=>(t&&WARNA[t.c])||"#999";
 function accTop(t,cx,cy,r){if(!t||!t.i)return"";const c=wc(t);
 if(t.i==="mahkota")return `<circle cx="${cx}" cy="${cy}" r="${r*1.05}" fill="${c}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="${r*.45}" fill="rgba(0,0,0,.25)"/>`;
+if(t.i==="peci")return `<ellipse cx="${cx}" cy="${cy}" rx="${r*1.05}" ry="${r*.9}" fill="${c}" stroke="rgba(0,0,0,.35)"/>`;
+if(t.i==="pita")return `<circle cx="${cx-r*.55}" cy="${cy-r*.35}" r="${r*.38}" fill="${c}" stroke="rgba(0,0,0,.35)"/><circle cx="${cx-r*.95}" cy="${cy-r*.15}" r="${r*.3}" fill="${c}" stroke="rgba(0,0,0,.35)"/>`;
 if(t.i==="topi")return `<circle cx="${cx}" cy="${cy}" r="${r*1.02}" fill="${c}" stroke="rgba(0,0,0,.3)"/><circle cx="${cx}" cy="${cy}" r="${r*.3}" fill="rgba(0,0,0,.25)"/><path d="M${cx-r*.7} ${cy-r*.75}q${r*.7} ${-r*.5} ${r*1.4} 0" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.2"/>`;
 return""}
 function accFront(t,m){let o="";
 if(t&&t.i==="mahkota")o+=`<path d="M16 14L18 3L24 10L30 1L36 10L42 3L44 14Z" fill="${wc(t)}" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>`;
 else if(t&&t.i==="topi"){const c=wc(t);o+=`<path d="M15 19a15 15 0 0 1 30 0z" fill="${c}" stroke="rgba(0,0,0,.25)"/><rect x="28" y="17" width="24" height="4" rx="2" fill="${c}" stroke="rgba(0,0,0,.25)"/>`}
+else if(t&&t.i==="peci"){const c=wc(t);o+=`<path d="M16 16Q15 5 30 5Q45 5 44 16Z" fill="${c}" stroke="rgba(0,0,0,.35)"/><rect x="16" y="14.5" width="28" height="3" rx="1.5" fill="${c}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`}
+else if(t&&t.i==="pita"){const c=wc(t);o+=`<path d="M22 10l-8-5v10zM22 10l8-5v10z" fill="${c}" stroke="rgba(0,0,0,.35)"/><circle cx="22" cy="10" r="2.2" fill="${c}" stroke="rgba(0,0,0,.35)"/>`}
 if(m&&m.i==="kacamata_hitam"){const c=wc(m);o+=`<rect x="18" y="21" width="11" height="7" rx="3" fill="${c}" stroke="#000" stroke-width=".6"/><rect x="31" y="21" width="11" height="7" rx="3" fill="${c}" stroke="#000" stroke-width=".6"/><path d="M29 24h2" stroke="#000" stroke-width="1.6"/>`}
 else if(m&&m.i==="kacamata_bulat"){const c=wc(m);o+=`<circle cx="24" cy="24.5" r="5" fill="rgba(255,255,255,.35)" stroke="${c}" stroke-width="1.8"/><circle cx="36" cy="24.5" r="5" fill="rgba(255,255,255,.35)" stroke="${c}" stroke-width="1.8"/><path d="M29 24.5h2" stroke="${c}" stroke-width="1.8"/>`}
 return o}
+// ---- model rambut (tampak depan): b = lapisan belakang, f = lapisan depan ----
+const CAP=c=>`<path d="M15 21a15 15 0 0 1 30 0c-4-6-9-8-15-8s-11 2-15 8z" fill="${c}"/>`;
+const LONGB=c=>`<path d="M13 18Q10 54 19 64L41 64Q50 54 47 18z" fill="${c}"/>`;
+const HS={
+h_pendek:{f:CAP},
+h_cepak:{f:c=>`<path d="M16 19.5a14 14 0 0 1 28 0c-4-3.5-9-5-14-5s-10 1.5-14 5z" fill="${c}"/>`},
+h_rapi:{f:c=>`<path d="M15 22a15 15 0 0 1 30 0c-1-6-6-9-12-9-6 0-13 2-18 9z" fill="${c}"/><path d="M23 13.8q3 2.5 2 6" stroke="rgba(0,0,0,.28)" stroke-width="1" fill="none"/>`},
+h_jambul:{f:c=>CAP(c)+`<path d="M16 15Q15 3 30 3Q44 3 44 15Q37 9 30 10Q23 9 16 15z" fill="${c}"/>`},
+h_keriting:{f:c=>CAP(c)+[[17,14],[22,8.5],[30,6.5],[38,8.5],[43,14],[15,20],[45,20]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5.2" fill="${c}"/>`).join("")},
+h_gondrong:{b:c=>`<path d="M14 18Q12 46 19 54L41 54Q48 46 46 18z" fill="${c}"/>`,f:CAP},
+h_panjang:{b:LONGB,f:c=>`<path d="M15 23a15 15 0 0 1 30 0c-3-3-7-7-10-9-3 4-9 7-20 9z" fill="${c}"/>`},
+h_poni:{b:LONGB,f:c=>`<path d="M14.5 24a15.5 15.5 0 0 1 31 0q-15.5 -5 -31 0z" fill="${c}"/>`},
+h_bob:{b:c=>`<path d="M14 18Q11 40 17 43L43 43Q49 40 46 18z" fill="${c}"/>`,f:c=>`<path d="M15 22a15 15 0 0 1 30 0c-4-3-9-5-15-5s-11 2-15 5z" fill="${c}"/>`},
+h_kuncir:{b:c=>`<path d="M39 13Q55 18 51 42Q49 52 44 46Q47 32 37 22z" fill="${c}"/>`,f:c=>CAP(c)+`<circle cx="41" cy="14" r="2" fill="#e53935"/>`},
+h_kepang:{f:c=>CAP(c)+`<path d="M15 21Q12 32 13 38M45 21Q48 32 47 38" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`+[[13,41],[12.5,48],[13,55],[47,41],[47.5,48],[47,55]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width=".6"/>`).join("")},
+h_cepol:{f:c=>CAP(c)+`<circle cx="30" cy="5.5" r="5.5" fill="${c}"/>`}
+};
+function hairStyle(pk,gen){const h=pk&&pk.rambut&&pk.rambut.i;return HS[h]?h:(gen==="P"?"h_panjang":"h_pendek")}
+function hairSVG(st,c){const d=HS[st]||HS.h_pendek;return{b:d.b?d.b(c):"",f:d.f(c)}}
+// rambut dilihat dari atas (denah kelas): cx,cy = pusat kepala
+function tdHair(st,c,cx,cy){const El=(rx,ry,dx,dy)=>`<ellipse cx="${cx+dx}" cy="${cy+dy}" rx="${rx}" ry="${ry}" fill="${c}"/>`,Ci=(r,dx,dy)=>`<circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${c}"/>`;
+switch(st){case"h_panjang":case"h_poni":return El(10,10,0,8);case"h_gondrong":return El(9.5,8,0,6);case"h_bob":return El(9.5,7,0,3);
+case"h_kuncir":return Ci(3,0,12)+`<circle cx="${cx}" cy="${cy+9.5}" r="1.3" fill="#e53935"/>`;
+case"h_kepang":return Ci(2.6,-8,9)+Ci(2.6,8,9)+Ci(2.4,-8,13)+Ci(2.4,8,13);
+case"h_cepol":return Ci(4.3,0,-1)+`<circle cx="${cx}" cy="${cy-1}" r="4.3" fill="none" stroke="rgba(0,0,0,.25)"/>`;
+case"h_jambul":return El(4,3,0,-6);case"h_keriting":return Ci(9.6,0,0);default:return""}}
 function paintGuru(){const h=tg.querySelector(".head");if(h)h.style.fill=GSK||"";const a=tg.querySelector(".acc");if(a)a.innerHTML=accTop(GT,0,0,9)}
-function ownPK(){renderWid();if(ME)PK[ME.id]={k:PROF.kulit||"",t:(PROF.pakai||{}).topi||"",m:(PROF.pakai||{}).mata||""}}
-function applyPK(){S.forEach(s=>{if(s.empty)return;const q=PK[s.id]||{};s.skin=skinOf(s.id);s.topi=q.t||"";s.mata=q.m||"";paintS(s)});const g=PK.guru||{};GSK=g.k||"";GT=g.t||"";GM2=g.m||"";paintGuru();renderRoster();if(WIN.t.open)renderToko()}
+function ownPK(){renderWid();if(ME)PK[ME.id]={k:PROF.kulit||"",g:PROF.gender||"",p:PROF.pakai||{}}}
+function applyPK(){S.forEach(s=>{if(s.empty)return;s.skin=skinOf(s.id);setLook(s);paintS(s)});const g=PK.guru||{};GSK=g.k||"";GT=(g.p||{}).topi||"";GM2=(g.p||{}).mata||"";paintGuru();renderRoster();if(WIN.t.open)renderToko()}
 async function loadPK(){if(!TOKEN)return;try{const r=await gt("profilKelas");if(!TOKEN)return;PK=r||{};if(ME&&PROF&&PROF.pakai)ownPK();applyPK()}catch(e){}}
 async function loadProf(){if(!TOKEN)return;try{const p=await gt("profilSaya");PROF=p;TOKO=p.toko||{};WARNA=p.warna||{};KANTIN=p.kantin||{};MISI_D=p.misi||MISI_D;LEN_D=p.lencana||LEN_D;if(p.bonus&&p.bonus.length)cap("💝 Bonus dari Pak Afif: "+p.bonus.map(b=>rp(b.n)+" ("+b.a+")").join(", "));ownPK();applyPK();if(WIN.p.open)prestasiRender();if(WIN.g.open&&!GM.run&&GM.scr==="menu")gameMenu()}catch(e){}}
 function setKulit(c){if(!ME)return;PROF.kulit=c;ownPK();applyPK();gt("simpanKulit",c).catch(e=>{WM=e.message;renderRoster()})}
 // wallet di panel avatar
 function walletHTML(){const r=(PROF.riwayat||[]).slice(-3).reverse();return `<div class="wal"><div class="wh2"><b>💳 Wallet</b><span class="mut">⭐ ${PROF.poin||0} poin</span></div><div class="wrp">${rp(PROF.saldo)}</div>${bdgMini()}${r.length?r.map(x=>`<div class="wtx"><span>${esc(x.t)}</span><b>${x.k}${rp(x.n).slice(3)}</b></div>`).join(""):'<div style="font-size:11px;opacity:.9">Uang didapat dari mengerjakan soal.</div>'}</div>`}
 // toko aksesori berwarna
+const TKTAB=[["topi","🎩 Topi"],["mata","🕶 Kacamata"],["hp","💇 Salon Pria"],["hw","💇‍♀️ Salon Wanita"],["atasan","👕 Baju"],["jaket","🧥 Jaket"],["gaun","👗 Gaun"],["sepatu","👟 Sepatu"],["syal","🧣 Syal"]];
+let TTAB="topi",PREV=null;
 function tokoMsg(t){const m=E("tkm");if(m){m.textContent=t;m.style.color="var(--bad)"}}
-function tkPilih(k,c){TSEL[k]=c;renderToko()}
+function tkTab(t){TTAB=t;PREV=null;renderToko()}
+function tkPilih(k,c){TSEL[k]=c;PREV={k:k,c:c};renderToko()}
+function tkCoba(k){PREV=PREV&&PREV.k===k?null:{k:k,c:TSEL[k]||TOKO[k].w[0]};renderToko()}
 function tokoKartu(k,own,pk){const it=TOKO[k],oc=own[k]||[],worn=pk[it.t]&&pk[it.t].i===k?pk[it.t].c:"",sel=TSEL[k]||worn||it.w[0],has=oc.indexOf(sel)>=0,on=worn===sel;
-const harga=oc.length?it.cw:it.h+(sel===it.w[0]?0:it.cw);
-const btn=has?`<button class="${on?"":"pri"}" onclick="pakaiItem('${it.t}','${on?"":k}','${on?"":sel}')">${on?"Lepas":"Pakai"}</button>`:`<button class="pri" ${(PROF.saldo||0)<harga?"disabled":""} onclick="beliItem('${k}','${sel}')">${oc.length?"Buka warna":"Beli"} ${rp(harga)}</button>`;
-return `<div class="mtr tk"><div style="min-width:0"><b>${esc(it.n)}</b> <span class="mut">${rp(it.h)}</span><div class="sws">${it.w.map(c=>`<button class="sw${c===sel?" on":""}${oc.indexOf(c)<0?" lock":""}" style="background:${WARNA[c]}" title="${c}${oc.indexOf(c)<0?" (berbayar)":""}" onclick="tkPilih('${k}','${c}')"></button>`).join("")}</div></div>${btn}</div>`}
+const harga=oc.length?it.cw:it.h+(sel===it.w[0]?0:it.cw),gen=PROF.gender||"",kunciG=!!it.g&&gen!==it.g;
+const ket=it.g?`<span class="mut" style="font-size:11px"> · khusus ${it.g==="L"?"laki-laki":"perempuan"}</span>`:"";
+let btn;
+if(kunciG)btn=`<button disabled>${gen?"Khusus "+(it.g==="L"?"laki-laki":"perempuan"):"Pilih gender dulu"}</button>`;
+else if(has)btn=`<button class="${on?"":"pri"}" onclick="pakaiItem('${it.t}','${on?"":k}','${on?"":sel}')">${on?"Lepas":"Pakai"}</button>`;
+else btn=`<button class="pri" ${(PROF.saldo||0)<harga?"disabled":""} onclick="beliItem('${k}','${sel}')">${oc.length?"Buka warna":"Beli"} ${rp(harga)}</button>`;
+return `<div class="mtr tk${PREV&&PREV.k===k?" on":""}"><div style="min-width:0"><b>${esc(it.n)}</b> <span class="mut">${rp(it.h)}</span>${ket}<div class="sws">${it.w.map(c=>`<button class="sw${c===sel?" on":""}${oc.indexOf(c)<0?" lock":""}" style="background:${WARNA[c]}" title="${c}${oc.indexOf(c)<0?" (berbayar)":""}" onclick="tkPilih('${k}','${c}')"></button>`).join("")}</div></div><div style="display:flex;flex-direction:column;gap:4px"><button style="font-size:12px;padding:3px 8px" onclick="tkCoba('${k}')">${PREV&&PREV.k===k?"Batal coba":"👁 Coba"}</button>${btn}</div></div>`}
 function renderToko(){const b=E("dwtb");if(!b)return;
 if(ROLE!=="siswa"){b.innerHTML='<div class="gm2"><h3 style="margin:0 0 6px">🛒 Toko</h3><p class="mut">Toko ini untuk siswa. Warna kulit Pak Afif bisa diganti lewat panel Avatar di sisi kanan.</p></div>';return}
-const own=PROF.barang||{},pk=PROF.pakai||{};
-b.innerHTML=`<div class="gm2"><div class="row" style="margin:0 0 6px"><h3 style="margin:0">🛒 Toko Aksesori</h3><b style="margin-left:auto">💳 ${rp(PROF.saldo)}</b></div><div class="row" style="align-items:flex-start;margin:0"><div>${mine?avatarSVG(mine.baju,mine.celana,mine.skin,mine.hair,70,mine.topi,mine.mata):""}</div><div style="flex:1;min-width:190px">${Object.keys(TOKO).map(k=>tokoKartu(k,own,pk)).join("")}</div></div><p id="tkm" class="mut" style="margin:6px 0 0">Warna pertama sudah termasuk harga. Warna lain bayar tambahan. Uang didapat dari mengerjakan soal.</p></div>`}
-function terapProf(p){PROF=Object.assign(PROF,p);ownPK();applyPK();renderRoster();renderToko()}
+const own=PROF.barang||{},pk=PROF.pakai||{},gen=PROF.gender||"";
+const items=Object.keys(TOKO).filter(k=>{const it=TOKO[k];if(TTAB==="hp")return it.t==="rambut"&&it.g==="L";if(TTAB==="hw")return it.t==="rambut"&&it.g==="P";return it.t===TTAB});
+const pv=Object.assign({},pk);if(PREV&&TOKO[PREV.k])pv[TOKO[PREV.k].t]={i:PREV.k,c:PREV.c};
+const judul={hp:"Salon khusus pria",hw:"Salon khusus wanita"}[TTAB]||"";
+b.innerHTML=`<div class="gm2"><div class="row" style="margin:0 0 6px"><h3 style="margin:0">🛒 Toko</h3><b style="margin-left:auto">💳 ${rp(PROF.saldo)}</b></div><div class="row" style="gap:4px;margin:0 0 6px">${TKTAB.map(t=>`<button class="${TTAB===t[0]?"pri":""}" style="padding:3px 8px;font-size:12px" onclick="tkTab('${t[0]}')">${t[1]}</button>`).join("")}</div>${gen?"":'<p style="color:var(--bad);font-size:12px;margin:0 0 6px">Pilih gender dulu di panel Avatar (sisi kanan) untuk membeli rambut dan pakaian khusus.</p>'}${judul?`<p class="mut" style="margin:0 0 4px;font-size:12px">${judul}${(TTAB==="hp"&&gen==="P")||(TTAB==="hw"&&gen==="L")?" (hanya bisa dilihat, tidak bisa dibeli)":""}</p>`:""}<div class="row" style="align-items:flex-start;margin:0"><div style="position:sticky;top:0">${mine?avatarSVG(mine.baju,mine.celana,mine.skin,mine.hair,76,pv,mine.gen):""}</div><div style="flex:1;min-width:200px">${items.map(k=>tokoKartu(k,own,pk)).join("")}</div></div><p id="tkm" class="mut" style="margin:6px 0 0">Klik warna untuk mencoba di avatar. Warna pertama sudah termasuk harga, warna lain bayar tambahan. Uang didapat dari mengerjakan soal.</p></div>`}
+function terapProf(p){PROF=Object.assign(PROF,p);PREV=null;ownPK();applyPK();renderRoster();renderToko()}
 function beliItem(k,c){gt("beli",k,c).then(terapProf).catch(e=>tokoMsg(e.message))}
 function pakaiItem(j,k,c){gt("pakaiBarang",j,k,c).then(terapProf).catch(e=>tokoMsg(e.message))}
 // uang dari soal
@@ -1070,26 +1165,32 @@ function setBaju(c){if(!mine)return;mine.baju=c;warnaBerubah()}
 function setCelana(c){if(!mine)return;mine.celana=c;warnaBerubah()}
 function warnaBerubah(d){paintS(mine);renderRoster();clearTimeout(cwT);cwT=setTimeout(()=>{cwT=0;if(!mine)return;cwP=1;gt("setWarna",mine.baju,mine.celana).then(()=>{cwP=0;if(WM)warnaMsg("")}).catch(e=>{if(/cepat/i.test(e.message))warnaBerubah(1300);else{cwP=0;warnaMsg(e.message)}})},d||350)}
 // ---- voice note ----
-const VN={rec:null,stream:null,chunks:[],t0:0,iv:0,cancel:false,audio:null,playing:0,cache:{}};
+const VN={rec:null,stream:null,chunks:[],t0:0,iv:0,cancel:false,audio:null,playing:0,cache:{},seq:0,sending:false,starting:false,stopping:false};
 const vmsg=t=>{const n=E("cn");n.textContent=t;setTimeout(()=>{if(n.textContent===t)n.textContent=""},5000)};
-function vnToggle(){if(VN.rec)return vnStop(true);vnStart()}
-async function vnStart(){if(E("ci").disabled||E("vnbtn").disabled){vmsg("Voice note sedang tidak diizinkan.");return}
+function vnToggle(){if(VN.starting)return;if(VN.rec)return vnStop(true);vnStart()}
+async function vnStart(){if(VN.rec||VN.starting)return;
+if(E("ci").disabled||E("vnbtn").disabled){vmsg("Voice note sedang tidak diizinkan.");return}
 if(!navigator.mediaDevices||!window.MediaRecorder){vmsg("Perekam suara tidak didukung di browser ini.");return}
-let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){vmsg("Mikrofon diblokir ("+(e&&e.name||"error")+"). Izinkan akses mikrofon untuk situs ini di pengaturan browser (ikon gembok di address bar), lalu coba lagi.");return}
+let st;VN.starting=true;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){VN.starting=false;vmsg("Mikrofon diblokir ("+(e&&e.name||"error")+"). Izinkan akses mikrofon untuk situs ini di pengaturan browser (ikon gembok di address bar), lalu coba lagi.");return}
+VN.starting=false;
 const mt=["audio/webm;codecs=opus","audio/webm","audio/ogg;codecs=opus","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));
 let rec;try{rec=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:16000}:{audioBitsPerSecond:16000})}catch(e){st.getTracks().forEach(x=>x.stop());vmsg("Perekam suara gagal dibuat.");return}
-VN.rec=rec;VN.stream=st;VN.chunks=[];VN.cancel=false;VN.t0=Date.now();
+VN.rec=rec;VN.stream=st;VN.chunks=[];VN.cancel=false;VN.stopping=false;VN.t0=Date.now();
 rec.ondataavailable=e=>{if(e.data&&e.data.size)VN.chunks.push(e.data)};rec.onstop=()=>vnDone();rec.start();
 VN.iv=setInterval(()=>{E("vnt").textContent=fmt(Date.now()-VN.t0);if(Date.now()-VN.t0>=15000)vnStop(true)},200);
 E("vnbar").style.display="flex";E("vnbtn").classList.add("rec")}
-function vnStop(send){VN.cancel=!send;try{VN.rec.stop()}catch(e){vnReset()}}
-function vnReset(){clearInterval(VN.iv);if(VN.stream)VN.stream.getTracks().forEach(x=>x.stop());VN.rec=null;VN.stream=null;const b=E("vnbar");if(b)b.style.display="none";const t=E("vnbtn");if(t)t.classList.remove("rec");const v=E("vnt");if(v)v.textContent="0:00"}
+function vnStop(send){if(!VN.rec||VN.stopping)return;VN.stopping=true;clearInterval(VN.iv);VN.cancel=!send;try{VN.rec.stop()}catch(e){vnReset()}}
+function vnReset(){VN.stopping=false;VN.starting=false;clearInterval(VN.iv);if(VN.stream)VN.stream.getTracks().forEach(x=>x.stop());VN.rec=null;VN.stream=null;const b=E("vnbar");if(b)b.style.display="none";const t=E("vnbtn");if(t)t.classList.remove("rec");const v=E("vnt");if(v)v.textContent="0:00"}
 function vnDone(){const dur=Date.now()-VN.t0,mime=(VN.rec&&VN.rec.mimeType)||"audio/webm",cancel=VN.cancel,chunks=VN.chunks;vnReset();if(cancel||!chunks.length||dur<700)return;
-const fr=new FileReader();fr.onload=()=>{const b64=String(fr.result).split(",")[1]||"";gt("kirimVN",b64,dur,mime).then(m=>addChat([m])).catch(e=>vmsg(e.message))};fr.readAsDataURL(new Blob(chunks,{type:mime}))}
-async function vnPlay(n){if(VN.playing===n&&VN.audio){VN.audio.pause();VN.audio=null;VN.playing=0;return vnBtns()}
-if(VN.audio){VN.audio.pause();VN.audio=null}
-try{let v=VN.cache[n];if(!v){v=await gt("ambilVN",n);VN.cache[n]=v}
-const a=new Audio("data:"+v.m+";base64,"+v.d);VN.audio=a;VN.playing=n;a.onended=()=>{VN.playing=0;VN.audio=null;vnBtns()};await a.play();vnBtns()}catch(e){vmsg(e.message||"Voice note tidak bisa diputar");VN.playing=0;VN.audio=null;vnBtns()}}
+if(VN.sending){vmsg("Voice note sebelumnya masih dikirim, tunggu sebentar.");return}VN.sending=true;
+const fr=new FileReader();fr.onload=()=>{const b64=String(fr.result).split(",")[1]||"";gt("kirimVN",b64,dur,mime).then(m=>addChat([m])).catch(e=>vmsg(e.message)).finally(()=>{VN.sending=false})};fr.onerror=()=>{VN.sending=false};fr.readAsDataURL(new Blob(chunks,{type:mime}))}
+// hanya satu suara yang boleh diputar: klik berulang saat memuat tidak membuat dua audio
+async function vnPlay(n){if(VN.playing===n&&VN.audio){VN.audio.pause();VN.audio=null;VN.playing=0;VN.seq++;return vnBtns()}
+if(VN.audio){VN.audio.pause();VN.audio=null;VN.playing=0}
+const my=++VN.seq;
+try{let v=VN.cache[n];if(!v){VN.playing=n;vnBtns();v=await gt("ambilVN",n);VN.cache[n]=v}
+if(my!==VN.seq)return;
+const a=new Audio("data:"+v.m+";base64,"+v.d);VN.audio=a;VN.playing=n;a.onended=()=>{if(VN.audio===a){VN.playing=0;VN.audio=null;vnBtns()}};await a.play();vnBtns()}catch(e){if(my===VN.seq){vmsg(e.message||"Voice note tidak bisa diputar");VN.playing=0;VN.audio=null;vnBtns()}}}
 function vnBtns(){document.querySelectorAll(".vnp").forEach(b=>{b.textContent=(+b.dataset.n===VN.playing)?"⏸":"▶"})}
 function toggleVN(){push({vn:ST.vn===false});muteUI()}
 function hapusPesan(n){gt("hapusPesan",n).then(()=>{CHAT=CHAT.filter(m=>m.n!==n);delete VN.cache[n];renderChat()}).catch(e=>vmsg(e.message))}
