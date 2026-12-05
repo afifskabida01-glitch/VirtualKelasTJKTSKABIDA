@@ -265,6 +265,10 @@ input,textarea,select{font:inherit;color:var(--ink);background:var(--card);borde
 .ord{background:#fff7e0;color:#4a3300;border:1px solid #e7c76a;border-radius:10px;padding:8px 10px;margin:6px 0}
 </style>
 <script>
+// ===== WAJIB DIISI: URL Web App Apps Script (akhiran /exec) =====
+// Ganti ISI_ID_DEPLOYMENT_ANDA dengan ID dari: Deploy > Manage deployments > Web app URL
+const API="https://script.google.com/macros/s/ISI_ID_DEPLOYMENT_ANDA/exec";
+// =================================================================
 const SYNC_MS=2500;
 const $=q=>document.querySelector(q),E=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
@@ -467,8 +471,6 @@ function toggleMute(){push({mute:!ST.mute});muteUI()}
 function toggleKunci(){push({kunci:ST.kunci===false});muteUI()}
 function muteUI(){gameBtn();const kb=E("kuncibtn");if(ROLE==="guru"){kb.style.display="";kb.textContent=ST.kunci===false?"🔓 Kunci siswa: mati":"🔒 Kunci siswa: aktif"}const b=E("mutebtn");if(ROLE==="guru"){b.style.display="";b.textContent=ST.mute?"🔓 Buka chat siswa":"🔒 Kunci chat siswa"}const lock=ROLE==="siswa"&&!!ST.mute;E("ci").disabled=lock;E("ci").placeholder=lock?"Chat dikunci guru":"Ketik pesan...";const vb=E("vnsw");if(ROLE==="guru"){vb.style.display="";vb.textContent=ST.vn===false?"🎤 VN siswa: mati":"🎤 VN siswa: aktif"}E("vnbtn").disabled=ROLE==="siswa"&&(!!ST.mute||ST.vn===false)}
 // ---- gerbang login ----
-// Backend: Apps Script yang dideploy sebagai Web App. Ganti dengan URL /exec milik Anda.
-const API="https://script.google.com/macros/s/ISI_ID_DEPLOYMENT_ANDA/exec";
 function gs(f,...a){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:f,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data})}
 const gt=(f,...a)=>gs(f,TOKEN,...a);
 function store(v){try{v===null?localStorage.removeItem("tjkt"):localStorage.setItem("tjkt",v)}catch(e){}}
