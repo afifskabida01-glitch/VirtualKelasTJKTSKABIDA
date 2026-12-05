@@ -654,10 +654,13 @@ function kirimVN(token, data, durMs, mime) {
   }
   data = String(data);
   if (data.length < 400 || data.length > 90000) throw new Error('Voice note kosong atau terlalu panjang (maksimal sekitar 15 detik)');
-  if (!guru) {
-    if (c.get('rv_' + m.id)) throw new Error('Tunggu beberapa detik sebelum kirim voice note lagi');
-    c.put('rv_' + m.id, '1', 4);
-  }
+  if (c.get('rv_' + m.id)) throw new Error('Tunggu beberapa detik sebelum kirim voice note lagi');
+  c.put('rv_' + m.id, '1', guru ? 2 : 4);
+  // tolak rekaman yang sama persis (mencegah voice note terkirim dobel)
+  const mid = Math.floor(data.length / 2);
+  const sig = data.length + ':' + data.slice(0, 60) + data.slice(mid, mid + 60) + data.slice(-60);
+  if (c.get('vd_' + m.id) === sig) throw new Error('Voice note ini sudah terkirim');
+  c.put('vd_' + m.id, sig, 120);
   durMs = Math.max(500, Math.min(20000, Number(durMs) || 0));
   mime = String(mime || '');
   if (['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg'].indexOf(mime.split(';')[0]) < 0) mime = 'audio/webm';
