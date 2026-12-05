@@ -14,10 +14,15 @@ const MAKS = 30; // jumlah kursi siswa di denah
 // Nama yang dikenali sebagai guru saat login (dengan password di Config.gs)
 const GURU_NAMA = ['GURU', 'PAK AFIF', 'PAK AFIF JAUHAR', 'AFIF JAUHAR'];
 
+// Halaman depan kini ada di GitHub Pages. doGet hanya jadi cadangan bila file Index masih ada di proyek.
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Kelas Virtual TJKT')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  try {
+    return HtmlService.createHtmlOutputFromFile('Index')
+      .setTitle('Kelas Virtual TJKT')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  } catch (e) {
+    return ContentService.createTextOutput('Kelas Virtual TJKT API aktif.');
+  }
 }
 
 function sh(n) {
