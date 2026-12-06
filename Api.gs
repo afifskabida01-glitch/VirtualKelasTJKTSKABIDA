@@ -20,7 +20,7 @@ const BOLEH = [
   // Fitur.gs
   'catatGame', 'prestasiSaya', 'peringkat', 'reaksiKirim', 'reaksiStatus', 'reaksiReset',
   'kuisMulai', 'kuisJawab', 'kuisPapan', 'kuisSelesai', 'bonusGuru',
-  'materiDaftar', 'materiBuat', 'materiHapus', 'tugasKirim', 'tugasDaftar',
+  'materiDaftar', 'materiBaca', 'materiBuat', 'materiUbah', 'materiHapus', 'tugasKirim', 'tugasDaftar',
   'rekapGuru', 'rekapTulis', 'jawabUjian', 'ujianStatus'
 ];
 
