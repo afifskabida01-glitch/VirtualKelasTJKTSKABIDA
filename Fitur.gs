@@ -243,36 +243,92 @@ function sheetBantu_(nama, judul) {
   if (!s) { s = ss.insertSheet(nama); s.appendRow(judul); }
   return s;
 }
-function sheetMateri_() { return sheetBantu_('Materi', ['id', 'waktu', 'judul', 'jenis', 'isi']); }
+// Materi disimpan di kolom E sampai H (tiap sel maksimal 40.000 huruf, jadi satu materi bisa sampai 150.000 huruf)
+const MATERI_MAKS = 150000, MATERI_POTONG = 40000;
+function sheetMateri_() {
+  const s = sheetBantu_('Materi', ['id', 'waktu', 'judul', 'jenis', 'isi', 'isi2', 'isi3', 'isi4']);
+  if (String(s.getRange(1, 6).getValue()) !== 'isi2') s.getRange(1, 6, 1, 3).setValues([['isi2', 'isi3', 'isi4']]);
+  return s;
+}
+function materiPotong_(isi) { const o = []; for (let i = 0; i < 4; i++) o.push(isi.slice(i * MATERI_POTONG, (i + 1) * MATERI_POTONG)); return o; }
+function materiIsi_(row) { let s = ''; for (let k = 4; k < 8; k++) s += String(row[k] || ''); return s; }
+function materiBersih_(judul, jenis, isi) {
+  judul = String(judul || '').trim().slice(0, 80);
+  if (!judul) throw new Error('Judul kosong');
+  jenis = jenis === 'tugas' ? 'tugas' : 'materi';
+  isi = String(isi || '').replace(/\r/g, '').trim();
+  if (isi.length > MATERI_MAKS) throw new Error('Isi terlalu panjang (' + isi.length + ' huruf, maksimal ' + MATERI_MAKS + '). Bagi menjadi beberapa materi.');
+  return { judul: judul, jenis: jenis, isi: isi };
+}
 function sheetTugas_() { return sheetBantu_('Tugas', ['waktu', 'id', 'nama', 'kelas', 'materi_id', 'judul', 'jenis', 'hasil']); }
 
+// daftar hanya memuat cuplikan; isi lengkap dibaca lewat materiBaca
 function materiDaftar(token) {
   need(token);
   let r = jget('mt', null);
   if (!r) {
     const v = sheetMateri_().getDataRange().getValues();
     r = [];
-    for (let i = v.length - 1; i >= 1 && r.length < 40; i--) r.push({ id: String(v[i][0]), w: String(v[i][1]), t: String(v[i][2]), j: String(v[i][3]), i: String(v[i][4]) });
+    for (let i = v.length - 1; i >= 1 && r.length < 60; i--) {
+      const isi = materiIsi_(v[i]);
+      r.push({ id: String(v[i][0]), w: String(v[i][1]), t: String(v[i][2]), j: String(v[i][3]), i: isi.slice(0, 200), n: isi.length });
+    }
     cache().put('mt', JSON.stringify(r), 30);
   }
   return r;
 }
+function materiBaca(token, id) {
+  need(token);
+  id = String(id);
+  const key = 'mb_' + id, s = cacheBigGet_(key);
+  if (s !== null) return JSON.parse(s);
+  const v = sheetMateri_().getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) {
+    if (String(v[i][0]) !== id) continue;
+    const o = { id: id, w: String(v[i][1]), t: String(v[i][2]), j: String(v[i][3]), isi: materiIsi_(v[i]) };
+    cacheBigPut_(key, JSON.stringify(o), 300);
+    return o;
+  }
+  throw new Error('Materi tidak ditemukan');
+}
 function materiBuat(token, judul, jenis, isi) {
   need(token, 'guru');
-  judul = String(judul || '').trim().slice(0, 80);
-  if (!judul) throw new Error('Judul kosong');
-  jenis = jenis === 'tugas' ? 'tugas' : 'materi';
-  isi = String(isi || '').trim().slice(0, 2000);
-  const id = String(Date.now());
-  sheetMateri_().appendRow([id, Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm'), judul, jenis, isi]);
+  const b = materiBersih_(judul, jenis, isi), id = String(Date.now());
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const s = sheetMateri_(), r = s.getLastRow() + 1, rg = s.getRange(r, 1, 1, 8);
+    rg.setNumberFormat('@');   // teks biasa: isi yang diawali "=" tidak dianggap rumus
+    rg.setValues([[id, Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm'), b.judul, b.jenis].concat(materiPotong_(b.isi))]);
+  } finally { lock.releaseLock(); }
   cache().remove('mt');
   return id;
+}
+function materiUbah(token, id, judul, jenis, isi) {
+  need(token, 'guru');
+  const b = materiBersih_(judul, jenis, isi);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const s = sheetMateri_(), v = s.getDataRange().getValues();
+    for (let i = 1; i < v.length; i++) {
+      if (String(v[i][0]) !== String(id)) continue;
+      const rg = s.getRange(i + 1, 3, 1, 6);
+      rg.setNumberFormat('@');
+      rg.setValues([[b.judul, b.jenis].concat(materiPotong_(b.isi))]);
+      cache().remove('mt');
+      cacheBigDel_('mb_' + id);
+      return true;
+    }
+  } finally { lock.releaseLock(); }
+  throw new Error('Materi tidak ditemukan');
 }
 function materiHapus(token, id) {
   need(token, 'guru');
   const s = sheetMateri_(), v = s.getDataRange().getValues();
   for (let i = v.length - 1; i >= 1; i--) if (String(v[i][0]) === String(id)) { s.deleteRow(i + 1); break; }
   cache().remove('mt');
+  cacheBigDel_('mb_' + id);
   return true;
 }
 function otorisasiDrive() { DriveApp.getRootFolder(); return 'Akses Drive siap'; }
