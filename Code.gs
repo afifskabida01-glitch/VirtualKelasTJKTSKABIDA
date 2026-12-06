@@ -311,11 +311,42 @@ function simpanAbsensi(token, list) {
 }
 
 // ---- soal buatan guru ----
+// ---- penyimpanan cache untuk teks panjang (CacheService hanya 100 KB per kunci, jadi dipecah) ----
+function cacheBigPut_(key, str, ttl) {
+  str = String(str);
+  const n = Math.max(1, Math.ceil(str.length / 24000)), o = {};
+  for (let i = 0; i < n; i++) o[key + '#' + i] = str.slice(i * 24000, (i + 1) * 24000) || ' ';
+  o[key + '#n'] = String(n);
+  try { cache().putAll(o, ttl); } catch (e) {}
+}
+function cacheBigGet_(key) {
+  const c = cache(), n = Number(c.get(key + '#n') || 0);
+  if (!n) return null;
+  const ks = [];
+  for (let i = 0; i < n; i++) ks.push(key + '#' + i);
+  const raw = c.getAll(ks);
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const p = raw[key + '#' + i];
+    if (p === undefined || p === null) return null;
+    s += p;
+  }
+  return s;
+}
+function cacheBigDel_(key) {
+  const c = cache(), n = Number(c.get(key + '#n') || 0), ks = [key + '#n'];
+  for (let i = 0; i < n; i++) ks.push(key + '#' + i);
+  c.removeAll(ks);
+}
+
+// Bank soal disimpan di baris 2, dipecah ke kolom A sampai D (satu sel spreadsheet maksimal 50.000 huruf)
+const SOAL_POTONG = 45000, SOAL_KOLOM = 4, SOAL_MAKS = 170000, SOAL_Q_MAKS = 5000, SOAL_O_MAKS = 500;
 function soalFull() {
-  let s = cache().get('sf');
+  let s = cacheBigGet_('sf');
   if (s === null) {
-    s = String(sh('BankSoal').getRange(2, 1).getValue() || '');
-    cache().put('sf', s || ' ', 600);
+    const r = sh('BankSoal').getRange(2, 1, 1, SOAL_KOLOM).getValues()[0];
+    s = r.map(x => String(x || '')).join('');
+    cacheBigPut_('sf', s || ' ', 600);
   }
   s = s.trim();
   return s ? JSON.parse(s) : null;
@@ -329,17 +360,25 @@ function getSoal(token) {
 function simpanSoal(token, json) {
   need(token, 'guru');
   json = String(json);
-  if (json.length > 45000) throw new Error('Terlalu panjang. Persingkat soal.');
+  if (json.length > SOAL_MAKS + 30000) throw new Error('Terlalu panjang. Persingkat soal.');
   const j = JSON.parse(json);
   if (!Array.isArray(j)) throw new Error('Format salah');
   j.forEach(x => {
     if (x.tipe !== 'pg' && x.tipe !== 'tulis') throw new Error('Jenis soal salah');
     if (!String(x.q).trim()) throw new Error('Ada soal kosong');
     if (x.tipe === 'pg' && (!Array.isArray(x.o) || x.o.length !== 4 || x.a < 0 || x.a > 3)) throw new Error('Pilihan ganda harus 4 pilihan');
+    x.q = String(x.q).slice(0, SOAL_Q_MAKS);
+    if (Array.isArray(x.o)) x.o = x.o.map(o => String(o).slice(0, SOAL_O_MAKS));
   });
   j.forEach(x => { x.poin = Math.max(1, Math.min(100, Number(x.poin) || 10)); });
-  sh('BankSoal').getRange(2, 1).setValue(JSON.stringify(j));
-  cache().remove('sf');
+  const out = JSON.stringify(j);
+  if (out.length > SOAL_MAKS) throw new Error('Terlalu panjang (' + out.length + ' huruf, maksimal ' + SOAL_MAKS + '). Persingkat atau kurangi soal.');
+  const parts = [];
+  for (let i = 0; i < SOAL_KOLOM; i++) parts.push(out.slice(i * SOAL_POTONG, (i + 1) * SOAL_POTONG));
+  const rg = sh('BankSoal').getRange(2, 1, 1, SOAL_KOLOM);
+  rg.setNumberFormat('@');       // teks biasa, supaya potongan tidak dibaca sebagai angka atau rumus
+  rg.setValues([parts]);
+  cacheBigDel_('sf');
   return true;
 }
 
@@ -372,7 +411,7 @@ function jawab(token, no, ans) {
     if (cache().get(kunci)) throw new Error('Kamu sudah menjawab soal ini');
     cache().put(kunci, '1', 21600);
     const jk = 'jw_' + st.sid + '_' + rd, l = jget(jk, []);
-    l.push({ id: m.id, nama: m.name, no: no, jawaban: teks, benar: benar, skor: skor });
+    l.push({ id: m.id, nama: m.name, no: no, jawaban: teks.length > 300 ? teks.slice(0, 300) + '…' : teks, benar: benar, skor: skor });
     cache().put(jk, JSON.stringify(l), 21600);
   } finally { lock.releaseLock(); }
   sh('Jawaban').appendRow([today(), m.id, m.name, no + 1, q.tipe, q.q, teks, benar === null ? '' : (benar ? 'benar' : 'salah'), skor === null ? '' : skor]);
