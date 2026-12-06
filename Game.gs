@@ -382,11 +382,11 @@ function jawabanLengkap(token, id, no) {
   return { teks: teks };
 }
 
-// ---- chat lebih panjang (siswa 1.000 huruf, guru 2.000 huruf) ----
+// ---- chat panjang (siswa 3.000 huruf, guru 10.000 huruf) ----
 // Sama dengan kirimChat di Code.gs, tetapi batas huruf lebih besar dan daftar pesan di cache dijaga di bawah ~90 KB
 // (pesan terlama dibuang bila perlu) supaya pesan panjang tidak membuat penyimpanan 100 KB penuh dan error.
-const CHAT_MAKS_SISWA = 1000;
-const CHAT_MAKS_GURU = 2000;
+const CHAT_MAKS_SISWA = 3000;
+const CHAT_MAKS_GURU = 10000;
 
 function byteLen_(t) { return Utilities.newBlob(t).getBytes().length; }
 
