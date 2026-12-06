@@ -6,7 +6,11 @@
 // Fungsi internal (secret, mkToken, verify, hash, sh, rows, dst.) sengaja TIDAK dimasukkan,
 // supaya tidak ada yang bisa memalsukan token guru.
 
+// Naikkan angka ini setiap Api.gs diperbarui; index.html memeriksanya dan memberi peringatan bila server masih lama.
+const VERSI = 6;
+
 const BOLEH = [
+  'versi',
   // Code.gs
   'cek', 'masuk', 'daftar', 'daftarKelas', 'sync', 'roster', 'statusKelas', 'setState', 'akhiri',
   'kirimChat', 'angkatTangan', 'simpanAbsensi', 'getSoal', 'simpanSoal', 'jawab', 'beriSkor', 'simpanNilai',
@@ -37,3 +41,6 @@ function doPost(e) {
   }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// dipakai index.html untuk memeriksa apakah server sudah versi terbaru
+function versi() { return { v: VERSI, f: BOLEH }; }

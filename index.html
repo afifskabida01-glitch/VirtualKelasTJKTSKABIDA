@@ -64,7 +64,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <main>
 <header>
 <h1>Kelas Virtual TJKT · Lab Jaringan</h1>
-<div class="chips"><span id="net" style="font-size:12px"></span><span id="who" class="mut" style="font-size:13px"></span><button id="kuncibtn" style="display:none" onclick="toggleKunci()"></button><button id="gamebtn" style="display:none" onclick="toggleGame()"></button><button id="rekapbtn" style="display:none" onclick="rekapBuka()">📊 Rekap</button><button id="endbtn" style="display:none" onclick="endClass()">Akhiri kelas</button><button id="lo" style="display:none" onclick="logout()">Keluar</button></div>
+<div class="chips"><span id="net" style="font-size:12px"></span><span id="who" class="mut" style="font-size:13px"></span><button id="kuncibtn" style="display:none" onclick="toggleKunci()"></button><button id="gamebtn" style="display:none" onclick="toggleGame()"></button><button id="rekapbtn" style="display:none" onclick="rekapBuka()">📊 Rekap</button><button id="endbtn" style="display:none" onclick="endClass()">Akhiri kelas</button><button id="lo" style="display:none" onclick="logout()">Keluar</button><button id="diagbtn" title="Periksa mikrofon dan server" onclick="diagnosa()">🔧 Cek sistem</button></div>
 </header>
 <div id="top"><aside id="qside" style="display:none"><div class="sh"><b id="qtitle">Atur soal</b></div><div id="qbody"></div><div id="qfoot"></div></aside><div id="wrap">
 <svg id="stage" viewBox="0 0 1000 570" role="img" aria-label="Denah 2D laboratorium komputer TJKT: 20 meja siswa, meja guru, rak jaringan, router, dan meja alat jaringan">
@@ -497,7 +497,31 @@ function toggleMute(){push({mute:!ST.mute});muteUI()}
 function toggleKunci(){push({kunci:ST.kunci===false});muteUI()}
 function muteUI(){gameBtn();const kb=E("kuncibtn");if(ROLE==="guru"){kb.style.display="";kb.textContent=ST.kunci===false?"🔓 Kunci siswa: mati":"🔒 Kunci siswa: aktif"}const b=E("mutebtn");if(ROLE==="guru"){b.style.display="";b.textContent=ST.mute?"🔓 Buka chat siswa":"🔒 Kunci chat siswa"}const lock=ROLE==="siswa"&&!!ST.mute;E("ci").disabled=lock;E("ci").placeholder=lock?"Chat dikunci guru":"Ketik pesan...";const vb=E("vnsw");if(ROLE==="guru"){vb.style.display="";vb.textContent=ST.vn===false?"🎤 VN siswa: mati":"🎤 VN siswa: aktif"}E("vnbtn").disabled=ROLE==="siswa"&&(!!ST.mute||ST.vn===false)}
 // ---- gerbang login ----
-function gs(f,...a){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:f,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data})}
+function gs(f,...a){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:f,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error==="Fungsi tidak dikenal"?'Server belum diperbarui: fungsi "'+f+'" belum ada. Perbarui Api.gs lalu Deploy > Manage deployments > New version.':j.error);return j.data})}
+// ---- pemeriksaan server dan sistem ----
+const VERSI_PERLU=6,FUNGSI_PERLU=["versi","materiBaca","materiUbah","setGender","kirimVN","jawabUjian","kirimChatPanjang","setState","sync"];
+let SERVER_INFO=null;
+function cekServer(){return gs("versi").then(r=>({ok:true,v:r.v,kurang:FUNGSI_PERLU.filter(f=>r.f.indexOf(f)<0)})).catch(e=>({ok:false,err:String(e.message||e)})).then(i=>{SERVER_INFO=i;bannerServer(i);return i})}
+function bannerServer(i){let b=E("verban");const salah=!i.ok||i.v<VERSI_PERLU||i.kurang.length;if(!salah){if(b)tutupBanner();return}
+if(!b){b=document.createElement("div");b.id="verban";b.style.cssText="position:fixed;left:0;right:0;top:0;z-index:9800;background:#b00020;color:#fff;padding:8px 44px 8px 14px;font-size:13px;line-height:1.45";document.body.appendChild(b)}
+const mati=!i.ok&&/fetch|network|load failed/i.test(i.err),lama=!i.ok&&/belum diperbarui|tidak dikenal/i.test(i.err);
+b.innerHTML=(mati?"⚠ <b>Tidak bisa menghubungi server Apps Script</b> ("+esc(i.err)+"). Periksa URL <code>API</code> di index.html dan pastikan akses deployment <b>Anyone</b>.":"⚠ <b>Server Apps Script belum diperbarui</b>"+(i.ok||lama?"":" ("+esc(i.err)+")")+(i.ok&&i.kurang.length?" — fungsi belum ada: "+esc(i.kurang.join(", ")):"")+". Fitur baru (materi, gender, dll.) belum bisa dipakai. Di Apps Script: ganti isi file <b>Api, Code, Game, Fitur</b> dengan versi terbaru, lalu <b>Deploy &gt; Manage deployments &gt; pensil &gt; Version: New version &gt; Deploy</b>.")+' <button onclick="tutupBanner()" style="position:absolute;right:8px;top:6px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:6px;padding:2px 8px;cursor:pointer">✕</button>';document.body.style.paddingTop=b.offsetHeight+"px"}
+function tutupBanner(){const b=E("verban");if(b)b.remove();document.body.style.paddingTop=""}
+function tutupDiag(){const m=E("diagm");if(m)m.remove()}
+async function diagnosa(){tutupDiag();const m=document.createElement("div");m.id="diagm";m.style.cssText="position:fixed;inset:0;z-index:9700;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px";
+m.innerHTML='<div style="background:#fff;color:#1b2430;border-radius:12px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:14px;line-height:1.6"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔧 Cek sistem</b><button onclick="tutupDiag()" style="background:#fff;color:#1b2430;border:1px solid #cfd6dd;border-radius:8px;padding:4px 12px;cursor:pointer">Tutup</button></div><div id="dgb" style="margin-top:8px">Memeriksa...</div></div>';
+document.body.appendChild(m);const L=[],add=(ok,t)=>L.push(`<div>${ok===null?"ℹ️":ok?"✅":"❌"} ${t}</div>`);
+add(window.isSecureContext,"Alamat aman (HTTPS)"+(window.isSecureContext?"":" — mikrofon hanya bisa di alamat https://"));
+add(!!window.MediaRecorder,"Perekam suara didukung browser"+(window.MediaRecorder?"":" — pakai Chrome atau Edge terbaru"));
+let izin="tidak diketahui";try{izin=(await navigator.permissions.query({name:"microphone"})).state}catch(e){}
+add(izin==="granted"?true:izin==="denied"?false:null,"Izin mikrofon: <b>"+izin+"</b>"+(izin==="denied"?" — klik ikon gembok di address bar, ubah Mikrofon menjadi <b>Izinkan</b>, lalu muat ulang halaman":""));
+const s=await cekServer();
+add(s.ok&&s.v>=VERSI_PERLU&&!s.kurang.length,s.ok?"Server Apps Script versi <b>"+s.v+"</b> (perlu "+VERSI_PERLU+")"+(s.kurang.length?" — fungsi belum ada: <b>"+esc(s.kurang.join(", "))+"</b>":""):"Server Apps Script: <b>"+esc(s.err)+"</b>");
+if(!s.ok||s.v<VERSI_PERLU||s.kurang.length)L.push('<div style="margin:4px 0 0 22px;color:#b00020">Perbaikan: ganti isi <b>Api, Code, Game, Fitur</b> di Apps Script dengan versi terbaru, lalu Deploy &gt; Manage deployments &gt; pensil &gt; Version: <b>New version</b> &gt; Deploy.</div>');
+L.push('<div style="margin-top:8px"><button onclick="diagMic()" style="background:#087a69;color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer">🎤 Tes mikrofon sekarang</button> <span id="dgm"></span></div>');
+const b=E("dgb");if(b)b.innerHTML=L.join("")}
+function diagMic(){const o=E("dgm");if(o)o.textContent="Meminta izin...";if(!navigator.mediaDevices){if(o)o.innerHTML="❌ Browser tidak mendukung mikrofon di alamat ini";return}
+navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{st.getTracks().forEach(x=>x.stop());if(o)o.innerHTML="✅ Mikrofon berfungsi"}).catch(e=>{if(o)o.innerHTML="❌ "+esc(e.name||"error")+(e.name==="NotAllowedError"?" (izin ditolak: izinkan mikrofon untuk situs ini)":e.name==="NotFoundError"?" (tidak ada mikrofon terpasang)":"")})}
 const gt=(f,...a)=>gs(f,TOKEN,...a);
 function store(v){try{v===null?localStorage.removeItem("tjkt"):localStorage.setItem("tjkt",v)}catch(e){}}
 function stored(){try{return localStorage.getItem("tjkt")||""}catch(e){return ""}}
@@ -884,7 +908,9 @@ function materiBatalEdit(){MEDIT="";materiRender()}
 function materiHapusUI(id){gt("materiHapus",id).then(materiMuat).catch(e=>cap(e.message))}
 function tugasLihat(id){const b=E("tl"+id);if(b)b.textContent="Memuat...";gt("tugasDaftar",id).then(r=>{if(b)b.innerHTML=r.length?r.map(x=>`<div style="font-size:12px;border-top:1px solid var(--line);padding:3px 0"><b>${esc(x.n)}</b> (${esc(x.k)}) ${linkify(x.h)}</div>`).join(""):'<span class="mut">Belum ada kiriman.</span>'}).catch(e=>{if(b)b.textContent=e.message})}
 // ---- pembaca materi bergaya buku cetak ----
-function materiBuka(id){const b=E("dwkb");if(b)b.innerHTML='<div class="gm2">Membuka materi...</div>';gt("materiBaca",id).then(r=>{MR=r;materiReader()}).catch(e=>{MR=null;materiRender();setTimeout(()=>{const l=E("mtl");if(l)l.textContent="Gagal membuka: "+e.message},120)})}
+function materiBuka(id){const b=E("dwkb");if(b)b.innerHTML='<div class="gm2">Membuka materi...</div>';
+gt("materiBaca",id).then(r=>{if(!r||typeof r.isi!=="string")throw new Error("Data materi kosong atau tidak lengkap dari server");MR=r;if(!MWIDE&&E("dwk")&&E("dwk").offsetWidth<560)materiLebar();materiReader()}).catch(e=>{MR=null;const m=String(e&&e.message||e),usang=/tidak dikenal|not found|is not a function/i.test(m);
+if(b)b.innerHTML=`<div class="gm2"><h3 style="margin:0 0 6px">Materi belum bisa dibuka</h3><p style="color:var(--bad);margin:4px 0">${esc(m)}</p>${usang?'<p class="mut">Server Apps Script masih versi lama. Guru perlu menyalin file <b>Fitur</b> dan <b>Api</b> yang baru, lalu <b>Deploy &gt; Manage deployments &gt; pensil &gt; New version</b>.</p>':'<p class="mut">Periksa koneksi, lalu coba lagi.</p>'}<div class="row"><button class="pri" onclick="materiBuka('${id}')">↻ Coba lagi</button><button onclick="materiTutup()">◀ Kembali ke daftar</button></div></div>`})}
 function materiTutup(){MR=null;materiRender()}
 function materiReader(){const b=E("dwkb");if(!b||!MR)return;const f=fmtBuku(MR.isi);
 b.innerHTML=`<div class="mrbar"><button onclick="materiTutup()">◀ Kembali</button><span style="flex:1"></span>${f.toc.length>1?`<select onchange="mrLoncat(this.value)" style="max-width:140px;padding:2px 4px;font-size:12px"><option value="">Daftar isi</option>${f.toc.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join("")}</select>`:""}<button onclick="mrFont(-1)" title="Perkecil huruf">A−</button><button onclick="mrFont(1)" title="Perbesar huruf">A+</button><button onclick="materiLebar()" title="Perlebar jendela">⤢</button></div><div class="mrscroll" id="mrs"><article class="buku" style="font-size:${MRF}px"><h1 class="bk-judul">${esc(MR.t)}</h1><div class="bk-meta">${MR.j==="tugas"?"Tugas":"Materi"} · ${esc(MR.w)} · ${MR.isi.length.toLocaleString("id-ID")} huruf</div>${f.html}${MR.j==="tugas"&&ROLE==="siswa"?`<div class="bk-tugas"><b>Kirim tugas</b>${tugasBox(MR.id)}</div>`:""}</article></div>`}
@@ -894,7 +920,7 @@ function materiLebar(){const w=E("dwk");if(!w)return;MWIDE=!MWIDE;const W=E("dwo
 if(MWIDE){w.style.left=IW+"px";w.style.top="8px";w.style.width=(W-IW-10)+"px";w.style.height=(H-16)+"px"}else{WIN.k.placed=false;placeWin("k")}}
 // teks materi -> HTML: judul, paragraf, daftar, kutipan, kode, tabel, gambar
 function fmtBuku(t){const L=String(t||"").replace(/\r/g,"").split("\n"),toc=[];let h="",p=[],lst=null,tb=[],bq=[],code=null;
-const il=s=>esc(s).split("`").map((x,i)=>i%2?"<code>"+x+"</code>":x.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')).join("");
+const il=s=>esc(s).split("`").map((x,i)=>i%2?"<code>"+x+"</code>":x.replace(/\*\*([^*]{1,400}?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*(?!\s)([^*]{1,300}?)\*(?=[\s).,;:!?]|$)/g,"$1<i>$2</i>").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')).join("");
 const fP=()=>{if(p.length){h+="<p>"+il(p.join(" "))+"</p>";p=[]}},fL=()=>{if(lst){h+="<"+lst.t+">"+lst.i.map(x=>"<li>"+il(x)+"</li>").join("")+"</"+lst.t+">";lst=null}},fB=()=>{if(bq.length){h+="<blockquote>"+bq.map(il).join("<br>")+"</blockquote>";bq=[]}},
 fT=()=>{if(tb.length){const rows=tb.map(r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));let hd=null;if(rows.length>1&&rows[1].every(c=>/^:?-{2,}:?$/.test(c))){hd=rows[0];rows.splice(0,2)}h+="<table>"+(hd?"<tr>"+hd.map(c=>"<th>"+il(c)+"</th>").join("")+"</tr>":"")+rows.map(r=>"<tr>"+r.map(c=>"<td>"+il(c)+"</td>").join("")+"</tr>").join("")+"</table>";tb=[]}},
 fa=()=>{fP();fL();fB();fT()};
@@ -1291,7 +1317,7 @@ b.innerHTML=`<div id="mu"><div class="mnow${cur?" on":""}"><div class="eq"><i></
 ${TRACKS.map(t=>{const on=cur===t.id;let btn;if(guru)btn=on&&MU.src==="kelas"?`<button onclick="muKelasStop()">■ Henti</button>`:`<button class="pri" onclick="muKelas('${t.id}')">▶ Untuk kelas</button>`;else if(kelas)btn=`<span class="mut">${on?"sedang diputar":"musik kelas aktif"}</span>`;else if(bebas)btn=on?`<button onclick="muStop()">■ Henti</button>`:`<button class="pri" onclick="muPlay('${t.id}','sendiri')">▶ Putar</button>`;else btn='<span class="mut">dikunci guru</span>';return `<div class="mtr${on?" on":""}"><div><b>${esc(t.n)}</b><div class="mut">${esc(t.d)}</div></div>${btn}</div>`}).join("")}
 ${guru?`<label class="mchk"><input type="checkbox" ${bebas?"checked":""} onchange="muBebas(this.checked)"> Izinkan siswa memutar musik sendiri</label>`:""}<p class="mut" id="mumsg" style="margin:6px 0 0"></p></div>`}
 // ---- mulai ----
-async function boot(){gate("Memuat...");try{
+async function boot(){gate("Memuat...");cekServer();try{
 if(!TOKEN)TOKEN=stored();
 const m=TOKEN?await gs("cek",TOKEN):null;
 if(!m){store(null);TOKEN="";showLogin();return}
