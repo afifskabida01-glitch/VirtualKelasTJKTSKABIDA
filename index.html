@@ -597,7 +597,7 @@ function sendTulis(){const v=E("ta").value.trim();if(!v){E("fb").textContent="Tu
 let lastSid=0;
 async function applyState(){renderWid();if((ST.fase||0)>0)wasRun=true;applyBoard(ST.board);muteUI();kunciUI();
 if(mine&&mine.hand&&(ST.fase!==1||ST.sid!==lastSid)){mine.hand=false;drawS(mine)}lastSid=ST.sid;
-if(ST.fase===3&&ST.sv!==SV){try{await loadSoal();SV=ST.sv}catch(e){netSet("● Soal belum termuat, mencoba lagi...",1)}}
+if(ST.fase===3&&ST.sv!==SV){try{await loadSoal();SV=ST.sv;SOALERR=""}catch(e){SOALERR=String(e&&e.message||e);netSet("● Soal belum termuat, mencoba lagi...",1)}}
 if(ST.fase!==4)NILAI=null;
 muApply();stuRender()}
 let NILAI=null;
@@ -966,7 +966,8 @@ function ujTick(){const e=E("ujt");if(!e||!ST.ujian)return;const ms=ST.ujian.t0+
 function stuUjian(){setPhase(3);
 panel(`<h2>📝 Ujian berlangsung</h2><p>Kerjakan soal di aplikasi <b>Question</b> pada laptopmu. Urutan soal dan pilihan diacak untuk tiap siswa. Setiap jawaban hanya bisa dikirim satu kali.</p><button class="pri" onclick="openApp('q')">💻 Buka laptop</button>`);
 const key=ST.sid+":"+(ST.rd||0);
-if(!SOAL||ST.sv!==SV||!SOAL.length){qpanel("<h2>Question</h2><p>Memuat soal ujian...</p>");autoQ(key+":3");return}
+if(!SOAL||ST.sv!==SV||!SOAL.length){const why=SOALERR?`<p style="color:var(--bad)">Gagal memuat soal: ${esc(SOALERR)}</p>`:(SOAL&&!SOAL.length?`<p style="color:var(--bad)">Bank soal di server masih kosong. Minta Pak Afif menekan <b>Simpan</b> lalu memulai ujian lagi.</p>`:"");
+qpanel(`<h2>Question</h2><p>Memuat soal ujian...</p>${why}<p class="mut" style="font-size:12px">Mencoba lagi otomatis tiap beberapa detik.</p><button class="pri" onclick="soalPaksa()">↻ Muat ulang soal</button>`);autoQ(key+":3");return}
 if(!UJ||UJ.key!==key||UJ.n!==SOAL.length){const rng=ujRng(hs(ME.id+":"+key));UJ={key,n:SOAL.length,order:ujAcak(SOAL.length,rng),opt:SOAL.map(()=>ujAcak(4,rng)),cur:0,done:{},msg:"",habis:false,busy:false};
 gt("ujianStatus").then(l=>{l.forEach(n=>{UJ.done[n]=1});ujDraw()}).catch(()=>{})}
 ujDraw();autoQ(key+":3")}
@@ -1001,14 +1002,15 @@ m.addEventListener("pointerdown",ev=>{if(ev.target===m)tutupJawab()});document.b
 gt("jawabanLengkap",id,no).then(r=>{const t=E("jwt");if(t){t.textContent=r.teks;const c=E("jwc");if(c)c.textContent=r.teks.length.toLocaleString("id-ID")+" huruf"}}).catch(er=>{const t=E("jwt");if(t)t.textContent="Gagal memuat: "+er.message})}
 function simpanSkorModal(id,no){const v=E("jws").value;gt("beriSkor",id,no,v).then(sc=>{const e=JW.find(x=>x.id===id&&x.no===no);if(e)e.skor=sc;jwSig="";renderSkor();const m=E("jwm");if(m){m.textContent="Skor tersimpan: "+sc;m.style.color="#177a43"}}).catch(er=>{const m=E("jwm");if(m){m.textContent=er.message;m.style.color="#c23030"}})}
 // ---- sinkronisasi: jadwal polling, konfirmasi soal, dan pemulihan ----
-let SYNC_T=0,SYNC_ERR=0,SOALBUSY=false,SOALN=0,SOALK="",ACKED="",AK={},AKT=0;
+let SYNC_T=0,SYNC_ERR=0,SOALBUSY=false,SOALN=0,SOALK="",ACKED="",AK={},AKT=0,SOALERR="";
 function schedSync(){clearTimeout(SYNC_T);if(!ROLE)return;const base=SYNC_MS*(1+Math.min(SYNC_ERR,3)),j=base*(.85+Math.random()*.3);
 SYNC_T=setTimeout(async()=>{if(ROLE&&!syncing)await syncTick();schedSync()},j)}
 async function ensureSoal(){if(ROLE!=="siswa")return;const f=ST.fase;if(f!==3&&f!==4)return;
 const kunci=ST.sid+":"+ST.sv;if(SOALK!==kunci){SOALK=kunci;SOALN=0}
 const perlu=ST.sv!==SV||(f===3&&(!SOAL||ST.q>=SOAL.length));
-if(perlu&&!SOALBUSY&&SOALN<8){SOALBUSY=true;SOALN++;try{await loadSoal();SV=ST.sv;lastView="";stuRender()}catch(e){netSet("● Soal belum termuat ("+(e&&e.message||"error")+"), mencoba lagi...",1)}finally{SOALBUSY=false}}
+if(perlu&&!SOALBUSY&&SOALN<60){SOALBUSY=true;SOALN++;try{await loadSoal();SV=ST.sv;SOALERR="";lastView="";stuRender()}catch(e){SOALERR=String(e&&e.message||e);lastView="";stuRender();netSet("● Soal belum termuat ("+(e&&e.message||"error")+"), mencoba lagi...",1)}finally{SOALBUSY=false}}
 if(f===3&&SOAL&&SOAL[ST.q])ackKirim(ST.sid+":"+(ST.rd||0)+":"+ST.q)}
+function soalPaksa(){SOALN=0;SOALERR="";SOAL=null;SV=-1;SOALK="";lastView="";qpanel("<h2>Question</h2><p>Memuat ulang soal...</p>");ensureSoal()}
 function ackKirim(k){if(ACKED===k)return;ACKED=k;gt("ackSoal",k).catch(()=>{ACKED=""})}
 function ackPoll(){if(ROLE!=="guru"||phase!==3||Date.now()-AKT<4000)return;AKT=Date.now();gt("ackStatus").then(m=>{AK=m||{};renderAck()}).catch(()=>{})}
 function renderAck(){const b=E("ak");if(!b||phase!==3)return;const k=ST.sid+":"+(ST.rd||0)+":"+ST.q,on=real().filter(s=>!s.off&&!s.kick),got=on.filter(s=>AK[s.id]===k),miss=on.filter(s=>AK[s.id]!==k);
