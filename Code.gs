@@ -346,7 +346,7 @@ function soalFull() {
   if (s === null) {
     const r = sh('BankSoal').getRange(2, 1, 1, SOAL_KOLOM).getValues()[0];
     s = r.map(x => String(x || '')).join('');
-    cacheBigPut_('sf', s || ' ', 600);
+    if (s.trim()) cacheBigPut_('sf', s, 600);   // bank kosong tidak disimpan di cache supaya tidak basi
   }
   s = s.trim();
   return s ? JSON.parse(s) : null;
