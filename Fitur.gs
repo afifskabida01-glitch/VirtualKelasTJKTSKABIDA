@@ -455,3 +455,132 @@ function ujianStatus(token) {
   const l = jget('jw_' + (st.sid || 0) + '_' + (st.rd || 0), []);
   return l.filter(x => x.id === m.id).map(x => x.no);
 }
+
+// ---------- HP: pesan pribadi, video call (sinyal WebRTC), dan hapus siswa ----------
+// Siswa hanya boleh memakai HP saat di luar kelas (istirahat atau izin kamar mandi). Guru boleh kapan saja.
+function diLuar_(m, st) {
+  if (m.role === 'guru') return true;
+  return istirahatAktif(st) || !!wcAktif(st.sid)[m.id];
+}
+function nomor_() {
+  const c = cache(), lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try { const n = Math.max(Number(c.get('cn') || 0) + 1, Date.now()); c.put('cn', String(n), 21600); return n; }
+  finally { lock.releaseLock(); }
+}
+// tambah satu entri ke kotak masuk (daftar di cache), dijaga di bawah ~90 KB
+function kotakTambah_(key, e, maks) {
+  const c = cache(), lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    let l = jget(key, []);
+    l.push(e);
+    l = l.slice(-maks);
+    let js = JSON.stringify(l);
+    while (l.length > 1 && byteLen_(js) > 90000) { l.shift(); js = JSON.stringify(l); }
+    c.put(key, js, 21600);
+  } finally { lock.releaseLock(); }
+}
+// daftar orang yang bisa dihubungi: sedang online DAN di luar kelas (guru selalu bisa jika online)
+function kontakOnline(token) {
+  const m = need(token), st = sesi();
+  if (!st.sid) return [];
+  if (m.role === 'siswa') { wajibKelas(m, st); if (!diLuar_(m, st)) return []; }
+  const c = cache(), brk = istirahatAktif(st), wcm = wcAktif(st.sid), kick = jget('kick_' + st.sid, []);
+  const list = dalamKelas(st).filter(x => x.id !== m.id && kick.indexOf(x.id) < 0);
+  const ls = c.getAll(list.map(x => 'ls_' + x.id).concat('ls_guru'));
+  const out = [];
+  list.forEach(x => { if (ls['ls_' + x.id] && (brk || wcm[x.id])) out.push({ id: x.id, nama: x.name, peran: 'siswa' }); });
+  if (m.role !== 'guru' && ls['ls_guru']) out.push({ id: 'guru', nama: 'Pak Afif', peran: 'guru' });
+  return out;
+}
+function pmKirim(token, to, text) {
+  const m = need(token), st = sesi(), c = cache(), sid = st.sid || 0;
+  if (!sid) throw new Error('Kelas belum dimulai');
+  if (m.role === 'siswa') wajibKelas(m, st);
+  if (!diLuar_(m, st)) throw new Error('HP hanya bisa dipakai saat di luar kelas (kantin atau toilet)');
+  text = String(text || '').trim().slice(0, 1000);
+  if (!text) throw new Error('Pesan kosong');
+  to = String(to || '');
+  const tujuan = kontakOnline(token).filter(x => x.id === to)[0];
+  if (!tujuan) throw new Error('Dia sedang tidak online atau sedang di kelas');
+  if (c.get('pr_' + m.id)) throw new Error('Terlalu cepat, tunggu sebentar');
+  c.put('pr_' + m.id, '1', 1);
+  const asli = text;
+  let disensor = false;
+  if (m.role !== 'guru') { const sx = sensor(text); if (sx.n > 0) { text = sx.t; disensor = true; } }
+  const base = { n: nomor_(), f: m.id, nm: m.role === 'guru' ? 'Pak Afif' : m.name, t: text, ts: Date.now() };
+  kotakTambah_('pi_' + sid + '_' + m.id, Object.assign({ w: to }, base), 80);
+  kotakTambah_('pi_' + sid + '_' + to, Object.assign({ w: m.id }, base), 80);
+  sh('Chat').appendRow([new Date(), m.id, base.nm, '[PM ke ' + tujuan.nama + '] ' + (disensor ? '[DISENSOR] ' + asli : text)]);
+  if (disensor) catat(m, sid, 'kata_kasar');
+  return Object.assign({ w: to }, base);
+}
+// sinyal video call (ring, accept, reject, end, offer, answer) diteruskan lewat kotak sinyal penerima
+function sgKirim(token, to, tipe, data) {
+  const m = need(token), st = sesi(), sid = st.sid || 0;
+  if (!sid) throw new Error('Kelas belum dimulai');
+  if (['ring', 'accept', 'reject', 'end', 'offer', 'answer'].indexOf(tipe) < 0) throw new Error('Jenis sinyal salah');
+  if (m.role === 'siswa') wajibKelas(m, st);
+  to = String(to || '');
+  if (tipe !== 'end' && tipe !== 'reject' && !diLuar_(m, st)) throw new Error('HP hanya bisa dipakai saat di luar kelas (kantin atau toilet)');
+  if (tipe === 'ring' && !kontakOnline(token).some(x => x.id === to)) throw new Error('Dia sedang tidak online atau sedang di kelas');
+  data = String(data || '').slice(0, 30000);
+  const n = nomor_();
+  kotakTambah_('sg_' + sid + '_' + to, { n: n, f: m.id, nm: m.role === 'guru' ? 'Pak Afif' : m.name, ty: tipe, d: data, ts: Date.now() }, 14);
+  return n;
+}
+// dipanggil lebih sering saat panggilan berlangsung (lebih ringan dari sync)
+function sgAmbil(token, sejak) {
+  const m = need(token), st = sesi(), sid = st.sid || 0;
+  if (!sid) return [];
+  cache().put('ls_' + m.id, '1', 20);
+  return jget('sg_' + sid + '_' + m.id, []).filter(x => x.n > (Number(sejak) || 0));
+}
+
+// ---------- guru: kelola dan hapus siswa permanen ----------
+function daftarSiswa(token) {
+  need(token, 'guru');
+  return rows('Siswa').filter(r => r[0]).map(r => ({ id: String(r[0]), nama: String(r[1]), kelas: String(r[2]), asrama: String(r[3]) }))
+    .sort((a, b) => a.kelas.localeCompare(b.kelas) || a.nama.localeCompare(b.nama));
+}
+// buang semua baris milik satu siswa dari lembar (kol = nomor kolom id, mulai 0)
+function saring_(s, kol, id) {
+  const v = s.getDataRange().getValues();
+  if (v.length < 2) return 0;
+  const w = v[0].length, keep = v.slice(1).filter(r => String(r[kol]) !== id), hapus = v.length - 1 - keep.length;
+  if (!hapus) return 0;
+  s.getRange(2, 1, v.length - 1, w).clearContent();
+  if (keep.length) s.getRange(2, 1, keep.length, w).setValues(keep);
+  return hapus;
+}
+// siswa yang sudah tidak hadir lagi: akun, wallet, avatar, dan (opsional) semua riwayatnya dihapus permanen
+function hapusSiswa(token, id, semua) {
+  need(token, 'guru');
+  id = String(id || '');
+  if (!id || id === 'guru') throw new Error('Siswa tidak valid');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  let nama = '';
+  try {
+    const s = sh('Siswa'), v = s.getDataRange().getValues();
+    for (let i = 1; i < v.length; i++) if (v[i][0] === id) { nama = String(v[i][1]); s.deleteRow(i + 1); break; }
+    if (!nama) throw new Error('Siswa tidak ditemukan');
+    const ps = profSheet_(), pv = ps.getDataRange().getValues();
+    for (let i = pv.length - 1; i >= 1; i--) if (pv[i][0] === id) ps.deleteRow(i + 1);
+    if (semua) {
+      saring_(sh('Absensi'), 1, id); saring_(sh('Nilai'), 2, id); saring_(sh('Jawaban'), 1, id);
+      saring_(sh('Chat'), 1, id); saring_(sh('Log'), 1, id); saring_(sheetTugas_(), 1, id);
+    }
+  } finally { lock.releaseLock(); }
+  const c = cache(), sid = sesi().sid || 0;
+  ['sl', 'pk3', 'pg'].forEach(k => c.remove(k));
+  ['p_', 'ls_', 'bn_', 'fd_', 'trk_', 'wt_'].forEach(p => c.remove(p + id));
+  if (sid) {
+    ['h_', 'q_', 'wq_', 'kick_'].forEach(p => { const l = jget(p + sid, []); if (l.indexOf(id) >= 0) c.put(p + sid, JSON.stringify(l.filter(x => x !== id)), 21600); });
+    ['wc_', 'cl_', 'v_'].forEach(p => { const o = jget(p + sid, {}); if (o[id] !== undefined) { delete o[id]; c.put(p + sid, JSON.stringify(o), 21600); } });
+    c.remove('pi_' + sid + '_' + id); c.remove('sg_' + sid + '_' + id);
+  }
+  sh('Log').appendRow([new Date(), 'guru', 'Pak Afif', 'hapus_siswa:' + nama]);
+  return { nama: nama };
+}
