@@ -7,7 +7,7 @@
 // supaya tidak ada yang bisa memalsukan token guru.
 
 // Naikkan angka ini setiap Api.gs diperbarui; index.html memeriksanya dan memberi peringatan bila server masih lama.
-const VERSI = 6;
+const VERSI = 7;
 
 const BOLEH = [
   'versi',
@@ -25,7 +25,9 @@ const BOLEH = [
   'catatGame', 'prestasiSaya', 'peringkat', 'reaksiKirim', 'reaksiStatus', 'reaksiReset',
   'kuisMulai', 'kuisJawab', 'kuisPapan', 'kuisSelesai', 'bonusGuru',
   'materiDaftar', 'materiBaca', 'materiBuat', 'materiUbah', 'materiHapus', 'tugasKirim', 'tugasDaftar',
-  'rekapGuru', 'rekapTulis', 'jawabUjian', 'ujianStatus'
+  'rekapGuru', 'rekapTulis', 'jawabUjian', 'ujianStatus',
+  // HP: pesan pribadi, video call, dan kelola siswa
+  'kontakOnline', 'pmKirim', 'sgKirim', 'sgAmbil', 'daftarSiswa', 'hapusSiswa'
 ];
 
 function doPost(e) {
