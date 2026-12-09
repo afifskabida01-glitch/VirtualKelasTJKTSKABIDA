@@ -226,7 +226,7 @@ function bersihkanRiwayat() {
 }
 
 // dipanggil tiap beberapa detik oleh semua laptop
-function sync(token, pos, chatN) {
+function sync(token, pos, chatN, pmN, sgN) {
   const m = need(token), c = cache(), st = sesi(), sid = st.sid || 0;
   const out = { sid: sid, st: c.get('st') || '', kelas: st.kelas || '', now: Date.now() };
   if (!sid) { out.rv = '0'; out.pos = {}; out.chat = []; return out; }
@@ -236,7 +236,7 @@ function sync(token, pos, chatN) {
   out.rv = sid + ':' + list.length;
   if (pos && typeof pos.x === 'number' && typeof pos.y === 'number')
     c.put('p_' + m.id, [Math.round(pos.x), Math.round(pos.y), pos.s ? 1 : 0].join(','), 30);
-  if (m.role === 'siswa') c.put('ls_' + m.id, '1', 20); // tanda siswa sedang online
+  c.put('ls_' + m.id, '1', 20); // tanda sedang online (siswa dan guru)
   const ids = list.slice(0, MAKS).map(x => x.id).concat('guru');
   const raw = c.getAll(ids.map(i => 'p_' + i));
   const P = {};
@@ -254,6 +254,8 @@ function sync(token, pos, chatN) {
     else if (c.get('wt_' + m.id)) out.wc = { st: 'tolak' };
   }
   out.chat = jget('cg_' + sid, []).concat(jget('cs_' + sid, [])).filter(x => x.n > (Number(chatN) || 0)).sort((a, b) => a.n - b.n);
+  out.pm = jget('pi_' + sid + '_' + m.id, []).filter(x => x.n > (Number(pmN) || 0));   // pesan pribadi (HP)
+  out.sg = jget('sg_' + sid + '_' + m.id, []).filter(x => x.n > (Number(sgN) || 0));   // sinyal video call
   const rd = st.rd || 0;
   if (m.role === 'guru') {
     out.hands = jget('h_' + sid, []);
