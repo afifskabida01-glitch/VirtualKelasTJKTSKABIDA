@@ -289,6 +289,50 @@ input,textarea,select{font:inherit;color:var(--ink);background:var(--card);borde
 .buku a{color:#1565c0}
 .bk-tugas{margin-top:1.5em;padding:12px;border:1px dashed #c8a45c;border-radius:10px;text-align:left;font:14px "Trebuchet MS",sans-serif}
 .bk-tugas textarea{width:100%}
+#phone{position:absolute;right:10px;bottom:10px;width:278px;height:min(540px,calc(100% - 20px));display:none;flex-direction:column;background:#101418;border:7px solid #1b1f24;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,.55);z-index:40;overflow:hidden;color:#fff;font-size:13px}
+.ph-bar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 12px 4px;background:#101418;font-size:12px}
+.ph-bar #phclk{opacity:.8;min-width:36px}.ph-bar #phtt{flex:1;text-align:center;font-weight:700}
+.ph-bar button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:22px;height:22px;padding:0;cursor:pointer}
+#phs{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#f4f6f8;color:#1b2430;--card:#fff;--ink:#1b2430;--line:#cfd6dd;--mute:#5b6672;--acc:#087a69;--accink:#fff;--ok:#177a43;--warn:#b86e00;--bad:#c23030;color-scheme:light}
+#phs>.wbody{flex:1;min-height:0}
+.ph-nav{flex:none;display:flex;justify-content:center;padding:4px;background:#101418}
+.ph-nav button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:14px;padding:2px 28px;cursor:pointer}
+.ph-home{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:22px 16px;align-content:start;background:linear-gradient(160deg,#2b5aa0,#4fb3d9)}
+.ph-app{position:relative;background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:12px;padding:0}
+.ph-ic{width:56px;height:56px;border-radius:15px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:30px}
+.ph-badge{position:absolute;top:-3px;right:10px;background:#e53935;color:#fff;font-style:normal;font-size:11px;border-radius:99px;padding:0 6px;line-height:16px}
+.ph-hint{grid-column:1/-1;margin:6px 0 0;color:#e8f4ff;font-size:12px;text-align:center}
+.ph-toast{position:absolute;left:12px;right:12px;bottom:46px;background:rgba(0,0,0,.82);color:#fff;border-radius:12px;padding:8px 12px;font-size:12px;text-align:center;z-index:5}
+#phc{flex:1;min-height:0;display:flex;flex-direction:column}
+.phc-tabs{flex:none;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+.phc-tabs button{flex:1;position:relative;border:0;border-radius:0;background:#fff;padding:7px 2px;font-size:12px;cursor:pointer;border-bottom:3px solid transparent}
+.phc-tabs button.on{border-bottom-color:#087a69;font-weight:700;color:#087a69}
+.phc-tabs .ph-badge{top:2px;right:4px}
+.phc-body{flex:1;min-height:0;overflow:auto;padding:8px;background:#ece5dd}
+.phc-in{flex:none;display:flex;gap:6px;padding:6px;background:#f0f2f5}
+.phc-in textarea{flex:1;min-width:0;resize:none;height:34px;max-height:80px;border-radius:16px;border:1px solid #d1d7db;padding:6px 10px;background:#fff;color:#1b2430;font:inherit}
+.phc-in button{background:#25d366;color:#fff;border:0;border-radius:50%;width:34px;height:34px;padding:0;cursor:pointer;flex:none}
+.phc-msg{flex:none;color:#c23030;font-size:11px;min-height:0;padding:0 8px;background:#f0f2f5}
+.phm{background:#fff;border-radius:8px;padding:4px 9px 2px;margin:4px 0;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.14);white-space:pre-wrap;word-break:break-word}
+.phm.me{background:#dcf8c6;margin-left:auto}.phm.gu{background:#d9f4ec;border-left:3px solid #075e54}
+.phm b{display:block;font-size:11px;color:#075e54}.phm i{display:block;font-size:10px;color:#667781;text-align:right;font-style:normal}
+.phk{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid #e1e5e9;border-radius:10px;padding:8px 10px;margin:0 0 6px;cursor:pointer}
+.phk-dot{width:10px;height:10px;border-radius:50%;background:#aab3bb;flex:none}.phk-dot.on{background:#25d366}
+.phk-pv{font-size:11px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phk>b{flex:1;min-width:0}
+.phth{display:flex;align-items:center;gap:6px;margin:-2px 0 6px;position:sticky;top:-8px;background:#ece5dd;padding:4px 0;z-index:1}
+.phth b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.phth button{padding:2px 9px}
+.vc{position:relative;flex:1;background:#000;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff}
+.vc #vcr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+.vc #vcl{position:absolute;right:8px;top:8px;width:84px;height:112px;object-fit:cover;border-radius:10px;border:2px solid #fff;background:#222;z-index:2;transform:scaleX(-1)}
+.vc-top{position:absolute;left:0;right:0;top:0;padding:8px 100px 14px 10px;background:linear-gradient(rgba(0,0,0,.65),transparent);z-index:1}
+.vc-top span{display:block;font-size:12px;opacity:.85}
+.vc-btns{position:relative;z-index:2;display:flex;gap:14px;justify-content:center;padding:12px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vc-btns button{width:46px;height:46px;border-radius:50%;border:0;font-size:20px;cursor:pointer;padding:0;background:rgba(255,255,255,.25);color:#fff}
+.vc-btns .vc-no{background:#e53935}.vc-btns .vc-yes{background:#25d366}
+.vc-in{align-items:center;justify-content:center;background:linear-gradient(160deg,#17335f,#2b5aa0);text-align:center;gap:6px}
+.vc-in .vc-btns{background:none}.vc-av{font-size:56px}
+.hps-row{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid #e3e7eb;font-size:13px}.hps-row span{flex:1;min-width:0}
 </style>
 <script>
 // ===== WAJIB DIISI: URL Web App Apps Script (akhiran /exec) =====
@@ -408,7 +452,7 @@ function spawn(pass,who){const j=()=>(Math.random()-.5)*30;if(who==="guru")retur
 function pindah(loc,pass){PASS=pass||null;if(loc===LOC)return;LOC=loc;camManual=false;
 if(ROLE==="guru"){const p=loc==="luar"?spawn(pass,"guru"):{x:400,y:135};T.x=p.x;T.y=p.y;Tt.x=p.x;Tt.y=p.y}
 else if(ROLE==="siswa"&&mine){if(loc==="luar"){const p=spawn(pass);me.walk=true;me.x=p.x;me.y=p.y;me.a=Math.PI/2;mine.walk=true;mine.px=p.x;mine.py=p.y;mine.a=Math.PI/2;drawS(mine)}else{me.walk=false;mine.walk=false;drawS(mine)}}
-camAuto();kunciUI();syncTick()}
+if(ROLE==="siswa"){if(loc==="luar"){if(DESK)showDesk(false);cap("Kamu di luar kelas. Buka HP (tombol P) untuk Game, Chat, Toko, dan Materi.")}else phoneTutup()}phoneBtnUI();camAuto();kunciUI();syncTick()}
 function wantLoc(){if(ROLE==="siswa"){if(!mine||KICKED)return{loc:"kelas"};if(breakActive())return{loc:"luar",pass:"break"};if(WCS&&WCS.st==="dalam"&&WCS.until>nowS())return{loc:"luar",pass:"wc"};return{loc:"kelas"}}
 if(ROLE==="guru"&&breakActive()&&ST.istirahat.guru)return{loc:"luar",pass:"break"};return{loc:"kelas"}}
 function syncLoc(){if(ROLE==="guru"&&ST.istirahat&&ST.istirahat.sampai<=nowS()){ST.istirahat=null;ctrlUI()}const w=wantLoc();PASS=w.pass||null;if(w.loc!==LOC)pindah(w.loc,w.pass)}
@@ -430,7 +474,7 @@ function showBubble(m){if(m.g)bubble("guru",m.t,()=>[T.x,T.y-14],9000,true);else
 // ---- gerak WASD ----
 const K={};
 const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(((e&&e.target)||document.activeElement).tagName);
-addEventListener("keydown",e=>{if(e.key==="Enter"&&!typing(e)&&E("gate").style.display==="none"){if(!ROLE)return;e.preventDefault();openApp("c");setTimeout(()=>E("ci").focus(),60);return}if(typing(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==="l"&&ROLE){toggleDesk();return}if(k.length===1&&"wasd".includes(k)){if(DESK)return;K[k]=1;e.preventDefault()}if(k==="e"&&ROLE==="siswa")eAksi()});
+addEventListener("keydown",e=>{if(e.key==="Enter"&&!typing(e)&&E("gate").style.display==="none"){if(!ROLE)return;e.preventDefault();openApp("c");setTimeout(()=>E("ci").focus(),60);return}if(typing(e)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==="l"&&ROLE){toggleDesk();return}if(k==="p"&&ROLE){togglePhone();return}if(k.length===1&&"wasd".includes(k)){if(DESK)return;K[k]=1;e.preventDefault()}if(k==="e"&&ROLE==="siswa")eAksi()});
 addEventListener("keyup",e=>{K[e.key.toLowerCase()]=0});
 addEventListener("blur",()=>{for(const k in K)K[k]=0});
 const hitR=(r,x,y)=>x>r[0]-10&&x<r[0]+r[2]+10&&y>r[1]-10&&y<r[1]+r[3]+10;
@@ -462,16 +506,16 @@ E("bd").innerHTML=o}
 const applyBoard=b=>b?board(b.t||"",b.l||[],b.w):board("Lab TJKT",["Teknik Jaringan Komputer","dan Telekomunikasi"]);
 applyBoard(null);
 $("#cap").insertAdjacentHTML("afterend",'<div id="ctrl" style="display:none;margin:6px 2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><div class="row" style="margin:0;gap:8px 12px"><b>🚻 Kamar mandi</b><label>maks <input id="wcmax" type="number" min="1" max="10" value="2" style="width:56px;padding:3px 5px"> orang</label><label><input id="wcmenit" type="number" min="1" max="30" value="5" style="width:56px;padding:3px 5px"> menit</label><label><input id="wcauto" type="checkbox"> otomatis</label><button onclick="simpanWC()">Terapkan</button><b style="margin-left:10px">☕ Istirahat</b><label><input id="brmenit" type="number" min="1" max="60" value="15" style="width:56px;padding:3px 5px"> menit</label><label><input id="brguru" type="checkbox" checked> guru ikut</label><button class="pri" id="brbtn" onclick="istirahatToggle()">☕ Mulai istirahat</button><span id="brcd" class="mut"></span></div></div><div id="pant" style="margin:6px 2px"></div><div id="tq"></div><div id="wcb"></div><div id="sbox"></div>');
-$("#cap").insertAdjacentHTML("beforebegin",'<p style="margin:8px 2px 0;color:var(--mute);font-size:13px">Gerak: W A S D. Klik laptopmu atau tekan L untuk membuka desktop (Question dan Chat). Siswa kembali ke kursi dengan tombol E.</p><div style="margin:4px 2px 0"><button id="lapbtn" style="display:none" onclick="toggleDesk()">💻 Buka laptop</button></div><div id="flr" style="display:none;margin:4px 2px 0"><button id="f0" class="pri" onclick="camTo(0)">🏫 Kelas</button> <button id="f1" onclick="camTo(1)">🍽 Kantin &amp; Toilet</button></div>');E("ci").addEventListener("focus",()=>{for(const k in K)K[k]=0});
+$("#cap").insertAdjacentHTML("beforebegin",'<p style="margin:8px 2px 0;color:var(--mute);font-size:13px">Gerak: W A S D. Klik laptopmu atau tekan L untuk membuka desktop (Question dan Chat). Siswa kembali ke kursi dengan tombol E. Di luar kelas (kantin/toilet) tekan P untuk HP.</p><div style="margin:4px 2px 0"><button id="lapbtn" style="display:none" onclick="toggleDesk()">💻 Buka laptop</button> <button id="phbtn" style="display:none" onclick="togglePhone()">📱 Buka HP</button></div><div id="flr" style="display:none;margin:4px 2px 0"><button id="f0" class="pri" onclick="camTo(0)">🏫 Kelas</button> <button id="f1" onclick="camTo(1)">🍽 Kantin &amp; Toilet</button></div>');E("ci").addEventListener("focus",()=>{for(const k in K)K[k]=0});
 function addChat(l){const fresh=[];l.forEach(m=>{if(SEEN.has(m.n))return;SEEN.add(m.n);fresh.push(m);CHAT.push(m);chatN=Math.max(chatN,m.n);if(chatReady)showBubble(m)});CHAT=CHAT.slice(-120);const gm=fresh.filter(m=>m.g).pop();if(gm)cap("Pak Afif: "+(gm.t.length>180?gm.t.slice(0,180)+"…":gm.t));renderChat();if(chatReady&&ROLE&&fresh.some(m=>!ME||m.id!==ME.id)&&!(DESK&&WIN.c.open&&!WIN.c.min))notify(true)}
-function resetChat(){CHAT=[];chatN=0;SEEN.clear();chatReady=false;for(const k in BUB){BUB[k].on=false;BUB[k].g.style.display="none"}renderChat()}
+function resetChat(){CHAT=[];chatN=0;SEEN.clear();chatReady=false;PMS={};PMUN={};PMSEEN.clear();PMN=0;for(const k in BUB){BUB[k].on=false;BUB[k].g.style.display="none"}renderChat()}
 const hm=n=>n>1e12?new Date(n).toTimeString().slice(0,5):"";
 const vnRow=m=>`<span class="vn"><button class="vnp" data-n="${m.n}" onclick="vnPlay(${m.n})">${VN.playing===m.n?"⏸":"▶"}</button><span class="vw">▂▄▆▄▂▅▃▆▂▄</span>${fmt(m.d||0)}</span>`;
 function renderChat(){const pin=E("pin"),feed=E("feed");if(!pin)return;const g=CHAT.filter(m=>m.g).slice(-5).reverse();
 const gm=m=>m.v?`🎤 Voice note ${fmt(m.d||0)} <button class="vnp" data-n="${m.n}" onclick="vnPlay(${m.n})">${VN.playing===m.n?"⏸":"▶"}</button>`:esc(m.t);
 pin.innerHTML='<span class="pl">💬 Chat Guru</span>'+(g.length?`<div class="pm">${gm(g[0])}</div><div class="pold">${g.slice(1).map(m=>`<div class="pm old">${gm(m)}</div>`).join("")}</div>`:'<div class="pm mut">Belum ada pesan dari guru.</div>');
 const near=feed.scrollHeight-feed.scrollTop-feed.clientHeight<40;
-feed.innerHTML=CHAT.map(m=>`<div class="cm${m.g?" gu":""}${ME&&m.id===ME.id?" me":""}"><b>${esc(m.nm)}</b>${ROLE==="guru"?`<button class="del" title="Hapus pesan" onclick="hapusPesan(${m.n})">🗑</button>`:""}${m.v?vnRow(m):esc(m.t)}<i>${hm(m.n)}</i></div>`).join("")||'<div class="mut">Belum ada obrolan.</div>';if(near)feed.scrollTop=feed.scrollHeight}
+feed.innerHTML=CHAT.map(m=>`<div class="cm${m.g?" gu":""}${ME&&m.id===ME.id?" me":""}"><b>${esc(m.nm)}</b>${ROLE==="guru"?`<button class="del" title="Hapus pesan" onclick="hapusPesan(${m.n})">🗑</button>`:""}${m.v?vnRow(m):esc(m.t)}<i>${hm(m.n)}</i></div>`).join("")||'<div class="mut">Belum ada obrolan.</div>';if(near)feed.scrollTop=feed.scrollHeight;try{if(PH.open&&PH.app==="c"&&PH.tab==="g")phChatBody()}catch(e){}}
 function chatTumbuh(){const t=E("ci"),c=E("cc");if(!t)return;t.style.height="36px";t.style.height=Math.min(96,t.scrollHeight)+"px";if(c)c.textContent=t.value.length>300?t.value.length.toLocaleString("id-ID")+" / "+t.maxLength.toLocaleString("id-ID")+" huruf":""}
 function sendChat(){const i=E("ci"),t=i.value.trim();if(!t||i.disabled)return;i.value="";chatTumbuh();i.blur();gt("kirimChatPanjang",t).then(m=>{addChat([m]);if(m.s){const n=E("cn");n.textContent="Pesanmu disensor karena mengandung kata kasar. Mari berbahasa sopan.";setTimeout(()=>{n.textContent=""},4000)}}).catch(e=>{const n=E("cn");n.textContent=e.message;setTimeout(()=>{n.textContent=""},3000)})}
 function logout(){if(locked())return;resetApp()}
@@ -480,7 +524,7 @@ let TIMERS=[];
 function resetApp(){
 TIMERS.forEach(clearInterval);TIMERS=[];clearTimeout(endTimer);clearTimeout(endArm);clearTimeout(kArm);endArm=0;kArm=0;
 try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});navigator.keyboard&&navigator.keyboard.unlock&&navigator.keyboard.unlock()}catch(e){}
-muStop();vnReset();deskTeardown();applyRoster([]);resetChat();
+muStop();vnReset();phoneReset();deskTeardown();applyRoster([]);resetChat();
 S.forEach(s=>{s.st=null;s.hand=false;s.walk=false;s.off=false;s.kick=false;s.cur=false;drawS(s)});
 store(null);PK={};PROF={kulit:"",saldo:0,barang:{},pakai:{},poin:0,riwayat:[],masak:0};GSK="";GT="";GM2="";FOOD={};TSEL={};tutupKantin();paintGuru();TOKEN="";ROLE=null;ME=null;ST={};seenSt="";JW=[];SOAL=null;SV=-1;ED=null;mine=null;KICKED=false;TANYA=[];tqSig="";PANT={};ONL=[];KICKS=[];SEL=-1;RUN=null;NILAI=null;warn=null;bypass=false;wasFull=false;lockKey="";curSid=-1;rosterV=-1;wasRun=false;lastView="";busy=false;phase=0;LUAR="";jwSig="";syncing=false;
 me.walk=false;T.x=400;T.y=135;T.a=Math.PI/2;Tt.x=400;Tt.y=135;LOC="kelas";PASS=null;WCS=null;WCQ=[];WCM={};camManual=false;OFFS=0;wcSig="";LUARF=false;setFloor(0);
@@ -499,7 +543,7 @@ function muteUI(){gameBtn();const kb=E("kuncibtn");if(ROLE==="guru"){kb.style.di
 // ---- gerbang login ----
 function gs(f,...a){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:f,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error==="Fungsi tidak dikenal"?'Server belum diperbarui: fungsi "'+f+'" belum ada. Perbarui Api.gs lalu Deploy > Manage deployments > New version.':j.error);return j.data})}
 // ---- pemeriksaan server dan sistem ----
-const VERSI_PERLU=6,FUNGSI_PERLU=["versi","materiBaca","materiUbah","setGender","kirimVN","jawabUjian","kirimChatPanjang","setState","sync"];
+const VERSI_PERLU=7,FUNGSI_PERLU=["versi","materiBaca","materiUbah","setGender","kirimVN","jawabUjian","kirimChatPanjang","setState","sync","kontakOnline","pmKirim","sgKirim","sgAmbil","daftarSiswa","hapusSiswa"];
 let SERVER_INFO=null;
 function cekServer(){return gs("versi").then(r=>({ok:true,v:r.v,kurang:FUNGSI_PERLU.filter(f=>r.f.indexOf(f)<0)})).catch(e=>({ok:false,err:String(e.message||e)})).then(i=>{SERVER_INFO=i;bannerServer(i);return i})}
 function bannerServer(i){let b=E("verban");const salah=!i.ok||i.v<VERSI_PERLU||i.kurang.length;if(!salah){if(b)tutupBanner();return}
@@ -544,7 +588,7 @@ const t=lbl(s);E("s"+i).querySelector(".nm").textContent=t;E("w"+i).querySelecto
 mine=ME&&ME.role==="siswa"?S.find(s=>s.id===ME.id)||null:null;if(phase===1&&ROLE==="guru")render1();renderRoster();kunciUI()}
 const myPos=()=>ROLE==="guru"?{x:T.x,y:T.y,s:0}:(me.walk?{x:me.x,y:me.y,s:0}:{x:0,y:0,s:1});
 async function syncTick(){if(!TOKEN||!ROLE)return;syncing=true;try{
-const r=await gt("sync",myPos(),chatN);if(r.now)OFFS=r.now-Date.now();if(SYNC_ERR){SYNC_ERR=0}netSet("● Tersambung");
+const r=await gt("sync",myPos(),chatN,PMN,SGN);if(r.now)OFFS=r.now-Date.now();if(SYNC_ERR){SYNC_ERR=0}netSet("● Tersambung");
 if(ROLE==="guru"){if(r.sid!==ST.sid){if(ST.sid&&!r.sid&&r.st===""&&ST.fase>0){push(null);netSet("● Status kelas dipulihkan ke server",1)}return}}
 else{
 if(r.sid!==curSid){curSid=r.sid;resetChat();TANYA=[];tqSig="";S.forEach(s=>{s.st=null;s.hand=false;s.walk=false});me.walk=false}
@@ -555,7 +599,7 @@ if(r.rv!==rosterV){rosterV=r.rv;applyRoster(await gt("roster"));loadPK()}
 const P=r.pos||{};
 S.forEach(s=>{if(s.empty||s===mine)return;const v=P[s.id],w=!!v&&v[2]===0;if(w){s.tx=v[0];s.ty=v[1];if(!s.walk){s.px=s.tx;s.py=s.ty}}if(w!==s.walk){s.walk=w;drawS(s)}});
 if(ROLE!=="guru"&&P.guru){Tt.x=P.guru[0];Tt.y=P.guru[1]}
-if(r.chat&&r.chat.length)addChat(r.chat);chatReady=true;
+if(r.chat&&r.chat.length)addChat(r.chat);chatReady=true;if(r.pm&&r.pm.length)addPM(r.pm);if(r.sg&&r.sg.length)sgProses(r.sg);
 if(r.hapus&&r.hapus.length){const b4=CHAT.length;CHAT=CHAT.filter(m=>r.hapus.indexOf(m.n)<0);if(CHAT.length!==b4)renderChat()}
 {const W=r.warna||{};let ch=false;for(const id in W){const x=S.find(q=>q.id===id&&!q.empty);if(!x||(ME&&id===ME.id&&(cwT||cwP)))continue;if(x.baju!==W[id][0]||x.celana!==W[id][1]){x.baju=W[id][0];x.celana=W[id][1];paintS(x);ch=true}}if(ch)renderRoster()}
 TANYA=r.tanya||[];{const sg=JSON.stringify(TANYA);if(sg!==tqSig){tqSig=sg;applyTanya();if(ROLE==="guru")renderTanya();else if(phase===2)renderTanyaSiswa()}}
@@ -566,7 +610,7 @@ if(phase===1){const H=r.hands||[];let any=false;real().forEach(s=>{const up=H.in
 else{if(r.nilai){if(JSON.stringify(r.nilai)!==JSON.stringify(NILAI)){NILAI=r.nilai;if(phase===4)stu4()}}
 if(r.st&&r.st!==seenSt){seenSt=r.st;ST=JSON.parse(r.st);await applyState()}}
 syncLoc();if(ROLE==="siswa"){stuRender();ensureSoal()}
-}catch(e){SYNC_ERR++;netSet("● Sinkron terputus ("+(e&&e.message||"error")+"), menyambung ulang...",1);console.warn("sync:",e&&e.stack||e)}finally{syncing=false}}
+}catch(e){if(ROLE==="siswa"&&/Tidak diizinkan/i.test(String(e&&e.message||""))){resetApp();setTimeout(()=>{const r=E("rm");if(r)r.textContent="Akunmu sudah tidak terdaftar di kelas ini (dihapus oleh guru). Hubungi Pak Afif."},60);syncing=false;return}SYNC_ERR++;netSet("● Sinkron terputus ("+(e&&e.message||"error")+"), menyambung ulang...",1);console.warn("sync:",e&&e.stack||e)}finally{syncing=false}}
 // ---- tampilan siswa ----
 function stu1(){setPhase(1);const f=ST.fase;panel(f===1?`<h2>Absensi</h2><p>Pak Afif membuka absensi. Kalau kamu hadir, angkat tangan:</p><button class="pri" onclick="hand()">✋ Angkat tangan (saya hadir)</button><p id="hm"></p>`:(f===0&&wasRun)?`<h2>Kelas telah selesai</h2><p>Terima kasih, ${esc(ME.name)}. Obrolan kelas sudah dibersihkan. Kamu akan kembali ke halaman login sebentar lagi.</p><button onclick="logout()">Ke halaman login sekarang</button>`:`<h2>Halo, ${esc(ME.name)}</h2><p>Menunggu Pak Afif memulai. Layar berubah sendiri.</p>`);
 if(f===0&&wasRun){cap("Kelas selesai. Kembali ke halaman login.");clearTimeout(endTimer);endTimer=setTimeout(logout,END_DELAY)}}
@@ -636,7 +680,7 @@ function navQ(d){const n=ST.q+d;if(n<0||n>=SOAL.length)return;push({q:n});view()
 async function showPick(){setPhase(0);ST={};E("ctrl").style.display="none";$("#panel").style.display="";panel("<h2>Mulai kelas</h2><p>Memuat...</p>");qMode();
 let d;try{d=await gt("statusKelas")}catch(e){panel("<h2>Gagal memuat</h2><p>"+esc(e.message)+"</p>");return}
 RUN=null;try{const o=d.st?JSON.parse(d.st):null;if(o&&o.fase>0)RUN=o}catch(e){}
-panel(`<h2>Mulai kelas</h2>`+(RUN?`<p>Kelas <b>${esc(RUN.kelas)}</b> masih berjalan.</p><div class="row"><button class="pri" onclick="resume()">Lanjutkan kelas ini</button></div><p class="mut" style="margin:10px 0 4px">Atau mulai kelas baru (obrolan dan absensi mulai dari kosong):</p>`:`<p class="mut" style="margin:4px 0">Pilih rombel yang akan belajar. Obrolan selalu mulai dari kosong.</p>`)+(d.kelas.length?`<div class="row"><select id="kl" style="padding:8px">${d.kelas.map(k=>`<option value="${esc(k.k)}">${esc(k.k)} (${k.n} siswa)</option>`).join("")}</select><button class="pri" onclick="startKelas()">Mulai kelas baru</button></div>`:'<p>Belum ada siswa yang mendaftar.</p>')+`<div class="row"><button onclick="showPick()">↻ Muat ulang daftar kelas</button></div>`)}
+panel(`<h2>Mulai kelas</h2>`+(RUN?`<p>Kelas <b>${esc(RUN.kelas)}</b> masih berjalan.</p><div class="row"><button class="pri" onclick="resume()">Lanjutkan kelas ini</button></div><p class="mut" style="margin:10px 0 4px">Atau mulai kelas baru (obrolan dan absensi mulai dari kosong):</p>`:`<p class="mut" style="margin:4px 0">Pilih rombel yang akan belajar. Obrolan selalu mulai dari kosong.</p>`)+(d.kelas.length?`<div class="row"><select id="kl" style="padding:8px">${d.kelas.map(k=>`<option value="${esc(k.k)}">${esc(k.k)} (${k.n} siswa)</option>`).join("")}</select><button class="pri" onclick="startKelas()">Mulai kelas baru</button></div>`:'<p>Belum ada siswa yang mendaftar.</p>')+`<div class="row"><button onclick="showPick()">↻ Muat ulang daftar kelas</button><button onclick="kelolaSiswa()">👥 Kelola siswa</button></div>`)}
 function resume(){ST=RUN;ctrlInit();muApply();SV=ST.sv||-1;curSid=ST.sid;resetChat();rosterV="";applyRoster([]);applyBoard(ST.board);muteUI();view();cap("Melanjutkan kelas "+ST.kelas+".");syncTick()}
 function startKelas(){newSession(E("kl").value)}
 async function newSession(kelas){applyRoster([]);resetChat();TANYA=[];tqSig="";renderTanya();ST={fase:1,sid:Date.now(),kelas,sv:Date.now(),rd:0,wc:{max:2,menit:5,auto:false},board:null,kurs:500};JW=[];SV=ST.sv;curSid=ST.sid;rosterV="";applyBoard(null);await push(null,true);muteUI();ctrlInit();muApply();view();cap("Selamat pagi. Absensi dibuka: siswa mengangkat tangan di layarnya.");syncTick()}
@@ -711,7 +755,7 @@ b.innerHTML=`<div class="mut" style="font-size:13px">Pantauan: online ${rs.filte
 function seatBox(i){if(S[i].empty)return;SEL=SEL===i?-1:i;renderSeatBox()}
 function renderSeatBox(){const b=E("sbox");if(!b)return;if(SEL<0||!S[SEL]||S[SEL].empty){b.innerHTML="";b.dataset.sg="";return}
 const s=S[SEL],k=KICKS.indexOf(s.id)>=0,p=PANT[s.id];const sg=SEL+"|"+k+"|"+s.off+"|"+(p?p.n:0);if(b.dataset.sg===sg&&b.innerHTML)return;b.dataset.sg=sg;
-b.innerHTML=`<div class="row" style="margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><b>${esc(s.n)}</b><span class="mut">${esc(s.kelas)} · ${esc(s.asrama)} · ${k?"dikeluarkan":s.off?"offline":"online"}${p?" · ⚠ "+p.n+"x":""}</span>${k?`<button onclick="izinkan('${s.id}')">Izinkan masuk lagi</button>`:`<button id="kbtn" onclick="keluarkanArm('${s.id}')">Keluarkan dari kelas</button>`}<button onclick="SEL=-1;renderSeatBox()">Tutup</button></div>${bonusRow(s)}`}
+b.innerHTML=`<div class="row" style="margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><b>${esc(s.n)}</b><span class="mut">${esc(s.kelas)} · ${esc(s.asrama)} · ${k?"dikeluarkan":s.off?"offline":"online"}${p?" · ⚠ "+p.n+"x":""}</span>${k?`<button onclick="izinkan('${s.id}')">Izinkan masuk lagi</button>`:`<button id="kbtn" onclick="keluarkanArm('${s.id}')">Keluarkan dari kelas</button>`}<button onclick="hapusDialog('${s.id}')" style="color:var(--bad)">🗑 Hapus siswa</button><button onclick="SEL=-1;renderSeatBox()">Tutup</button></div>${bonusRow(s)}`}
 let kArm=0;
 function keluarkanArm(id){const b=E("kbtn");if(!kArm){kArm=setTimeout(()=>{kArm=0;if(E("kbtn"))E("kbtn").textContent="Keluarkan dari kelas"},4000);b.textContent="Klik lagi untuk mengeluarkan";return}
 clearTimeout(kArm);kArm=0;gt("keluarkan",id).then(()=>{if(KICKS.indexOf(id)<0)KICKS.push(id);const s=S.find(x=>x.id===id);if(s){s.kick=true;drawS(s)}renderSeatBox();renderPant();cap((s?s.n:"Siswa")+" dikeluarkan dari kelas.")}).catch(e=>cap(e.message))}
@@ -731,7 +775,7 @@ const wcErr=e=>{if(E("wcm"))E("wcm").textContent=e.message};
 function wcMinta(){gt("izinWC",true).then(()=>{WCS={st:"minta",pos:1};renderWCS();syncTick()}).catch(wcErr)}
 function wcBatal(){gt("izinWC",false).then(()=>{WCS=null;renderWCS()}).catch(wcErr)}
 function wcKembali(){gt("kembaliWC").then(()=>{WCS=null;wcSig="";syncLoc();stuRender()}).catch(e=>cap(e.message))}
-function tickCD(){if(!ROLE)return;const n=nowS();gameCheck();ackPoll();fiturTick();
+function tickCD(){if(!ROLE)return;const n=nowS();gameCheck();ackPoll();fiturTick();phoneTick();
 if(ROLE==="siswa"){if(LUARF||KICKED)return;syncLoc();stuRender();const t=breakActive()?ST.istirahat.sampai:(WCS&&WCS.st==="dalam"?WCS.until:0),cd=E("cd");if(cd&&t)cd.textContent=fmt(t-n)}
 else{if(ST.istirahat&&ST.istirahat.sampai<=n)ST.istirahat=null;syncLoc();ctrlUI();document.querySelectorAll(".wcd").forEach(e=>{e.textContent="sisa "+fmt(+e.dataset.u-n)})}}
 // guru: batas kamar mandi, istirahat, daftar izin
@@ -916,7 +960,7 @@ function materiReader(){const b=E("dwkb");if(!b||!MR)return;const f=fmtBuku(MR.i
 b.innerHTML=`<div class="mrbar"><button onclick="materiTutup()">◀ Kembali</button><span style="flex:1"></span>${f.toc.length>1?`<select onchange="mrLoncat(this.value)" style="max-width:140px;padding:2px 4px;font-size:12px"><option value="">Daftar isi</option>${f.toc.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join("")}</select>`:""}<button onclick="mrFont(-1)" title="Perkecil huruf">A−</button><button onclick="mrFont(1)" title="Perbesar huruf">A+</button><button onclick="materiLebar()" title="Perlebar jendela">⤢</button></div><div class="mrscroll" id="mrs"><article class="buku" style="font-size:${MRF}px"><h1 class="bk-judul">${esc(MR.t)}</h1><div class="bk-meta">${MR.j==="tugas"?"Tugas":"Materi"} · ${esc(MR.w)} · ${MR.isi.length.toLocaleString("id-ID")} huruf</div>${f.html}${MR.j==="tugas"&&ROLE==="siswa"?`<div class="bk-tugas"><b>Kirim tugas</b>${tugasBox(MR.id)}</div>`:""}</article></div>`}
 function mrFont(d){MRF=Math.max(12,Math.min(28,MRF+d*2));const a=document.querySelector("#dwkb .buku");if(a)a.style.fontSize=MRF+"px"}
 function mrLoncat(i){const e=E("mh"+i);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})}
-function materiLebar(){const w=E("dwk");if(!w)return;MWIDE=!MWIDE;const W=E("dwork").clientWidth,H=E("dwork").clientHeight,IW=E("dicons").offsetWidth+16;
+function materiLebar(){const w=E("dwk");if(!w||(PH.open&&PH.app==="k"))return;MWIDE=!MWIDE;const W=E("dwork").clientWidth,H=E("dwork").clientHeight,IW=E("dicons").offsetWidth+16;
 if(MWIDE){w.style.left=IW+"px";w.style.top="8px";w.style.width=(W-IW-10)+"px";w.style.height=(H-16)+"px"}else{WIN.k.placed=false;placeWin("k")}}
 // teks materi -> HTML: judul, paragraf, daftar, kutipan, kode, tabel, gambar
 function fmtBuku(t){const L=String(t||"").replace(/\r/g,"").split("\n"),toc=[];let h="",p=[],lst=null,tb=[],bq=[],code=null;
@@ -1067,9 +1111,9 @@ case"h_cepol":return Ci(4.3,0,-1)+`<circle cx="${cx}" cy="${cy-1}" r="4.3" fill=
 case"h_jambul":return El(4,3,0,-6);case"h_keriting":return Ci(9.6,0,0);default:return""}}
 function paintGuru(){const h=tg.querySelector(".head");if(h)h.style.fill=GSK||"";const a=tg.querySelector(".acc");if(a)a.innerHTML=accTop(GT,0,0,9)}
 function ownPK(){renderWid();if(ME)PK[ME.id]={k:PROF.kulit||"",g:PROF.gender||"",p:PROF.pakai||{}}}
-function applyPK(){S.forEach(s=>{if(s.empty)return;s.skin=skinOf(s.id);setLook(s);paintS(s)});const g=PK.guru||{};GSK=g.k||"";GT=(g.p||{}).topi||"";GM2=(g.p||{}).mata||"";paintGuru();renderRoster();if(WIN.t.open)renderToko()}
+function applyPK(){S.forEach(s=>{if(s.empty)return;s.skin=skinOf(s.id);setLook(s);paintS(s)});const g=PK.guru||{};GSK=g.k||"";GT=(g.p||{}).topi||"";GM2=(g.p||{}).mata||"";paintGuru();renderRoster();if(tokoShown())renderToko()}
 async function loadPK(){if(!TOKEN)return;try{const r=await gt("profilKelas");if(!TOKEN)return;PK=r||{};if(ME&&PROF&&PROF.pakai)ownPK();applyPK()}catch(e){}}
-async function loadProf(){if(!TOKEN)return;try{const p=await gt("profilSaya");PROF=p;TOKO=p.toko||{};WARNA=p.warna||{};KANTIN=p.kantin||{};MISI_D=p.misi||MISI_D;LEN_D=p.lencana||LEN_D;if(p.bonus&&p.bonus.length)cap("💝 Bonus dari Pak Afif: "+p.bonus.map(b=>rp(b.n)+" ("+b.a+")").join(", "));ownPK();applyPK();if(WIN.p.open)prestasiRender();if(WIN.g.open&&!GM.run&&GM.scr==="menu")gameMenu()}catch(e){}}
+async function loadProf(){if(!TOKEN)return;try{const p=await gt("profilSaya");PROF=p;TOKO=p.toko||{};WARNA=p.warna||{};KANTIN=p.kantin||{};MISI_D=p.misi||MISI_D;LEN_D=p.lencana||LEN_D;if(p.bonus&&p.bonus.length)cap("💝 Bonus dari Pak Afif: "+p.bonus.map(b=>rp(b.n)+" ("+b.a+")").join(", "));ownPK();applyPK();if(WIN.p.open)prestasiRender();if((WIN.g.open||(PH.open&&PH.app==="g"))&&!GM.run&&GM.scr==="menu")gameMenu()}catch(e){}}
 function setKulit(c){if(!ME)return;PROF.kulit=c;ownPK();applyPK();gt("simpanKulit",c).catch(e=>{WM=e.message;renderRoster()})}
 // wallet di panel avatar
 function walletHTML(){const r=(PROF.riwayat||[]).slice(-3).reverse();return `<div class="wal"><div class="wh2"><b>💳 Wallet</b><span class="mut">⭐ ${PROF.poin||0} poin</span></div><div class="wrp">${rp(PROF.saldo)}</div>${bdgMini()}${r.length?r.map(x=>`<div class="wtx"><span>${esc(x.t)}</span><b>${x.k}${rp(x.n).slice(3)}</b></div>`).join(""):'<div style="font-size:11px;opacity:.9">Uang didapat dari mengerjakan soal.</div>'}</div>`}
@@ -1101,7 +1145,7 @@ function pakaiItem(j,k,c){gt("pakaiBarang",j,k,c).then(terapProf).catch(e=>tokoM
 // uang dari soal
 let NK=0,KR="",KL="";
 function klaimNilai(n){const kr=ST.sid+":"+(ST.rd||0);if(KR!==kr){KR=kr;NK=0;KL=""}const k=kr+":"+n.skor;if(KL===k)return;KL=k;
-gt("klaimNilai").then(r=>{PROF.saldo=r.saldo;PROF.poin=r.poin;PROF.riwayat=r.riwayat;NK=r.total;renderRoster();renderWid();if(phase===4)stu4();if(WIN.t.open)renderToko()}).catch(e=>{KL=""})}
+gt("klaimNilai").then(r=>{PROF.saldo=r.saldo;PROF.poin=r.poin;PROF.riwayat=r.riwayat;NK=r.total;renderRoster();renderWid();if(phase===4)stu4();if(tokoShown())renderToko()}).catch(e=>{KL=""})}
 // ---- kantin ----
 const KURSI=[];[110,250,390,530].forEach(tx=>[190,290,390].forEach(ty=>[[-36,0,0],[36,0,Math.PI],[0,-36,Math.PI/2],[0,36,-Math.PI/2]].forEach(d=>KURSI.push({x:tx+d[0],y:ty+d[1],a:d[2]}))));
 for(let x=100;x<=560;x+=60)KURSI.push({x,y:452,a:Math.PI/2});
@@ -1128,7 +1172,7 @@ const GM={g:"",scr:"menu",raf:0,iv:0,run:false};
 function gameLocked(){if(ROLE!=="siswa")return"";if(ST.game===false)return"Game sedang dimatikan oleh Pak Afif.";if(ST.fase===3)return"Game dikunci selama soal berlangsung.";return""}
 function gameStop(){GM.run=false;clearInterval(GM.iv);GM.iv=0;cancelAnimationFrame(GM.raf);GM.raf=0}
 function gameCheck(){if(GM.run&&gameLocked()){gameStop();gameMenu()}}
-function gameBtn(){const b=E("gamebtn");if(b&&ROLE==="guru"){b.style.display="";E("rekapbtn").style.display="";b.textContent=ST.game===false?"🎮 Game siswa: mati":"🎮 Game siswa: aktif"}gameCheck();if(WIN.g.open&&!GM.run&&E("dwgb")&&(GM.scr==="menu"||gameLocked()))gameMenu()}
+function gameBtn(){const b=E("gamebtn");if(b&&ROLE==="guru"){b.style.display="";E("rekapbtn").style.display="";b.textContent=ST.game===false?"🎮 Game siswa: mati":"🎮 Game siswa: aktif"}gameCheck();if((WIN.g.open||(PH.open&&PH.app==="g"))&&!GM.run&&E("dwgb")&&(GM.scr==="menu"||gameLocked()))gameMenu()}
 function toggleGame(){push({game:ST.game===false});muteUI()}
 function gameMenu(){gameStop();GM.scr="menu";const b=E("dwgb");if(!b)return;const L=gameLocked();
 b.innerHTML=`<div id="gm"><div class="row" style="margin:0 0 6px"><h3 style="margin:0">🎮 Game</h3>${ROLE==="siswa"?`<span class="mut" style="margin-left:auto">Level masak ${masakLv()}</span>`:""}</div>${L?`<p style="color:var(--bad)">${esc(L)}</p>`:`<p class="mut" style="margin:0 0 6px">Main sebentar supaya tidak bosan. Game hanya hiburan. Uang didapat dari mengerjakan soal.</p><button class="gbtn" onclick="masakMenu()"><span class="e">🍳</span><span><b>Warung Masak</b><span class="mut">Pilih menu, masukkan bahan, lalu masak dengan tepat. Ada level.</span></span></button><button class="gbtn" onclick="tembakStart()"><span class="e">🎈</span><span><b>Tembak Balon</b><span class="mut">Letuskan balon warna-warni (45 detik)</span></span></button><button class="gbtn" onclick="kabelStart()"><span class="e">🔌</span><span><b>Susun Kabel UTP</b><span class="mut">Urutkan 8 kabel T568A / T568B seperti saat crimping</span></span></button><button class="gbtn" onclick="subStart()"><span class="e">🧮</span><span><b>Latihan Subnetting</b><span class="mut">Network, broadcast, host, dan mask (8 soal)</span></span></button><button class="gbtn" onclick="portStart()"><span class="e">🔗</span><span><b>Cocokkan Port</b><span class="mut">Pasangkan nomor port dengan protokolnya</span></span></button><button class="gbtn" onclick="topoStart()"><span class="e">🌐</span><span><b>Bangun Topologi</b><span class="mut">Sambungkan router, switch, dan PC sesuai skenario</span></span></button>`}</div>`}
@@ -1175,7 +1219,7 @@ const PORTS=[[21,"FTP"],[22,"SSH"],[23,"Telnet"],[25,"SMTP"],[53,"DNS"],[67,"DHC
 let PM=null;
 function portStart(){if(gameLocked())return gameMenu();gameStop();GM.scr="port";const ps=ujAcak(PORTS.length,Math.random).slice(0,6).map(i=>PORTS[i]);
 PM={ps,kiri:ujAcak(6,Math.random),kanan:ujAcak(6,Math.random),sel:null,ok:{},salah:0,t0:Date.now(),dur:60000,flash:null};GM.run=true;GM.iv=setInterval(portTick,500);portDraw()}
-function portTick(){if(!GM.run||!PM||!DESK||!WIN.g.open||WIN.g.min){gameStop();return}const s=Math.ceil((PM.t0+PM.dur-Date.now())/1000),e=E("pmt");if(e)e.textContent=Math.max(0,s);if(s<=0)portAkhir(false)}
+function portTick(){if(!GM.run||!PM||!gameShown()){gameStop();return}const s=Math.ceil((PM.t0+PM.dur-Date.now())/1000),e=E("pmt");if(e)e.textContent=Math.max(0,s);if(s<=0)portAkhir(false)}
 function portDraw(){if(!PM)return;const f=(side,i)=>PM.sel&&PM.sel.side===side&&PM.sel.i===i;
 gmBody(`<div class="row" style="margin:0 0 4px"><b>🔗 Cocokkan Port</b><span class="mut" style="margin-left:auto">⏱ <b id="pmt">${Math.max(0,Math.ceil((PM.t0+PM.dur-Date.now())/1000))}</b> dtk · salah ${PM.salah}</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div>${PM.kiri.map(i=>`<button class="pmb${PM.ok[i]?" ok":""}${f("L",i)?" sel":""}" ${PM.ok[i]?"disabled":""} onclick="portPilih('L',${i})">Port <b>${PM.ps[i][0]}</b></button>`).join("")}</div><div>${PM.kanan.map(i=>`<button class="pmb${PM.ok[i]?" ok":""}${f("R",i)?" sel":""}${PM.flash===i?" bad":""}" ${PM.ok[i]?"disabled":""} onclick="portPilih('R',${i})">${PM.ps[i][1]}</button>`).join("")}</div></div><div class="mut" style="font-size:12px;margin-top:6px">Klik satu port, lalu klik protokol pasangannya.</div>`)}
 function portPilih(side,i){if(!PM||!GM.run||PM.ok[i])return;
@@ -1219,7 +1263,7 @@ function masakMulai(){if(!MK||MK.fase!=="bahan"||!masakCocok())return;MK.fase="b
 function masakBar(){const b=E("dwgb");if(!b||!MK)return;MK.w=masakZona(MK.lv);MK.a=.08+Math.random()*(.84-MK.w);MK.t0=performance.now();MK.u=0;
 b.innerHTML=`<div id="gm"><div class="row" style="margin:0 0 2px"><b>${MK.rec.e} ${MK.rec.n}</b><span class="mut" style="margin-left:auto">Tahap ${MK.tahap+1}/${MK.st}: ${TAHAP[MK.tahap]||"Angkat"} · Level ${MK.lv}</span></div><p class="mut" style="margin:2px 0 0;font-size:12px">Tekan saat garis putih ada di zona hijau. Merah artinya mentah atau gosong.</p><div class="mbar" id="mbar" onpointerdown="masakAngkat()"><div class="gz" style="left:${MK.a*100}%;width:${MK.w*100}%"></div><div class="mcur" id="mcur"></div></div><div class="row" style="justify-content:center"><button class="pri" style="font-size:16px;padding:10px 22px" onclick="masakAngkat()">🍳 Sekarang!</button></div><div class="mut" style="text-align:center;min-height:18px">${esc(MK.msg)}</div></div>`;
 cancelAnimationFrame(GM.raf);GM.raf=requestAnimationFrame(masakLoop)}
-function masakLoop(now){if(!GM.run||!MK||MK.fase!=="bar")return;if(!DESK||!WIN.g.open||WIN.g.min){gameStop();return}
+function masakLoop(now){if(!GM.run||!MK||MK.fase!=="bar")return;if(!gameShown()){gameStop();return}
 const p=((now-MK.t0)/1000*masakKec(MK.lv))%2;MK.u=p<1?p:2-p;const c=E("mcur");if(c)c.style.left=(MK.u*100)+"%";GM.raf=requestAnimationFrame(masakLoop)}
 function masakAngkat(){if(!GM.run||!MK||MK.fase!=="bar")return;const u=MK.u;
 if(u>=MK.a&&u<=MK.a+MK.w){MK.tahap++;if(MK.tahap>=MK.st)return masakHasil(true);MK.msg="Pas! Lanjut ke tahap berikutnya.";masakBar()}
@@ -1236,7 +1280,7 @@ const cv=E("tbc");TB={cx:cv.getContext("2d"),t0:performance.now(),dur:45000,skor
 cv.onpointerdown=e=>{if(!GM.run)return;const r=cv.getBoundingClientRect();tembakHit((e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height)};
 GM.g="tembak";GM.scr="tembak";GM.run=true;GM.raf=requestAnimationFrame(tembakLoop)}
 function tembakHit(x,y){for(let i=TB.bal.length-1;i>=0;i--){const b=TB.bal[i];if(Math.hypot((x-b.x)/.9,y-b.y)<=b.r*1.1){TB.skor=Math.max(0,TB.skor+b.v);TB.pop.push({x:b.x,y:b.y,t:0,v:b.v});TB.bal.splice(i,1);return}}}
-function tembakLoop(now){if(!GM.run)return;if(!DESK||!WIN.g.open||WIN.g.min){gameStop();return}
+function tembakLoop(now){if(!GM.run)return;if(!gameShown()){gameStop();return}
 const T0=TB,c=T0.cx,W=400,H=270,dt=Math.min(.05,(now-T0.last)/1000),el=now-T0.t0;T0.last=now;
 if(el>=T0.dur){gameEnd("tembak",T0.skor);return}
 T0.next-=dt;if(T0.next<=0){T0.next=.35+Math.random()*.4;const bad=Math.random()<.14,small=!bad&&Math.random()<.3,r=small?15:24+Math.random()*6;T0.bal.push({x:r+Math.random()*(W-2*r),y:H+r,r,vy:(small?95:55)+Math.random()*35,c:bad?"#222":["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#8e44ad","#d81b60"][Math.floor(Math.random()*7)],bad,v:bad?-15:(small?20:10),ph:Math.random()*6})}
@@ -1318,13 +1362,130 @@ b.innerHTML=`<div id="mu"><div class="mnow${cur?" on":""}"><div class="eq"><i></
 <div class="mvol">🔈<input type="range" id="muvol" min="0" max="100" value="${Math.round(MU.vol*100)}" oninput="muVol(this.value)">🔊</div>
 ${TRACKS.map(t=>{const on=cur===t.id;let btn;if(guru)btn=on&&MU.src==="kelas"?`<button onclick="muKelasStop()">■ Henti</button>`:`<button class="pri" onclick="muKelas('${t.id}')">▶ Untuk kelas</button>`;else if(kelas)btn=`<span class="mut">${on?"sedang diputar":"musik kelas aktif"}</span>`;else if(bebas)btn=on?`<button onclick="muStop()">■ Henti</button>`:`<button class="pri" onclick="muPlay('${t.id}','sendiri')">▶ Putar</button>`;else btn='<span class="mut">dikunci guru</span>';return `<div class="mtr${on?" on":""}"><div><b>${esc(t.n)}</b><div class="mut">${esc(t.d)}</div></div>${btn}</div>`}).join("")}
 ${guru?`<label class="mchk"><input type="checkbox" ${bebas?"checked":""} onchange="muBebas(this.checked)"> Izinkan siswa memutar musik sendiri</label>`:""}<p class="mut" id="mumsg" style="margin:6px 0 0"></p></div>`}
+// ---- HP: Game, Chat (grup kelas, pesan pribadi, video call), Toko, Materi. Siswa hanya di luar kelas; guru kapan saja ----
+const PH={open:false,app:"",tab:"g",peer:null};
+let PMS={},PMN=0,PMUN={},PMSEEN=new Set(),KONTAK=[],KT=0,KSG="",SGN=0,SGSEEN=new Set(),CALL=null,SGT=0,SGB=false,RING=0,PHTO=0;
+const gameShown=()=>(DESK&&WIN.g.open&&!WIN.g.min)||(PH.open&&PH.app==="g");
+const tokoShown=()=>WIN.t.open||(PH.open&&PH.app==="t");
+const hpBoleh=()=>ROLE==="guru"||(ROLE==="siswa"&&LOC==="luar"&&!KICKED);
+const PMTOT=()=>Object.keys(PMUN).reduce((a,k)=>a+PMUN[k],0);
+const HPAPPS=()=>ROLE==="guru"?[["c","💬","Chat"]]:[["g","🎮","Game"],["c","💬","Chat"],["t","🛒","Toko"],["k","📚","Materi"]];
+const nameOf=id=>{if(id==="guru")return"Pak Afif";const s=S.find(x=>x.id===id&&!x.empty);if(s)return s.n;const e=(PMS[id]||[]).find(x=>x.f===id);return e?e.nm:"Teman"};
+(function(){const p=document.createElement("div");p.id="phone";p.innerHTML='<div class="ph-bar"><span id="phclk">--:--</span><span id="phtt">Ponsel</span><button onclick="phoneTutup()" title="Tutup HP">✕</button></div><div id="phs"></div><div class="ph-nav"><button onclick="phoneHome()" title="Beranda">⌂</button></div>';E("wrap").appendChild(p)})();
+function phoneBtnUI(){const b=E("phbtn");if(!b)return;const ok=!!ROLE&&hpBoleh(),n=PMTOT();b.style.display=ok?"":"none";b.textContent=(PH.open?"📱 Tutup HP":"📱 Buka HP")+(n&&!PH.open?" ("+n+" pesan baru)":"")}
+function togglePhone(){if(!ROLE)return;if(PH.open)return phoneTutup();if(!hpBoleh()){cap("HP hanya boleh dipakai di luar kelas (kantin atau toilet). Di dalam kelas gunakan laptop.");return}phoneBuka()}
+function phoneBuka(){if(!hpBoleh())return;PH.open=true;E("phone").style.display="flex";if(ROLE==="siswa"&&DESK)showDesk(false);phoneRender();phoneBtnUI()}
+function phDetach(){const scr=E("phs");["g","t","k"].forEach(x=>{const b=E("dw"+x+"b");if(b&&scr&&b.parentNode===scr)E("dw"+x).appendChild(b)})}
+function phoneTutup(){if(CALL)vcAkhiri("Panggilan diakhiri");gameStop();PH.open=false;PH.app="";PH.peer=null;const p=E("phone");if(p)p.style.display="none";phDetach();phoneBtnUI()}
+function phoneReset(){if(CALL){try{vcSelesai("")}catch(e){}}ringStop();gameStop();PH.open=false;PH.app="";PH.tab="g";PH.peer=null;const p=E("phone");if(p)p.style.display="none";phDetach();PMS={};PMN=0;PMUN={};PMSEEN.clear();KONTAK=[];KT=0;KSG="";SGN=0;SGSEEN.clear();clearInterval(SGT);SGT=0;SGB=false;phoneBtnUI()}
+function phoneHome(){if(CALL)return;PH.app="";PH.peer=null;phoneRender()}
+function phoneApp(k){PH.app=k;if(k==="c"){PH.peer=null;if(!PH.tab)PH.tab="g"}phoneRender()}
+function phoneRender(){const scr=E("phs");if(!scr)return;phDetach();gameStop();
+if(CALL){vcRender();return}
+if(!PH.app){const n=PMTOT();E("phtt").textContent="Ponsel";scr.innerHTML=`<div class="ph-home">${HPAPPS().map(a=>`<button class="ph-app" onclick="phoneApp('${a[0]}')"><span class="ph-ic">${a[1]}</span>${a[2]}${a[0]==="c"&&n?`<i class="ph-badge">${n}</i>`:""}</button>`).join("")}<p class="ph-hint">${ROLE==="guru"?"HP Pak Afif":"HP hanya aktif saat kamu di luar kelas."}</p></div>`;return}
+if(PH.app==="c"){E("phtt").textContent="Chat";scr.innerHTML='<div id="phc"></div>';phChat();return}
+const b=E("dw"+PH.app+"b");if(!b){PH.app="";phoneRender();return}
+scr.innerHTML="";scr.appendChild(b);E("phtt").textContent=APPN[PH.app];
+if(PH.app==="g")gameMenu();else if(PH.app==="t")renderToko();else if(PH.app==="k")materiRender()}
+function phToast(t){const p=E("phone");if(!p)return;const d=document.createElement("div");d.className="ph-toast";d.textContent=t;p.appendChild(d);setTimeout(()=>d.remove(),3800)}
+function phMsg(t){const m=E("phmsg");if(m){m.textContent=t;clearTimeout(PHTO);PHTO=setTimeout(()=>{m.textContent=""},4500)}else phToast(t)}
+function phoneTick(){const c=E("phclk");if(c)c.textContent=new Date(nowS()).toTimeString().slice(0,5);
+if(PH.open&&PH.app==="c"&&!CALL&&PH.tab!=="g")phKontakMuat();
+if(CALL&&CALL.state==="live"){const d=E("vcd");if(d)d.textContent=fmt(Date.now()-CALL.t0)}}
+// ----- chat di HP -----
+function phTab(t){PH.tab=t;PH.peer=null;if(t!=="g")phKontakMuat(true);phChat()}
+function phChat(){const r=E("phc");if(!r)return;const tabs=[["g","👥 Grup"],["p","✉ Pesan"],["v","📹 Video"]],n=PMTOT(),thread=PH.tab==="p"&&PH.peer,bisaKirim=PH.tab==="g"||thread;
+r.innerHTML=`<div class="phc-tabs">${tabs.map(t=>`<button class="${PH.tab===t[0]?"on":""}" onclick="phTab('${t[0]}')">${t[1]}${t[0]==="p"&&n?`<i class="ph-badge">${n}</i>`:""}</button>`).join("")}</div><div id="phcb" class="phc-body"></div><div id="phmsg" class="phc-msg"></div>${bisaKirim?`<div class="phc-in"><textarea id="phi" rows="1" maxlength="${PH.tab==="g"?(ROLE==="guru"?10000:3000):1000}" placeholder="${PH.tab==="g"?"Pesan ke grup kelas":"Tulis pesan"}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();phKirim()}"></textarea><button onclick="phKirim()" title="Kirim">➤</button></div>`:""}`;
+phChatBody(true)}
+function phBubbleGrup(m){return `<div class="phm${m.g?" gu":""}${ME&&m.id===ME.id?" me":""}"><b>${esc(m.nm)}</b>${m.v?vnRow(m):esc(m.t)}<i>${hm(m.n)}</i></div>`}
+function phKontakHTML(mode){const ids=mode==="v"?KONTAK.map(k=>k.id):[...new Set(KONTAK.map(k=>k.id).concat(Object.keys(PMS)))];
+if(!ids.length)return '<div class="mut" style="padding:16px 8px;text-align:center;color:#555">Belum ada teman yang online di luar kelas.<br><span style="font-size:11px">Hanya yang sedang online dan di luar kelas yang bisa dihubungi.</span></div>';
+return ids.map(id=>{const k=KONTAK.find(x=>x.id===id),nm=k?k.nama:nameOf(id),on=!!k,l=(PMS[id]||[]).slice(-1)[0],un=PMUN[id]||0;
+if(mode==="v")return `<div class="phk"><span class="phk-dot on"></span><b>${esc(nm)}${k.peran==="guru"?' <span class="mut" style="font-weight:400">(guru)</span>':""}</b><button class="pri" style="padding:4px 10px" onclick="vcMulaiId('${id}')">📹 Panggil</button></div>`;
+return `<button class="phk" onclick="phBuka('${id}')"><span class="phk-dot${on?" on":""}"></span><span style="flex:1;min-width:0"><b>${esc(nm)}</b><span class="mut phk-pv">${l?esc(l.t.slice(0,44)):on?"Online":"Offline"}</span></span>${un?`<i class="ph-badge" style="position:static">${un}</i>`:""}</button>`}).join("")}
+function phChatBody(full){if(!(PH.open&&PH.app==="c")||CALL)return;const b=E("phcb");if(!b)return;const near=b.scrollHeight-b.scrollTop-b.clientHeight<50;let h;
+if(PH.tab==="g")h=CHAT.length?CHAT.map(phBubbleGrup).join(""):'<div style="padding:12px;text-align:center;color:#555">Belum ada obrolan di grup kelas.</div>';
+else if(PH.tab==="v")h=phKontakHTML("v");
+else if(!PH.peer)h=phKontakHTML("p");
+else{const k=KONTAK.find(x=>x.id===PH.peer),l=PMS[PH.peer]||[];h=`<div class="phth"><button onclick="PH.peer=null;phChat()">◀</button><b>${esc(nameOf(PH.peer))}</b><span class="mut" style="color:#555">${k?"online":"offline"}</span><button class="pri" ${k?"":"disabled"} onclick="vcMulaiId('${PH.peer}')">📹</button></div>`+(l.length?l.map(e=>`<div class="phm${e.f===ME.id?" me":""}"><b>${esc(e.nm)}</b>${esc(e.t)}<i>${hm(e.n)}</i></div>`).join(""):'<div style="padding:10px;text-align:center;color:#555;font-size:12px">Belum ada pesan. Sapa dia!</div>');
+const i=E("phi");if(i){i.disabled=!k;i.placeholder=k?"Tulis pesan":"Dia sedang offline"}}
+b.innerHTML=h;if(full||near)b.scrollTop=b.scrollHeight}
+function phBuka(id){PH.peer=id;PMUN[id]=0;phChat();phoneBtnUI()}
+function phKontakMuat(force){if(!force&&Date.now()-KT<3500)return;KT=Date.now();gt("kontakOnline").then(l=>{const sg=JSON.stringify(l);if(sg!==KSG){KSG=sg;KONTAK=l;phChatBody()}}).catch(()=>{})}
+function phKirim(){const t=E("phi");if(!t||t.disabled)return;const v=t.value.trim();if(!v)return;t.value="";
+if(PH.tab==="g")gt("kirimChatPanjang",v).then(m=>{addChat([m]);if(m.s)phMsg("Pesanmu disensor karena kata kasar. Mari berbahasa sopan.")}).catch(e=>phMsg(e.message));
+else if(PH.tab==="p"&&PH.peer)gt("pmKirim",PH.peer,v).then(e=>{addPM([e]);if(/\*{2,}/.test(e.t)&&!/\*{2,}/.test(v))phMsg("Pesanmu disensor karena kata kasar.")}).catch(er=>{phMsg(er.message);t.value=v})}
+function addPM(l){let baru=false;l.forEach(e=>{if(PMSEEN.has(e.n))return;PMSEEN.add(e.n);PMN=Math.max(PMN,e.n);const w=e.w;(PMS[w]=PMS[w]||[]).push(e);PMS[w].sort((a,b)=>a.n-b.n);
+if(ME&&e.f!==ME.id){const lihat=PH.open&&PH.app==="c"&&PH.tab==="p"&&PH.peer===w;if(!lihat){PMUN[w]=(PMUN[w]||0)+1;baru=true}}});
+if(baru)cap("✉ Pesan baru dari "+nameOf(l[l.length-1].w===ME.id?l[l.length-1].f:l[l.length-1].w)+". Buka HP (tombol P) untuk membacanya.");
+phoneBtnUI();if(PH.open&&PH.app==="c"&&!CALL)phChat();else if(PH.open&&!PH.app&&!CALL)phoneRender()}
+// ----- video call (WebRTC, sinyal lewat Apps Script) -----
+const ICE_CFG={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
+async function vcMedia(){try{return await navigator.mediaDevices.getUserMedia({audio:true,video:{width:{ideal:480},height:{ideal:360},frameRate:{ideal:15}}})}catch(e){try{return await navigator.mediaDevices.getUserMedia({audio:true})}catch(e2){throw new Error("Kamera/mikrofon tidak bisa dipakai ("+(e2&&e2.name||"error")+"). Izinkan akses untuk situs ini di browser.")}}}
+function vcMulaiId(id){const k=KONTAK.find(x=>x.id===id);vcMulai(id,k?k.nama:nameOf(id))}
+async function vcMulai(id,nm){if(CALL)return;if(!hpBoleh()){cap("HP hanya boleh dipakai di luar kelas.");return}
+if(!navigator.mediaDevices||!window.RTCPeerConnection){phMsg("Browser ini tidak mendukung video call.");return}
+CALL={peer:id,nm,dir:"out",state:"ring",t0:Date.now(),mic:true,cam:true};vcRender();
+try{CALL.local=await vcMedia()}catch(e){vcSelesai(e.message);return}
+if(!CALL||CALL.peer!==id)return;vcAttach();
+try{await gt("sgKirim",id,"ring","")}catch(e){vcSelesai(e.message);return}
+if(!CALL)return;CALL.timer=setTimeout(()=>vcAkhiri("Tidak dijawab"),45000);vcPollMulai()}
+function vcPollMulai(){if(SGT)return;SGT=setInterval(()=>{if(!CALL){clearInterval(SGT);SGT=0;return}if(SGB)return;SGB=true;gt("sgAmbil",SGN).then(sgProses).catch(()=>{}).finally(()=>{SGB=false})},1200)}
+function sgProses(l){l.forEach(e=>{if(SGSEEN.has(e.n))return;SGSEEN.add(e.n);SGN=Math.max(SGN,e.n);if(Date.now()-e.ts>60000)return;vcSinyal(e)})}
+function vcTunggu(pc){return new Promise(r=>{if(pc.iceGatheringState==="complete")return r();const t=setTimeout(r,3500);pc.addEventListener("icegatheringstatechange",()=>{if(pc.iceGatheringState==="complete"){clearTimeout(t);r()}})})}
+async function vcBuatPC(){const pc=new RTCPeerConnection(ICE_CFG);CALL.pc=pc;CALL.local.getTracks().forEach(t=>pc.addTrack(t,CALL.local));
+pc.ontrack=ev=>{if(!CALL||CALL.pc!==pc)return;CALL.remote=ev.streams[0]||CALL.remote||new MediaStream([ev.track]);vcAttach()};
+pc.onconnectionstatechange=()=>{if(!CALL||CALL.pc!==pc)return;const s=pc.connectionState;
+if(s==="connected"){if(CALL.state!=="live"){CALL.state="live";CALL.t0=Date.now();vcRender()}}
+else if(s==="failed")vcAkhiri("Koneksi gagal. Jaringan mungkin menghalangi panggilan langsung.");
+else if(s==="disconnected")setTimeout(()=>{if(CALL&&CALL.pc===pc&&pc.connectionState==="disconnected")vcAkhiri("Koneksi terputus")},6000)};
+return pc}
+async function vcSinyal(e){
+try{
+if(e.ty==="ring"){if(CALL||!hpBoleh()){gt("sgKirim",e.f,"reject","sibuk").catch(()=>{});return}
+CALL={peer:e.f,nm:e.nm,dir:"in",state:"ring",t0:Date.now(),mic:true,cam:true};phoneBuka();CALL.timer=setTimeout(()=>vcTolak("Panggilan tidak dijawab"),45000);ringStart();vcRender();vcPollMulai();return}
+if(!CALL||CALL.peer!==e.f)return;
+if(e.ty==="accept"&&CALL.dir==="out"){clearTimeout(CALL.timer);CALL.state="conn";vcRender();const pc=await vcBuatPC();const o=await pc.createOffer();await pc.setLocalDescription(o);await vcTunggu(pc);if(!CALL||CALL.pc!==pc)return;await gt("sgKirim",CALL.peer,"offer",JSON.stringify(pc.localDescription))}
+else if(e.ty==="offer"&&CALL.dir==="in"&&CALL.pc){const pc=CALL.pc;await pc.setRemoteDescription(JSON.parse(e.d));const a=await pc.createAnswer();await pc.setLocalDescription(a);await vcTunggu(pc);if(!CALL||CALL.pc!==pc)return;await gt("sgKirim",CALL.peer,"answer",JSON.stringify(pc.localDescription))}
+else if(e.ty==="answer"&&CALL.dir==="out"&&CALL.pc){await CALL.pc.setRemoteDescription(JSON.parse(e.d))}
+else if(e.ty==="reject")vcSelesai(e.d==="sibuk"?CALL.nm+" sedang dalam panggilan lain.":CALL.nm+" menolak panggilan.");
+else if(e.ty==="end")vcSelesai("Panggilan diakhiri oleh "+CALL.nm+".")
+}catch(er){if(CALL)vcAkhiri("Panggilan gagal: "+(er&&er.message||er))}}
+async function vcTerima(){if(!CALL||CALL.dir!=="in"||CALL.state!=="ring")return;ringStop();clearTimeout(CALL.timer);CALL.state="conn";vcRender();
+try{CALL.local=await vcMedia()}catch(e){vcTolak(e.message);return}
+if(!CALL)return;try{await vcBuatPC();vcAttach();await gt("sgKirim",CALL.peer,"accept","")}catch(e){vcAkhiri("Panggilan gagal: "+e.message)}}
+function vcAkhiri(msg){if(!CALL)return;gt("sgKirim",CALL.peer,"end","").catch(()=>{});vcSelesai(msg)}
+function vcTolak(msg){if(!CALL)return;gt("sgKirim",CALL.peer,"reject","").catch(()=>{});vcSelesai(msg)}
+function vcSelesai(msg){const C=CALL;if(!C)return;CALL=null;clearTimeout(C.timer);ringStop();try{C.pc&&C.pc.close()}catch(e){}try{C.local&&C.local.getTracks().forEach(t=>t.stop())}catch(e){}
+if(PH.open)phoneRender();if(msg)phToast(msg)}
+function vcMic(){if(!CALL||!CALL.local)return;CALL.mic=!CALL.mic;CALL.local.getAudioTracks().forEach(t=>{t.enabled=CALL.mic});const b=E("vcmb");if(b)b.textContent=CALL.mic?"🎤":"🔇"}
+function vcCam(){if(!CALL||!CALL.local)return;CALL.cam=!CALL.cam;CALL.local.getVideoTracks().forEach(t=>{t.enabled=CALL.cam});const b=E("vccb");if(b)b.textContent=CALL.cam?"📷":"🚫"}
+function vcAttach(){const l=E("vcl"),r=E("vcr");if(l&&CALL&&CALL.local&&l.srcObject!==CALL.local){l.srcObject=CALL.local;l.play&&l.play().catch(()=>{})}if(r&&CALL&&CALL.remote&&r.srcObject!==CALL.remote){r.srcObject=CALL.remote;r.play&&r.play().catch(()=>{})}}
+function vcRender(){const scr=E("phs");if(!scr||!CALL)return;phDetach();const C=CALL;E("phtt").textContent="Video call";
+if(C.dir==="in"&&C.state==="ring")scr.innerHTML=`<div class="vc vc-in"><div class="vc-av">📞</div><b style="font-size:16px">${esc(C.nm)}</b><p style="margin:0;opacity:.85">Panggilan video masuk...</p><div class="vc-btns"><button class="vc-no" onclick="vcTolak('Panggilan ditolak')" title="Tolak">✕</button><button class="vc-yes" onclick="vcTerima()" title="Terima">📹</button></div></div>`;
+else scr.innerHTML=`<div class="vc"><video id="vcr" autoplay playsinline></video><video id="vcl" autoplay playsinline muted></video><div class="vc-top"><b>${esc(C.nm)}</b><span id="vcd">${C.state==="live"?fmt(Date.now()-C.t0):C.state==="ring"?"Memanggil...":"Menghubungkan..."}</span></div><div class="vc-btns"><button id="vcmb" onclick="vcMic()" title="Mikrofon">${C.mic?"🎤":"🔇"}</button><button class="vc-no" onclick="vcAkhiri('Panggilan diakhiri')" title="Akhiri">⏹</button><button id="vccb" onclick="vcCam()" title="Kamera">${C.cam?"📷":"🚫"}</button></div></div>`;
+vcAttach()}
+function ringStart(){ringStop();const beep=()=>{try{const c=muCtx(),o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.35);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.4)}catch(e){}};beep();RING=setInterval(beep,1400)}
+function ringStop(){clearInterval(RING);RING=0}
+// ---- guru: hapus siswa permanen & kelola siswa ----
+function tutupHapus(){const m=E("hpsm");if(m)m.remove()}
+function hapusDialog(id,nama){tutupHapus();nama=nama||((S.find(x=>x.id===id)||{}).n)||"siswa ini";const m=document.createElement("div");m.id="hpsm";m.style.cssText="position:fixed;inset:0;z-index:9600;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px";
+m.innerHTML=`<div style="background:#fff;color:#1b2430;border-radius:12px;max-width:420px;width:100%;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5)"><h3 style="margin:0 0 6px;color:#b00020">🗑 Hapus siswa permanen?</h3><p style="margin:6px 0"><b>${esc(nama)}</b> sudah tidak hadir lagi di kelas? Akun, wallet, avatar, dan semua pakaiannya akan <b>dihapus permanen</b>, lalu ia hilang dari kelas dan denah.</p><p style="margin:6px 0;color:#b00020"><b>Tindakan ini tidak bisa dibatalkan.</b></p><label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:13px"><input type="checkbox" id="hpsc" checked style="margin-top:3px"><span>Hapus juga riwayat absensi, nilai, jawaban, chat, dan tugasnya (file tugas di Google Drive tidak ikut terhapus)</span></label><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button onclick="tutupHapus()" style="background:#fff;color:#1b2430;border:1px solid #cfd6dd;border-radius:8px;padding:7px 16px;cursor:pointer">Batal</button><button id="hpsy" onclick="hapusYa('${id}')" style="background:#b00020;color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font-weight:700">Ya, hapus permanen</button></div><p id="hpse" style="margin:8px 0 0;font-size:12px;color:#b00020"></p></div>`;document.body.appendChild(m)}
+function hapusYa(id){const b=E("hpsy");if(b)b.disabled=true;gt("hapusSiswa",id,!!(E("hpsc")&&E("hpsc").checked)).then(r=>{tutupHapus();SEL=-1;renderSeatBox();rosterV=-1;syncTick();cap(r.nama+" sudah dihapus dari kelas dan database.");if(E("kls"))kelolaMuat()}).catch(e=>{const t=E("hpse");if(t)t.textContent=e.message;if(b)b.disabled=false})}
+function tutupKelola(){const m=E("kls");if(m)m.remove()}
+function kelolaSiswa(){tutupKelola();const m=document.createElement("div");m.id="kls";m.style.cssText="position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+m.innerHTML='<div style="background:#fff;color:#1b2430;border-radius:12px;max-width:560px;width:100%;max-height:88vh;display:flex;flex-direction:column;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.5)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>👥 Kelola siswa</b><button onclick="tutupKelola()" style="background:#fff;color:#1b2430;border:1px solid #cfd6dd;border-radius:8px;padding:4px 12px;cursor:pointer">Tutup</button></div><input id="klq" placeholder="Cari nama atau kelas..." oninput="kelolaDaftar()" style="margin:8px 0;padding:7px 10px;border:1px solid #cfd6dd;border-radius:8px;background:#fff;color:#1b2430"><div id="klb" style="overflow:auto;flex:1;min-height:80px">Memuat...</div></div>';document.body.appendChild(m);kelolaMuat()}
+let KLD=[];
+function kelolaMuat(){gt("daftarSiswa").then(l=>{KLD=l;kelolaDaftar()}).catch(e=>{const b=E("klb");if(b)b.textContent="Gagal memuat: "+e.message})}
+function kelolaDaftar(){const b=E("klb");if(!b)return;const q=((E("klq")||{}).value||"").toLowerCase(),l=KLD.filter(x=>(x.nama+" "+x.kelas).toLowerCase().includes(q));
+b.innerHTML=l.length?l.map(x=>`<div class="hps-row"><span><b>${esc(x.nama)}</b><br><span style="color:#5b6672;font-size:12px">${esc(x.kelas)} · ${esc(x.asrama)}</span></span><button onclick="hapusDialog('${x.id}','${esc(x.nama).replace(/'/g,"&#39;")}')" style="background:#fff;color:#b00020;border:1px solid #e3b5bc;border-radius:8px;padding:4px 10px;cursor:pointer">🗑 Hapus</button></div>`).join(""):'<div style="color:#5b6672;padding:10px">Tidak ada siswa.</div>'}
 // ---- mulai ----
 async function boot(){gate("Memuat...");cekServer();try{
 if(!TOKEN)TOKEN=stored();
 const m=TOKEN?await gs("cek",TOKEN):null;
 if(!m){store(null);TOKEN="";showLogin();return}
 ROLE=m.role;ME=m;E("gate").style.display="none";try{await loadSoal()}catch(e){netSet("● Soal belum termuat, mencoba lagi...",1)}
-E("ci").maxLength=ROLE==="guru"?10000:3000;E("lo").style.display="";if(ROLE==="guru")E("lo").textContent="Keluar (kelas tetap berjalan)";E("who").textContent=ME.name+(ROLE==="guru"?" (guru)":" (siswa)");deskSetup();loadProf();loadPK();if(ROLE==="guru")E("flr").style.display="";if(ROLE==="siswa"){$("#panel").style.display="none"}
+E("ci").maxLength=ROLE==="guru"?10000:3000;E("lo").style.display="";if(ROLE==="guru")E("lo").textContent="Keluar (kelas tetap berjalan)";E("who").textContent=ME.name+(ROLE==="guru"?" (guru)":" (siswa)");deskSetup();loadProf();loadPK();phoneBtnUI();if(ROLE==="guru")E("flr").style.display="";if(ROLE==="siswa"){$("#panel").style.display="none"}
 if(ROLE==="guru"){E("endbtn").style.display="";if(!SOAL)SOAL=[];ED=JSON.parse(JSON.stringify(SOAL));await showPick()}else stu1();muteUI();
 TIMERS.forEach(clearInterval);schedSync();TIMERS=[setInterval(tickCD,1000),setInterval(tickClock,10000),setInterval(loadPK,20000),setInterval(()=>{if(ROLE==="siswa")loadProf()},20000),setInterval(()=>{if(breakActive())loadFood()},2500)];if(ROLE==="siswa")TIMERS.push(setInterval(kunciUI,800));syncTick()}catch(e){gate("<h2>Gagal memuat</h2><p>"+esc(e.message)+"</p>")}}
 boot();
