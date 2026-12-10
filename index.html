@@ -83,10 +83,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <g><rect x="845" y="10" width="50" height="52" rx="2" fill="#fff" stroke="#b7c0c8"/><text class="lbl" x="870" y="21" style="font-size:8px;font-weight:700">STAR</text>
 <path d="M870 40L856 28M870 40L884 28M870 40L856 54M870 40L884 54" stroke="#2a6fd6" stroke-width="1.4"/><circle cx="870" cy="40" r="4.5" fill="#2a6fd6"/><g fill="#8d99a6"><circle cx="856" cy="28" r="3.2"/><circle cx="884" cy="28" r="3.2"/><circle cx="856" cy="54" r="3.2"/><circle cx="884" cy="54" r="3.2"/></g></g>
 <g><circle cx="950" cy="30" r="10" fill="#fff" stroke="#b7c0c8"/><circle class="led" cx="950" cy="30" r="2.6" fill="#2a6fd6"/><text class="lbl" x="950" y="52" style="font-size:8px">AP WiFi</text></g>
-<rect x="700" y="62" width="300" height="5" fill="#9aa3ac"/><rect x="828" y="66" width="8" height="12" fill="#9aa3ac"/>
+
 <rect class="desk" x="340" y="84" width="120" height="30" rx="3"/>
 <text class="lbl" x="400" y="127">Meja guru</text>
-<g id="rackg"></g>
+
+<path d="M14 556A62 62 0 0 1 76 556" fill="none" stroke="#b8a888" stroke-dasharray="3 3"/><rect x="14" y="564" width="62" height="6" fill="var(--deskd)"/><text class="lbl" x="45" y="550" style="font-size:10px">Pintu</text>
+<rect x="91" y="536" width="10" height="22" rx="4" fill="#d33f3f"/><rect x="94" y="531" width="4" height="6" fill="#333"/><text class="lbl" x="96" y="568" style="font-size:7px">APAR</text>
+<circle cx="130" cy="548" r="8" fill="#9aa3ac" stroke="#7d8791"/><circle cx="130" cy="548" r="5" fill="#6b7681"/>
+<g id="lower" transform="translate(0 580)"></g>
+<g id="lab" transform="translate(0 1160)"><g id="labbase"></g><g id="labtab"></g><g id="labeq"><rect x="700" y="62" width="300" height="5" fill="#9aa3ac"/><rect x="828" y="66" width="8" height="12" fill="#9aa3ac"/><g id="rackg"></g>
 <text class="lbl" x="832" y="312">Rak jaringan</text>
 <rect class="desk" x="893" y="130" width="92" height="34" rx="3"/>
 <rect x="900" y="136" width="26" height="22" rx="2" fill="#eef1f4" stroke="#aeb7bf"/>
@@ -97,11 +102,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <text class="lbl" x="911" y="177" style="font-size:9px">Modem</text><text class="lbl" x="962" y="177" style="font-size:9px">Router WiFi</text>
 <rect class="desk" x="790" y="350" width="196" height="150" rx="4"/>
 <g id="tools"></g>
-<text class="lbl" x="888" y="518">Meja alat praktik</text>
-<path d="M14 556A62 62 0 0 1 76 556" fill="none" stroke="#b8a888" stroke-dasharray="3 3"/><rect x="14" y="564" width="62" height="6" fill="var(--deskd)"/><text class="lbl" x="45" y="550" style="font-size:10px">Pintu</text>
-<rect x="91" y="536" width="10" height="22" rx="4" fill="#d33f3f"/><rect x="94" y="531" width="4" height="6" fill="#333"/><text class="lbl" x="96" y="568" style="font-size:7px">APAR</text>
-<circle cx="130" cy="548" r="8" fill="#9aa3ac" stroke="#7d8791"/><circle cx="130" cy="548" r="5" fill="#6b7681"/>
-<g id="lower" transform="translate(0 580)"></g>
+<text class="lbl" x="888" y="518">Meja alat praktik</text></g><g id="labdesk"></g></g>
 <g id="desks"></g>
 <g id="dyn"></g>
 </svg>
@@ -356,7 +357,7 @@ const DONE={},me={x:0,y:0,a:-Math.PI/2,walk:false};
 const D=[];for(let d=0;d<20;d++)D.push({x:140+(d%5)*120,y:185+Math.floor(d/5)*90});
 const S=[];for(let i=0;i<30;i++){const d=i<20?i>>1:i-10;S.push({i,d,pair:i<20,slot:i%2,n:"",id:"",kelas:"",asrama:"",empty:true,st:null,hand:false,walk:false,px:0,py:0,tx:0,ty:0,a:-Math.PI/2})}
 const sx=s=>D[s.d].x+(s.pair?(s.slot?22:-22):0),sy=s=>D[s.d].y+56;
-const COL=[[340,84,120,30],[790,78,84,214],[893,130,92,34],[790,350,196,150],[250,8,500,64]].concat(D.map(d=>[d.x-46,d.y,92,34]));
+const COL=[[340,84,120,30],[250,8,500,64]].concat(D.map(d=>[d.x-46,d.y,92,34]));
 const lbl=s=>{const f=s.n.split(" ")[0];return f.length>9?f.slice(0,8)+"…":f};
 const real=()=>S.filter(s=>!s.empty);
 const dyn=E("dyn"),dk=E("desks");
@@ -443,20 +444,50 @@ for(let x=680;x<=970;x+=58){o+=`<rect x="${x-2}" y="426" width="4" height="122" 
 o+=plant(680,230)+plant(955,380)+`<circle cx="955" cy="215" r="8" fill="#9aa3ac" stroke="#7d8791"/>`;
 E("lower").innerHTML=o}
 drawLower();
+// ---- Lab Praktikum: 4 meja kelompok (8, 8, 7, 7 kursi), meja guru, dan perangkat jaringan ----
+const LY2=1160,TW=232,TH=80,LABT=[{x:100,y:190,n:8},{x:440,y:190,n:8},{x:100,y:390,n:7},{x:440,y:390,n:7}],LS=[],LAPS2={};
+LABT.forEach(t=>{const atas=t.n-4;for(let k=0;k<4;k++)LS.push({x:t.x+30+56*k,y:t.y+TH+26,r:0,t});for(let k=0;k<atas;k++)LS.push({x:t.x+(atas===4?30:60)+56*k,y:t.y-26,r:180,t})});
+const LABCOL=[[330,86,150,30]].concat(LABT.map(t=>[t.x,t.y,TW,TH]),[[790,78,84,214],[893,130,92,34],[790,350,196,150]]);
+const lapHTML=(x,y)=>`<rect x="${x-14}" y="${y+3}" width="28" height="10" rx="2" fill="#2b3340"/><rect class="scr" x="${x-12}" y="${y+4.5}" width="24" height="7" rx="1"/><rect x="${x-15}" y="${y+14}" width="30" height="16" rx="2" fill="#cfd5db" stroke="#9aa3ac"/><rect x="${x-12}" y="${y+16}" width="24" height="8" fill="url(#ky)"/><rect x="${x-5}" y="${y+25.5}" width="10" height="3.5" rx="1" fill="#b6bec6"/>`;
+function lapSVG2(x,y,who,balik){const l=el("g",{class:"laptop"},E("labdesk"));if(balik)l.setAttribute("transform",`rotate(180 ${x} ${y+15})`);LAPS2[who]=l;l.onclick=()=>laptopClick(who);l.innerHTML=lapHTML(x,y)}
+function drawLab(){
+E("stage").querySelector("defs").insertAdjacentHTML("beforeend",`<pattern id="lt" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#e8edf2"/><path d="M50 0V50H0" fill="none" stroke="#c9d3dc" stroke-width="1.2"/></pattern>`);
+let o=`<rect width="1000" height="570" fill="url(#lt)"/><rect width="1000" height="74" fill="#d9e2ea"/><rect y="70" width="1000" height="6" fill="#9fb0bf"/>`;
+o+=`<rect x="30" y="14" width="200" height="34" rx="6" fill="#16323a" stroke="#0a8f7a" stroke-width="2"/><text x="130" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#9ff0d6" letter-spacing="1.5">LAB PRAKTIKUM</text>`;
+o+=`<rect x="250" y="8" width="500" height="64" rx="4" fill="var(--board)" stroke="var(--deskd)" stroke-width="4"/><g id="bd2"></g>`;
+o+=`<path d="M14 556A62 62 0 0 1 76 556" fill="none" stroke="#9aa6b2" stroke-dasharray="3 3"/><rect x="14" y="564" width="62" height="6" fill="var(--deskd)"/><text class="lbl" x="45" y="550" style="font-size:10px">Pintu</text>`;
+o+=`<rect x="91" y="536" width="10" height="22" rx="4" fill="#d33f3f"/><rect x="94" y="531" width="4" height="6" fill="#333"/><text class="lbl" x="96" y="568" style="font-size:7px">APAR</text>`;
+o+=`<rect class="desk" x="330" y="86" width="150" height="30" rx="3"/><text class="lbl" x="405" y="129" style="font-size:10px">Meja guru</text><circle cx="405" cy="152" r="13" fill="#b3bcc6" stroke="#7d8893"/><path d="M393 160a13 13 0 0 0 24 0" fill="none" stroke="#7d8893" stroke-width="3" stroke-linecap="round"/>`;
+E("labbase").innerHTML=o;
+let t="";LABT.forEach((m,i)=>{t+=`<rect class="desk" x="${m.x}" y="${m.y}" width="${TW}" height="${TH}" rx="4"/><text class="lbl" x="${m.x+TW/2}" y="${m.y+TH/2+3}" style="font-size:9px;font-weight:700;fill:#6b4f26">KELOMPOK ${i+1} · ${m.n} KURSI</text>`});
+E("labtab").innerHTML=t;
+lapSVG2(405,86,-1,false);
+LS.forEach((q,i)=>{if(q.r===0)lapSVG2(q.x,q.t.y+TH-33,i,false);else lapSVG2(q.x,q.t.y+3,i,true)})}
+drawLab();
 const nowS=()=>Date.now()+OFFS;
 const breakActive=()=>!!ST.istirahat&&ST.istirahat.sampai>nowS();
-function setFloor(f){FLOOR=f;VY=f?LY:0;E("stage").setAttribute("viewBox","0 "+VY+" 1000 570");E("wrap").style.background=f?"#2a2e35":"";if(E("f0")){E("f0").className=f?"":"pri";E("f1").className=f?"pri":""}}
-function camAuto(){if(!camManual)setFloor(LOC==="kelas"?0:1)}
+function setFloor(f){FLOOR=f;VY=[0,LY,LY2][f]||0;E("stage").setAttribute("viewBox","0 "+VY+" 1000 570");E("wrap").style.background=f===1?"#2a2e35":f===2?"#e8edf2":"";[0,1,2].forEach(k=>{const b=E("f"+k);if(b)b.className=f===k?"pri":""})}
+function camAuto(){if(!camManual)setFloor(LOC==="lab"?2:LOC==="luar"?1:0)}
 function camTo(f){camManual=true;setFloor(f)}
 function spawn(pass,who){const j=()=>(Math.random()-.5)*30;if(who==="guru")return{x:170,y:LY+150};return pass==="wc"?{x:750+j(),y:LY+76+j()/2}:{x:140+j()*1.5,y:LY+76+j()/2}}
 function pindah(loc,pass){PASS=pass||null;if(loc===LOC)return;LOC=loc;camManual=false;
-if(ROLE==="guru"){const p=loc==="luar"?spawn(pass,"guru"):{x:400,y:135};T.x=p.x;T.y=p.y;Tt.x=p.x;Tt.y=p.y}
+if(ROLE==="guru"){const p=loc==="luar"?spawn(pass,"guru"):loc==="lab"?{x:405,y:LY2+154}:{x:400,y:135};T.x=p.x;T.y=p.y;Tt.x=p.x;Tt.y=p.y}
 else if(ROLE==="siswa"&&mine){if(loc==="luar"){const p=spawn(pass);me.walk=true;me.x=p.x;me.y=p.y;me.a=Math.PI/2;mine.walk=true;mine.px=p.x;mine.py=p.y;mine.a=Math.PI/2;drawS(mine)}else{me.walk=false;mine.walk=false;drawS(mine)}}
-if(ROLE==="siswa"){if(loc==="luar"){if(DESK)showDesk(false);cap("Kamu di luar kelas. Buka HP (tombol P) untuk Game, Chat, Toko, dan Materi.")}else phoneTutup()}phoneBtnUI();camAuto();kunciUI();syncTick()}
-function wantLoc(){if(ROLE==="siswa"){if(!mine||KICKED)return{loc:"kelas"};if(breakActive())return{loc:"luar",pass:"break"};if(WCS&&WCS.st==="dalam"&&WCS.until>nowS())return{loc:"luar",pass:"wc"};return{loc:"kelas"}}
-if(ROLE==="guru"&&breakActive()&&ST.istirahat.guru)return{loc:"luar",pass:"break"};return{loc:"kelas"}}
+if(ROLE==="siswa"){if(loc==="luar"){if(DESK)showDesk(false);cap("Kamu di luar kelas. Buka HP (tombol P) untuk Game, Chat, Toko, dan Materi.")}else{phoneTutup();if(loc==="lab")cap("Pak Afif memindahkan kelas ke Lab Praktikum. Duduk di kursi kelompokmu.");else if(ST.ruang!=="lab"&&LOC==="kelas")cap("Kelas kembali ke ruang kelas.")}}phoneBtnUI();camAuto();kunciUI();syncTick()}
+function wantLoc(){const R=ST.ruang==="lab"?"lab":"kelas";
+if(ROLE==="siswa"){if(!mine||KICKED)return{loc:"kelas"};if(breakActive())return{loc:"luar",pass:"break"};if(WCS&&WCS.st==="dalam"&&WCS.until>nowS())return{loc:"luar",pass:"wc"};return{loc:R}}
+if(ROLE==="guru"&&breakActive()&&ST.istirahat.guru)return{loc:"luar",pass:"break"};return{loc:R}}
 function syncLoc(){if(ROLE==="guru"&&ST.istirahat&&ST.istirahat.sampai<=nowS()){ST.istirahat=null;ctrlUI()}const w=wantLoc();PASS=w.pass||null;if(w.loc!==LOC)pindah(w.loc,w.pass)}
 // ---- guru ----
+// posisi pusat kursi siswa di ruang saat ini (kelas atau lab)
+function seatPt(s){if(LOC==="lab"){const q=LS[s.i];return{x:q.x,y:LY2+q.y}}return{x:sx(s),y:sy(s)}}
+// seluruh kursi berpindah ke tata letak Lab saat guru memilih ruang Lab
+function ruangUI(){const lab=ST.ruang==="lab";S.forEach(s=>{const g=E("s"+s.i);if(!g)return;const q=LS[s.i],tx=g.querySelector(".nm"),bd=g.querySelector(".bdg"),x=sx(s),y=D[s.d].y;
+if(lab){g.setAttribute("transform",`translate(${q.x} ${LY2+q.y}) rotate(${q.r}) translate(${-x} ${-(y+56)})`);
+if(q.r===180){tx.setAttribute("transform",`rotate(180 ${x} ${y+82})`);const bx=s.pair?x:x+30,by=s.pair?y+41:y+50;bd.setAttribute("transform",`rotate(180 ${bx} ${by})`)}else{tx.removeAttribute("transform");bd.removeAttribute("transform")}}
+else{g.removeAttribute("transform");tx.removeAttribute("transform");bd.removeAttribute("transform")}});
+const rb=E("ruangbtn");if(rb){rb.textContent=lab?"🏫 Kembali ke Kelas":"🔬 Pindah ke Lab Praktikum";rb.className=lab?"":"pri"}}
+function ruangToggle(){if(!ST.sid){cap("Mulai kelas dulu.");return}const lab=ST.ruang!=="lab";push({ruang:lab?"lab":"kelas"});ruangUI();syncLoc();cap(lab?"Semua pindah ke Lab Praktikum.":"Semua kembali ke ruang kelas.")}
 const T={x:400,y:135,a:Math.PI/2},Tt={x:400,y:135};
 const tg=el("g",{class:"tch"},dyn);
 tg.innerHTML=`<g id="tb"><ellipse class="shoulder" cx="0" cy="3" rx="17" ry="9"/><circle class="head" cx="0" cy="0" r="9"/><path class="hair" d="M-9 0a9 9 0 0 0 18 0z"/><circle cx="0" cy="-8" r="1.8" fill="#a56a45"/><g class="acc"></g></g><text class="nm" x="0" y="26" font-weight="700">Pak Afif Jauhar</text>`;
@@ -470,7 +501,7 @@ const f=teacher?"#d9f4ec":"#ffffff",st=teacher?"#0a8f7a":"#8a96a3";
 b.r.setAttribute("d",`M${x1+r} ${y1}H${x2-r}Q${x2} ${y1} ${x2} ${y1+r}V${y2-r}Q${x2} ${y2} ${x2-r} ${y2}H5L0 -1L-5 ${y2}H${x1+r}Q${x1} ${y2} ${x1} ${y2-r}V${y1+r}Q${x1} ${y1} ${x1+r} ${y1}Z`);
 b.r.setAttribute("fill",f);b.r.setAttribute("stroke",st);
 b.t.innerHTML=L.map((l,i)=>`<tspan x="0" y="${y1+13+i*12}">${esc(l)}</tspan>`).join("");b.g.style.display=""}
-function showBubble(m){if(m.g)bubble("guru",m.t,()=>[T.x,T.y-14],9000,true);else{const s=S.find(x=>x.id===m.id);if(s&&!s.empty)bubble(s.id,m.t,()=>s.walk?[s.px,s.py-14]:[sx(s),D[s.d].y+44],7000)}}
+function showBubble(m){if(m.g)bubble("guru",m.t,()=>[T.x,T.y-14],9000,true);else{const s=S.find(x=>x.id===m.id);if(s&&!s.empty)bubble(s.id,m.t,()=>{if(s.walk)return[s.px,s.py-14];const q=seatPt(s);return[q.x,q.y-12]},7000)}}
 // ---- gerak WASD ----
 const K={};
 const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(((e&&e.target)||document.activeElement).tagName);
@@ -478,16 +509,16 @@ addEventListener("keydown",e=>{if(e.key==="Enter"&&!typing(e)&&E("gate").style.d
 addEventListener("keyup",e=>{K[e.key.toLowerCase()]=0});
 addEventListener("blur",()=>{for(const k in K)K[k]=0});
 const hitR=(r,x,y)=>x>r[0]-10&&x<r[0]+r[2]+10&&y>r[1]-10&&y<r[1]+r[3]+10;
-function free(x,y){if(LOC==="kelas"){if(x<14||x>986||y<80||y>556)return false;return !COL.some(r=>hitR(r,x,y))}
+function free(x,y){if(LOC==="lab"){if(x<14||x>986||y<LY2+80||y>LY2+556)return false;const ly=y-LY2;return !LABCOL.some(r=>hitR(r,x,ly))}if(LOC==="kelas"){if(x<14||x>986||y<80||y>556)return false;return !COL.some(r=>hitR(r,x,y))}
 if(x<14||x>986||y<LY+10||y>LY+552)return false;const ly=y-LY;return !LCOL.some(r=>hitR(r,x,ly))&&!(PASS==="wc"&&hitR([70,104,140,8],x,ly))}
 function step(o,dx,dy,dt){const v=160*dt;o.a=Math.atan2(dy,dx);const nx=o.x+dx*v;if(free(nx,o.y))o.x=nx;const ny=o.y+dy*v;if(free(o.x,ny))o.y=ny}
-function sit(){if(!mine||!me.walk||LOC!=="kelas")return;me.walk=false;mine.walk=false;drawS(mine);syncTick()}
+function sit(){if(!mine||!me.walk||(LOC!=="kelas"&&LOC!=="lab"))return;me.walk=false;mine.walk=false;drawS(mine);syncTick()}
 let last=0;
 function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;
 const dx0=(K.d?1:0)-(K.a?1:0),dy0=(K.s?1:0)-(K.w?1:0);
 if(dx0||dy0){const n=Math.hypot(dx0,dy0),dx=dx0/n,dy=dy0/n;
 if(ROLE==="guru")step(T,dx,dy,dt);
-else if(ROLE==="siswa"&&mine){if(!me.walk){me.walk=true;me.x=sx(mine);me.y=sy(mine);mine.walk=true;mine.px=me.x;mine.py=me.y;drawS(mine)}me.sit=false;step(me,dx,dy,dt);mine.px=me.x;mine.py=me.y;mine.a=me.a}}
+else if(ROLE==="siswa"&&mine){if(!me.walk){me.walk=true;{const q=seatPt(mine);me.x=q.x;me.y=q.y}mine.walk=true;mine.px=me.x;mine.py=me.y;drawS(mine)}me.sit=false;step(me,dx,dy,dt);mine.px=me.x;mine.py=me.y;mine.a=me.a}}
 if(ROLE!=="guru"){const ex=Tt.x-T.x,ey=Tt.y-T.y;if(Math.hypot(ex,ey)>.5){T.a=Math.atan2(ey,ex);const f=Math.min(1,dt*4);T.x+=ex*f;T.y+=ey*f}}
 tg.setAttribute("transform",`translate(${T.x} ${T.y})`);E("tb").setAttribute("transform",`rotate(${T.a*180/Math.PI+90})`);
 S.forEach(s=>{if(!s.walk||s.empty)return;
@@ -502,11 +533,11 @@ function board(t,ls,wires){let o=`<text x="268" y="30" font-size="17" font-weigh
 ls.forEach((l,i)=>o+=`<text x="268" y="${46+i*11}" font-size="10" fill="var(--boardink)">${esc(l)}</text>`);
 if(wires){const W=[["#f4f4f4","#f08a24"],["#f08a24"],["#f4f4f4","#2faa4a"],["#2a6fd6"],["#f4f4f4","#2a6fd6"],["#2faa4a"],["#f4f4f4","#7a4a24"],["#7a4a24"]];
 W.forEach((w,i)=>{const x=508+i*29;o+=`<rect x="${x}" y="18" width="24" height="44" rx="3" fill="${w[0]}"/>`+(w[1]?`<rect x="${x+8}" y="18" width="8" height="44" fill="${w[1]}"/>`:"")+`<text x="${x+12}" y="14" font-size="9" text-anchor="middle" fill="var(--boardink)">${i+1}</text>`})}
-E("bd").innerHTML=o}
+E("bd").innerHTML=o;const b2=E("bd2");if(b2)b2.innerHTML=o}
 const applyBoard=b=>b?board(b.t||"",b.l||[],b.w):board("Lab TJKT",["Teknik Jaringan Komputer","dan Telekomunikasi"]);
 applyBoard(null);
-$("#cap").insertAdjacentHTML("afterend",'<div id="ctrl" style="display:none;margin:6px 2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><div class="row" style="margin:0;gap:8px 12px"><b>🚻 Kamar mandi</b><label>maks <input id="wcmax" type="number" min="1" max="10" value="2" style="width:56px;padding:3px 5px"> orang</label><label><input id="wcmenit" type="number" min="1" max="30" value="5" style="width:56px;padding:3px 5px"> menit</label><label><input id="wcauto" type="checkbox"> otomatis</label><button onclick="simpanWC()">Terapkan</button><b style="margin-left:10px">☕ Istirahat</b><label><input id="brmenit" type="number" min="1" max="60" value="15" style="width:56px;padding:3px 5px"> menit</label><label><input id="brguru" type="checkbox" checked> guru ikut</label><button class="pri" id="brbtn" onclick="istirahatToggle()">☕ Mulai istirahat</button><span id="brcd" class="mut"></span></div></div><div id="pant" style="margin:6px 2px"></div><div id="tq"></div><div id="wcb"></div><div id="sbox"></div>');
-$("#cap").insertAdjacentHTML("beforebegin",'<p style="margin:8px 2px 0;color:var(--mute);font-size:13px">Gerak: W A S D. Klik laptopmu atau tekan L untuk membuka desktop (Question dan Chat). Siswa kembali ke kursi dengan tombol E. Di luar kelas (kantin/toilet) tekan P untuk HP.</p><div style="margin:4px 2px 0"><button id="lapbtn" style="display:none" onclick="toggleDesk()">💻 Buka laptop</button> <button id="phbtn" style="display:none" onclick="togglePhone()">📱 Buka HP</button></div><div id="flr" style="display:none;margin:4px 2px 0"><button id="f0" class="pri" onclick="camTo(0)">🏫 Kelas</button> <button id="f1" onclick="camTo(1)">🍽 Kantin &amp; Toilet</button></div>');E("ci").addEventListener("focus",()=>{for(const k in K)K[k]=0});
+$("#cap").insertAdjacentHTML("afterend",'<div id="ctrl" style="display:none;margin:6px 2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)"><div class="row" style="margin:0;gap:8px 12px"><b>🚻 Kamar mandi</b><label>maks <input id="wcmax" type="number" min="1" max="10" value="2" style="width:56px;padding:3px 5px"> orang</label><label><input id="wcmenit" type="number" min="1" max="30" value="5" style="width:56px;padding:3px 5px"> menit</label><label><input id="wcauto" type="checkbox"> otomatis</label><button onclick="simpanWC()">Terapkan</button><b style="margin-left:10px">☕ Istirahat</b><label><input id="brmenit" type="number" min="1" max="60" value="15" style="width:56px;padding:3px 5px"> menit</label><label><input id="brguru" type="checkbox" checked> guru ikut</label><button class="pri" id="brbtn" onclick="istirahatToggle()">☕ Mulai istirahat</button><span id="brcd" class="mut"></span><b style="margin-left:10px">🔬 Ruang</b><button class="pri" id="ruangbtn" onclick="ruangToggle()">🔬 Pindah ke Lab Praktikum</button></div></div><div id="pant" style="margin:6px 2px"></div><div id="tq"></div><div id="wcb"></div><div id="sbox"></div>');
+$("#cap").insertAdjacentHTML("beforebegin",'<p style="margin:8px 2px 0;color:var(--mute);font-size:13px">Gerak: W A S D. Klik laptopmu atau tekan L untuk membuka desktop (Question dan Chat). Siswa kembali ke kursi dengan tombol E. Di luar kelas (kantin/toilet) tekan P untuk HP.</p><div style="margin:4px 2px 0"><button id="lapbtn" style="display:none" onclick="toggleDesk()">💻 Buka laptop</button> <button id="phbtn" style="display:none" onclick="togglePhone()">📱 Buka HP</button></div><div id="flr" style="display:none;margin:4px 2px 0"><button id="f0" class="pri" onclick="camTo(0)">🏫 Kelas</button> <button id="f1" onclick="camTo(1)">🍽 Kantin &amp; Toilet</button> <button id="f2" onclick="camTo(2)">🔬 Lab</button></div>');E("ci").addEventListener("focus",()=>{for(const k in K)K[k]=0});
 function addChat(l){const fresh=[];l.forEach(m=>{if(SEEN.has(m.n))return;SEEN.add(m.n);fresh.push(m);CHAT.push(m);chatN=Math.max(chatN,m.n);if(chatReady)showBubble(m)});CHAT=CHAT.slice(-120);const gm=fresh.filter(m=>m.g).pop();if(gm)cap("Pak Afif: "+(gm.t.length>180?gm.t.slice(0,180)+"…":gm.t));renderChat();if(chatReady&&ROLE&&fresh.some(m=>!ME||m.id!==ME.id)&&!(DESK&&WIN.c.open&&!WIN.c.min))notify(true)}
 function resetChat(){CHAT=[];chatN=0;SEEN.clear();chatReady=false;PMS={};PMUN={};PMSEEN.clear();PMN=0;for(const k in BUB){BUB[k].on=false;BUB[k].g.style.display="none"}renderChat()}
 const hm=n=>n>1e12?new Date(n).toTimeString().slice(0,5):"";
@@ -527,7 +558,7 @@ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});naviga
 muStop();vnReset();phoneReset();deskTeardown();applyRoster([]);resetChat();
 S.forEach(s=>{s.st=null;s.hand=false;s.walk=false;s.off=false;s.kick=false;s.cur=false;drawS(s)});
 store(null);PK={};PROF={kulit:"",saldo:0,barang:{},pakai:{},poin:0,riwayat:[],masak:0};GSK="";GT="";GM2="";FOOD={};TSEL={};tutupKantin();paintGuru();TOKEN="";ROLE=null;ME=null;ST={};seenSt="";JW=[];SOAL=null;SV=-1;ED=null;mine=null;KICKED=false;TANYA=[];tqSig="";PANT={};ONL=[];KICKS=[];SEL=-1;RUN=null;NILAI=null;warn=null;bypass=false;wasFull=false;lockKey="";curSid=-1;rosterV=-1;wasRun=false;lastView="";busy=false;phase=0;LUAR="";jwSig="";syncing=false;
-me.walk=false;T.x=400;T.y=135;T.a=Math.PI/2;Tt.x=400;Tt.y=135;LOC="kelas";PASS=null;WCS=null;WCQ=[];WCM={};camManual=false;OFFS=0;wcSig="";LUARF=false;setFloor(0);
+me.walk=false;T.x=400;T.y=135;T.a=Math.PI/2;Tt.x=400;Tt.y=135;LOC="kelas";PASS=null;WCS=null;WCQ=[];WCM={};camManual=false;OFFS=0;wcSig="";LUARF=false;ruangUI();setFloor(0);
 document.body.classList.remove("guru");$("#top").classList.remove("t","s","g");E("qside").style.display="none";E("qtitle").textContent="Atur soal";E("qbody").innerHTML="";E("qfoot").innerHTML="";
 $("#panel").style.display="";$("#panel").innerHTML="";E("who").textContent="";tutupJawab();tutupRekap();tutupGender();KZ=null;KZG=null;RX="";RXS={};E("net").textContent="";clearTimeout(SYNC_T);SYNC_ERR=0;
 ["endbtn","lo","kuncibtn","gamebtn","rekapbtn","mutebtn","ctrl","flr"].forEach(id=>{E(id).style.display="none"});E("endbtn").textContent="Akhiri kelas";
@@ -598,7 +629,7 @@ if(r.luar){LUARF=true;LUAR=r.kelas||"";seenSt="";lastView="luar";if(rosterV!=="x
 if(r.rv!==rosterV){rosterV=r.rv;applyRoster(await gt("roster"));loadPK()}
 const P=r.pos||{};
 S.forEach(s=>{if(s.empty||s===mine)return;const v=P[s.id],w=!!v&&v[2]===0;if(w){s.tx=v[0];s.ty=v[1];if(!s.walk){s.px=s.tx;s.py=s.ty}}if(w!==s.walk){s.walk=w;drawS(s)}});
-if(ROLE!=="guru"&&P.guru){Tt.x=P.guru[0];Tt.y=P.guru[1]}
+if(ROLE!=="guru"&&P.guru){Tt.x=P.guru[0];Tt.y=P.guru[1];if(Math.hypot(Tt.x-T.x,Tt.y-T.y)>350){T.x=Tt.x;T.y=Tt.y}}
 if(r.chat&&r.chat.length)addChat(r.chat);chatReady=true;if(r.pm&&r.pm.length)addPM(r.pm);if(r.sg&&r.sg.length)sgProses(r.sg);
 if(r.hapus&&r.hapus.length){const b4=CHAT.length;CHAT=CHAT.filter(m=>r.hapus.indexOf(m.n)<0);if(CHAT.length!==b4)renderChat()}
 {const W=r.warna||{};let ch=false;for(const id in W){const x=S.find(q=>q.id===id&&!q.empty);if(!x||(ME&&id===ME.id&&(cwT||cwP)))continue;if(x.baju!==W[id][0]||x.celana!==W[id][1]){x.baju=W[id][0];x.celana=W[id][1];paintS(x);ch=true}}if(ch)renderRoster()}
@@ -639,7 +670,7 @@ function jawabErr(e){const m=String(e&&e.message||e);if(E("fb"))E("fb").textCont
 function ans(i,btn){document.querySelectorAll("#qa .opt,#qa textarea,#sb").forEach(b=>{b.disabled=true});gt("jawab",ST.q,i).then(r=>{const o=document.querySelectorAll(".opt");if(r.kunci>=0)o[r.kunci].classList.add("right");if(!r.benar)btn.classList.add("wrong");done(r.benar?"Benar!":"Kurang tepat.")}).catch(jawabErr)}
 function sendTulis(){const v=E("ta").value.trim();if(!v){E("fb").textContent="Tulis jawabanmu dulu.";return}document.querySelectorAll("#qa textarea,#sb").forEach(b=>{b.disabled=true});gt("jawabPanjang",ST.q,v).then(()=>{delete DRAFT[ST.sid+":"+(ST.rd||0)+":"+ST.q];done("Jawaban terkirim ke Pak Afif ("+v.length.toLocaleString("id-ID")+" huruf).")}).catch(jawabErr)}
 let lastSid=0;
-async function applyState(){renderWid();if((ST.fase||0)>0)wasRun=true;applyBoard(ST.board);muteUI();kunciUI();
+async function applyState(){ruangUI();renderWid();if((ST.fase||0)>0)wasRun=true;applyBoard(ST.board);muteUI();kunciUI();
 if(mine&&mine.hand&&(ST.fase!==1||ST.sid!==lastSid)){mine.hand=false;drawS(mine)}lastSid=ST.sid;
 if(ST.fase===3&&ST.sv!==SV){try{await loadSoal();SV=ST.sv;SOALERR=""}catch(e){SOALERR=String(e&&e.message||e);netSet("● Soal belum termuat, mencoba lagi...",1)}}
 if(ST.fase!==4)NILAI=null;
@@ -655,7 +686,7 @@ function netSet(t,bad){const e=E("net");if(!e)return;e.textContent=t;e.style.col
 function push(p,reset){if(p)Object.assign(ST,p);const r=!!reset;
 PQ=PQ.then(async()=>{for(let i=0;i<4;i++){try{ST.v=(ST.v||0)+1;await gt("setState",ST,r);netSet("● Terkirim ke siswa");return true}catch(e){netSet("● Gagal kirim ke siswa ("+(e&&e.message||"error")+"), mencoba lagi...",1);await wait(800*(i+1))}}netSet("● GAGAL mengirim ke siswa. Klik Sinkronkan ulang.",1);return false});return PQ}
 function resync(){SV=Date.now();push({sv:SV}).then(ok=>{if(ok)cap("Status dikirim ulang ke semua siswa.")})}
-function view(){const f=ST.fase||1;setPhase(f);$("#panel").style.display=f>=3?"none":"";if(f===1)render1();else if(f===2)render2();qMode()}
+function view(){ruangUI();const f=ST.fase||1;setPhase(f);$("#panel").style.display=f>=3?"none":"";if(f===1)render1();else if(f===2)render2();qMode()}
 function counts(){const c={H:0,I:0,S:0,A:0,n:0,t:0};real().forEach(s=>{c.t++;if(s.st){c[s.st]++;c.n++}});return c}
 function render1(){const sc=E("list")?E("list").scrollTop:0,c=counts();
 panel(`<h2>Absensi kelas</h2><div class="cnt"><span>Hadir ${c.H}</span><span>Izin ${c.I}</span><span>Sakit ${c.S}</span><span>Alpa ${c.A}</span><span>Terdaftar ${c.t}</span></div>
@@ -730,7 +761,7 @@ let END_DELAY=4000,endTimer=0,KICKED=false,SEL=-1,KICKS=[];
 let warn=null,bypass=false,wasFull=false,lastLeave=0,lockSince=0,lockKey="",PANT={},ONL=[];
 const JN={keluar_tab:"keluar tab",keluar_layar_penuh:"keluar layar penuh",layar_penuh_gagal:"layar penuh gagal"};
 function isFull(){try{return !!document.fullscreenElement||matchMedia("(display-mode: fullscreen)").matches||(outerHeight>=screen.height-4&&outerWidth>=screen.width-4)}catch(e){return false}}
-const locked=()=>ROLE==="siswa"&&!KICKED&&!!mine&&LOC==="kelas"&&(ST.fase||0)>=1&&ST.kunci!==false;
+const locked=()=>ROLE==="siswa"&&!KICKED&&!!mine&&(LOC==="kelas"||LOC==="lab")&&(ST.fase||0)>=1&&ST.kunci!==false;
 const lapor=j=>{gt("lapor",j).catch(()=>{})};
 function leave(j){if(!locked()||bypass)return;const n=Date.now();if(n-lastLeave<1500)return;lastLeave=n;warn="Kamu meninggalkan halaman kelas. Kejadian ini dilaporkan ke guru.";lapor(j);kunciUI()}
 function goFull(){warn=null;const d=document.documentElement;if(d.requestFullscreen){d.requestFullscreen().then(()=>{try{navigator.keyboard&&navigator.keyboard.lock&&navigator.keyboard.lock(["Escape"]).catch(()=>{})}catch(e){}}).catch(()=>{})}kunciUI();setTimeout(kunciUI,200)}
@@ -813,12 +844,12 @@ function applyWin(){APPS.forEach(k=>{const w=WIN[k];E("dw"+k).style.display=(w.o
 function placeWin(k){const W=E("dwork").clientWidth,H=E("dwork").clientHeight,w=E("dw"+k),ww=Math.round(k==="g"?Math.min(440,W-110):Math.min(400,Math.max(230,(W-112)/2))),hh=Math.round(Math.max(200,Math.min(430,H-24)));
 const IW=E("dicons").offsetWidth+16,wn=Math.min(ww,Math.max(230,W-IW-10));w.style.width=wn+"px";w.style.height=hh+"px";w.style.left=(k==="q"?IW:k==="c"?Math.max(8,W-wn-16):Math.max(IW,Math.round((W-wn)/2)))+"px";w.style.top=(k==="m"?"40px":"12px");WIN[k].placed=true}
 function showDesk(v){DESK=!!v;E("desk").style.display=v?"flex":"none";if(E("lapbtn"))E("lapbtn").textContent=v?"💻 Minimize laptop":"💻 Buka laptop";if(v)notify(false)}
-function toggleDesk(){if(!ROLE)return;if(!DESK&&LOC!=="kelas"){cap("Laptopmu ada di kelas. Kamu sedang di luar kelas.");return}showDesk(!DESK)}
+function toggleDesk(){if(!ROLE)return;if(!DESK&&LOC!=="kelas"&&LOC!=="lab"){cap("Laptopmu ada di kelas. Kamu sedang di luar kelas.");return}showDesk(!DESK)}
 function openApp(k){showDesk(true);const w=WIN[k];w.open=true;w.min=false;if(!w.placed)placeWin(k);applyWin();front(k);notify(false);if(k==="g")gameMenu();if(k==="t")renderToko();if(k==="p")prestasiRender();if(k==="k")materiRender()}
 function closeApp(k){WIN[k].open=false;if(k==="g")gameStop();applyWin()}
 function minApp(k){WIN[k].min=true;if(k==="g")gameStop();applyWin()}
-function autoQ(k){if(autoKey!==k){autoKey=k;notify(true);if(LOC==="kelas")openApp("q")}}
-function notify(on){const l=LAPS[ROLE==="guru"?-1:(mine?mine.i:-9)];if(l)l.classList.toggle("nt",!!on)}
+function autoQ(k){if(autoKey!==k){autoKey=k;notify(true);if(LOC==="kelas"||LOC==="lab")openApp("q")}}
+function notify(on){const k=ROLE==="guru"?-1:(mine?mine.i:-9);[LAPS,LAPS2].forEach(M=>{const l=M[k];if(l)l.classList.toggle("nt",!!on)})}
 function laptopClick(who){if(ROLE==="siswa"){if(!mine||who!==mine.i){cap("Itu laptop temanmu. Klik laptopmu sendiri.");return}}else if(ROLE==="guru"){if(who!==-1){cap("Itu laptop siswa.");return}}else return;toggleDesk()}
 function dragInit(k){const win=E("dw"+k),h=win.querySelector(".wh");let sx=0,sy=0,ox=0,oy=0,drag=false;
 win.addEventListener("pointerdown",()=>front(k));
@@ -835,7 +866,7 @@ if(ROLE==="guru"){E("dwqb").appendChild(E("qside"));$("#top").classList.add("g")
 E("qside").style.display="";E("dbrand").textContent="💻 "+(ROLE==="guru"?"Laptop Pak Afif":"Laptop "+ME.name);E("lapbtn").style.display="";tickClock();renderChat();E("rside").style.display="flex";renderMusic();renderRoster()}
 function deskTeardown(){gameStop();showDesk(false);APPS.forEach(k=>{WIN[k].open=false;WIN[k].min=false;WIN[k].placed=false;E("dw"+k).style.display="none"});renderTask();
 const put=(id,h)=>h.p.insertBefore(E(id),h.n);put("qside",HOME.q);put("side",HOME.s);put("pin",HOME.pin);E("dwqb").innerHTML="";E("dguru").innerHTML="";E("pin").classList.remove("open");
-$("#top").classList.remove("s","g");E("lapbtn").style.display="none";E("rside").style.display="none";autoKey="";Object.keys(LAPS).forEach(k=>LAPS[k].classList.remove("nt"))}
+$("#top").classList.remove("s","g");E("lapbtn").style.display="none";E("rside").style.display="none";autoKey="";[LAPS,LAPS2].forEach(M=>Object.keys(M).forEach(k=>M[k].classList.remove("nt")))}
 // ---- avatar siswa di sisi kanan + ganti warna pakaian ----
 // ---- gender: boleh dipilih sekali saja (permanen) ----
 const GENDER_NM={L:"Laki-laki",P:"Perempuan"};
@@ -1155,7 +1186,7 @@ const bkey=()=>(ME&&FOOD[ME.id]||"")+(me.sit?"s":"")+Math.round(PROF.saldo||0);
 function kasirZone(){if(ROLE!=="siswa"||LOC!=="luar"||PASS!=="break"||!me.walk)return false;const ly=me.y-LY;return me.x>330&&me.x<510&&ly>436&&ly<466}
 function chairNear(){if(LOC!=="luar"||!me.walk)return null;const ly=me.y-LY;let b=null,bd=40;KURSI.forEach(c=>{const d=Math.hypot(c.x-me.x,c.y-ly);if(d<bd){bd=d;b=c}});return b}
 function duduk(c){me.x=c.x;me.y=LY+c.y;me.a=c.a;me.sit=true;mine.px=me.x;mine.py=me.y;mine.a=c.a;cap("Kamu duduk. Tekan W A S D untuk berdiri.");stuRender();syncTick()}
-function eAksi(){if(LOC==="kelas")return sit();if(ROLE!=="siswa"||!mine||PASS!=="break"||!me.walk)return;if(kasirZone())return bukaKantin();const c=chairNear();if(c)duduk(c);else cap("Tidak ada kursi di dekatmu. Dekati kursi lalu tekan E.")}
+function eAksi(){if(LOC==="kelas"||LOC==="lab")return sit();if(ROLE!=="siswa"||!mine||PASS!=="break"||!me.walk)return;if(kasirZone())return bukaKantin();const c=chairNear();if(c)duduk(c);else cap("Tidak ada kursi di dekatmu. Dekati kursi lalu tekan E.")}
 function updHint(){const h=E("khint");if(!h)return;let t="";
 if(ROLE==="siswa"&&LOC==="luar"&&PASS==="break"&&me.walk){const z=kasirZone();if(z)t="E: beli makanan atau minuman di kasir";else if(me.sit)t="W A S D: berdiri";else if(chairNear())t="E: duduk di kursi";if(!z&&KANT_OPEN)tutupKantin()}
 if(t!==HINT){HINT=t;h.textContent=t;h.style.display=t?"block":"none"}}
