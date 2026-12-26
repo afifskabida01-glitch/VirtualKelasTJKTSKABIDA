@@ -13,10 +13,11 @@ const RIWAYAT_MAKS = 15;
 const WARNA = {
   merah: '#e53935', biru: '#1e88e5', hijau: '#43a047', kuning: '#fdd835', hitam: '#212121',
   putih: '#f5f5f5', ungu: '#8e44ad', emas: '#d4af37', perak: '#b0bec5', pink: '#ec407a',
-  cokelat: '#6d4c41', pirang: '#e6c35c', abu: '#9e9e9e', navy: '#1a237e', oranye: '#fb8c00'
+  cokelat: '#6d4c41', pirang: '#e6c35c', abu: '#9e9e9e', navy: '#1a237e', oranye: '#fb8c00',
+  hijautua: '#1b5e20', krem: '#f1e4c6', maroon: '#800000'
 };
 // tempat pakai (slot) yang boleh dipasang di avatar
-const SLOT_ = ['topi', 'mata', 'rambut', 'atasan', 'jaket', 'gaun', 'sepatu', 'syal'];
+const SLOT_ = ['topi', 'mata', 'rambut', 'atasan', 'jaket', 'gaun', 'sepatu', 'syal', 'hijab', 'bawahan'];
 const WNAT = ['hitam', 'cokelat', 'pirang', 'merah', 'biru', 'ungu', 'pink'];   // pilihan warna rambut
 // h = harga (Rp) termasuk warna pertama (w[0]); cw = tambahan harga per warna lain; t = tempat pakai (slot)
 // g = khusus gender ('L' laki-laki, 'P' perempuan); tanpa g = untuk semua
@@ -25,6 +26,7 @@ const TOKO = {
   topi:           { n: 'Topi',           h: 15000, cw: 3000,  t: 'topi', w: ['merah', 'biru', 'hijau', 'kuning', 'hitam', 'putih', 'ungu'] },
   mahkota:        { n: 'Mahkota',        h: 60000, cw: 10000, t: 'topi', w: ['emas', 'perak', 'pink'] },
   peci:           { n: 'Peci',           h: 20000, cw: 3000,  t: 'topi', g: 'L', w: ['hitam', 'putih', 'merah'] },
+  peci_nu:        { n: 'Peci Logo NU',   h: 35000, cw: 4000,  t: 'topi', g: 'L', w: ['hitam', 'navy', 'hijautua'] },
   pita:           { n: 'Pita Rambut',    h: 10000, cw: 2000,  t: 'topi', g: 'P', w: ['merah', 'pink', 'putih', 'biru', 'kuning'] },
   // kacamata
   kacamata_hitam: { n: 'Kacamata Hitam', h: 20000, cw: 4000,  t: 'mata', w: ['hitam', 'biru', 'merah', 'hijau'] },
@@ -58,7 +60,15 @@ const TOKO = {
   s_hak:          { n: 'Sepatu Hak',     h: 40000, cw: 5000,  t: 'sepatu', g: 'P', w: ['hitam', 'merah', 'pink', 'putih', 'emas'] },
   s_sandal:       { n: 'Sandal',         h: 12000, cw: 3000,  t: 'sepatu', w: ['cokelat', 'hitam', 'biru', 'pink'] },
   // syal
-  y_syal:         { n: 'Syal',           h: 15000, cw: 3000,  t: 'syal', w: ['merah', 'biru', 'hijau', 'kuning', 'ungu', 'pink'] }
+  y_syal:         { n: 'Syal',           h: 15000, cw: 3000,  t: 'syal', w: ['merah', 'biru', 'hijau', 'kuning', 'ungu', 'pink'] },
+  // hijab (perempuan)
+  hj_segi4:       { n: 'Hijab Segi Empat',    h: 30000, cw: 4000, t: 'hijab', g: 'P', w: ['putih', 'hitam', 'navy', 'pink', 'krem', 'hijautua', 'merah', 'ungu', 'maroon'] },
+  hj_instan:      { n: 'Hijab Instan (Bergo)', h: 25000, cw: 3000, t: 'hijab', g: 'P', w: ['putih', 'hitam', 'navy', 'pink', 'krem', 'hijautua', 'merah', 'ungu', 'maroon'] },
+  hj_pashmina:    { n: 'Pashmina',            h: 35000, cw: 4000, t: 'hijab', g: 'P', w: ['krem', 'putih', 'hitam', 'navy', 'pink', 'hijautua', 'maroon', 'ungu', 'abu'] },
+  // sarung dan busana muslim
+  sarung:         { n: 'Sarung',         h: 40000, cw: 5000,  t: 'bawahan', w: ['hijautua', 'navy', 'cokelat', 'hitam', 'maroon', 'biru'] },
+  a_koko:         { n: 'Baju Koko',      h: 35000, cw: 4000,  t: 'atasan', g: 'L', w: ['putih', 'krem', 'hijautua', 'biru', 'hitam'] },
+  g_gamis:        { n: 'Gamis',          h: 70000, cw: 8000,  t: 'gaun', g: 'P', w: ['hitam', 'navy', 'hijautua', 'maroon', 'ungu', 'pink', 'krem'] }
 };
 // menu kantin Bu Siti (harga Rp)
 const KANTIN = {
