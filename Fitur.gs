@@ -66,9 +66,14 @@ function aksiRingan_(m, jenis) {
 function catatGame(token) { const m = need(token, 'siswa'); aksiRingan_(m, 'game'); return true; }
 
 // 5 pertemuan berturut-turut hadir (berdasarkan lembar Absensi)
+// tanggal dari lembar bisa berupa teks atau objek tanggal: samakan menjadi yyyy-MM-dd (WIB)
+function tgl_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, 'Asia/Jakarta', 'yyyy-MM-dd');
+  return String(v || '').slice(0, 10);
+}
 function hadirBeruntun_(id) {
   const v = rows('Absensi'), tgl = [], per = {};
-  v.forEach(r => { const d = String(r[0]); if (tgl.indexOf(d) < 0) tgl.push(d); if (r[1] === id) per[d] = String(r[5]); });
+  v.forEach(r => { const d = tgl_(r[0]); if (tgl.indexOf(d) < 0) tgl.push(d); if (r[1] === id) per[d] = String(r[5]); });
   let best = 0, cur = 0;
   tgl.forEach(d => { if (per[d] === 'H') { cur++; best = Math.max(best, cur); } else cur = 0; });
   return best;
@@ -85,18 +90,32 @@ function prestasiSaya(token) {
     return { pres: p.pres, poin: p.poin, misi: MISI, lencana: LENCANA };
   } finally { lock.releaseLock(); }
 }
-function peringkat(token) {
-  need(token);
-  let r = jget('pg', null);
+// peringkat poin hanya untuk satu kelas: kelas siswa itu sendiri, atau kelas yang sedang berjalan bagi guru
+function peringkat(token, kelas) {
+  const m = need(token);
+  let kls = '';
+  if (m.role === 'siswa') kls = kk(m.kelas);
+  else { const st = sesi(); kls = st.sid ? kk(st.kelas) : kk(kelas || ''); }
+  const key = 'pg_' + kls;
+  let r = jget(key, null);
+  const sl = siswaList();
   if (!r) {
+    const kid = {}, lab = {};
+    sl.forEach(x => { kid[x.id] = kk(x.kelas); lab[x.id] = x.kelas; });
     const v = profSheet_().getDataRange().getValues();
     r = [];
-    for (let i = 1; i < v.length; i++) if (v[i][0] && v[i][0] !== 'guru') r.push({ n: v[i][1], p: Number(v[i][6]) || 0 });
+    for (let i = 1; i < v.length; i++) {
+      const id = v[i][0];
+      if (!id || kid[id] === undefined) continue;          // hanya siswa yang masih terdaftar
+      if (kls && kid[id] !== kls) continue;
+      r.push({ n: v[i][1], p: Number(v[i][6]) || 0, k: lab[id] });
+    }
     r.sort((a, b) => b.p - a.p);
     r = r.slice(0, 10);
-    cache().put('pg', JSON.stringify(r), 30);
+    cache().put(key, JSON.stringify(r), 30);
   }
-  return r;
+  const x = sl.filter(y => kk(y.kelas) === kls)[0];
+  return { kelas: kls ? (x ? x.kelas : kls) : '', list: r };
 }
 
 // ---------- reaksi "paham / belum paham" ----------
@@ -366,13 +385,14 @@ function tugasDaftar(token, materiId) {
 }
 
 // ---------- rekap kelas untuk guru ----------
-function rekapHitung_() {
-  const sis = rows('Siswa'), ab = rows('Absensi'), nl = rows('Nilai');
+// tanggal = 'yyyy-MM-dd' (satu hari saja) atau '' (semua tanggal)
+function rekapHitung_(tanggal) {
+  const sis = rows('Siswa'), ab = rows('Absensi').filter(r => !tanggal || tgl_(r[0]) === tanggal), nl = rows('Nilai').filter(r => !tanggal || tgl_(r[0]) === tanggal);
   const pf = profSheet_().getDataRange().getValues(), tg = sheetTugas_().getDataRange().getValues();
   const pm = {};
   for (let i = 1; i < pf.length; i++) pm[pf[i][0]] = { saldo: Number(pf[i][3]) || 0, poin: Number(pf[i][6]) || 0, bg: ((parseJ_(pf[i][9], {}) || {}).bg || []).length };
   const ak = {};
-  ab.forEach(r => { ak[String(r[0]) + '|' + r[1]] = String(r[5]); });
+  ab.forEach(r => { ak[tgl_(r[0]) + '|' + r[1]] = String(r[5]); });
   const hm = {};
   Object.keys(ak).forEach(k => { const id = k.slice(k.lastIndexOf('|') + 1); hm[id] = hm[id] || { H: 0, I: 0, S: 0, A: 0 }; if (hm[id][ak[k]] !== undefined) hm[id][ak[k]]++; });
   const nm = {};
@@ -386,22 +406,24 @@ function rekapHitung_() {
   out.sort((a, b) => a.kelas.localeCompare(b.kelas) || a.nama.localeCompare(b.nama));
   return out;
 }
-function rekapGuru(token) { need(token, 'guru'); return rekapHitung_(); }
-function rekapTulis_() {
-  const d = rekapHitung_(), ss = SpreadsheetApp.getActive();
+// tanggal tidak diisi = hari ini (WIB); '' = semua tanggal
+function rekapGuru(token, tanggal) { need(token, 'guru'); return rekapHitung_(tanggal === undefined || tanggal === null ? today() : String(tanggal)); }
+function rekapTulis_(tanggal) {
+  if (tanggal === undefined || tanggal === null) tanggal = today();
+  const d = rekapHitung_(String(tanggal)), ss = SpreadsheetApp.getActive();
   let s = ss.getSheetByName('Rekap');
   if (!s) s = ss.insertSheet('Rekap'); else s.clear();
-  const head = ['Nama', 'Kelas', 'Hadir', 'Izin', 'Sakit', 'Alpa', 'Hadir %', 'Ronde soal', 'Rata-rata nilai', 'Saldo (Rp)', 'Poin', 'Tugas', 'Lencana'];
-  const body = d.map(x => [x.nama, x.kelas, x.H, x.I, x.S, x.A, x.hadir, x.ronde, x.rata, x.saldo, x.poin, x.tugas, x.lencana]);
+  const head = ['Tanggal', 'Nama', 'Kelas', 'Hadir', 'Izin', 'Sakit', 'Alpa', 'Hadir %', 'Ronde soal', 'Rata-rata nilai', 'Saldo (Rp)', 'Poin', 'Tugas', 'Lencana'];
+  const body = d.map(x => [tanggal || 'Semua tanggal', x.nama, x.kelas, x.H, x.I, x.S, x.A, x.hadir, x.ronde, x.rata, x.saldo, x.poin, x.tugas, x.lencana]);
   s.getRange(1, 1, 1, head.length).setValues([head]);
   if (body.length) s.getRange(2, 1, body.length, head.length).setValues(body);
   try {
     s.getCharts().forEach(ch => s.removeChart(ch));
-    if (body.length) s.insertChart(s.newChart().setChartType(Charts.ChartType.COLUMN).addRange(s.getRange(1, 9, body.length + 1, 1)).setPosition(2, 15, 0, 0).setOption('title', 'Rata-rata nilai per siswa').build());
+    if (body.length) s.insertChart(s.newChart().setChartType(Charts.ChartType.COLUMN).addRange(s.getRange(1, 10, body.length + 1, 1)).setPosition(2, 15, 0, 0).setOption('title', 'Rata-rata nilai per siswa').build());
   } catch (e) {}
   return body.length;
 }
-function rekapTulis(token) { need(token, 'guru'); return rekapTulis_(); }
+function rekapTulis(token, tanggal) { need(token, 'guru'); return rekapTulis_(tanggal); }
 function buatRekap() {
   const n = rekapTulis_();
   const pesan = 'Rekap dibuat untuk ' + n + ' siswa di lembar "Rekap".';
@@ -460,7 +482,7 @@ function ujianStatus(token) {
 // Siswa hanya boleh memakai HP saat di luar kelas (istirahat atau izin kamar mandi). Guru boleh kapan saja.
 function diLuar_(m, st) {
   if (m.role === 'guru') return true;
-  return istirahatAktif(st) || !!wcAktif(st.sid)[m.id];
+  return istirahatAktif(st) || !!wcAktif(st.sid)[m.id] || st.ruang === 'perpus';   // di perpustakaan siswa boleh memakai HP
 }
 function nomor_() {
   const c = cache(), lock = LockService.getScriptLock();
@@ -486,7 +508,7 @@ function kontakOnline(token) {
   const m = need(token), st = sesi();
   if (!st.sid) return [];
   if (m.role === 'siswa') { wajibKelas(m, st); if (!diLuar_(m, st)) return []; }
-  const c = cache(), brk = istirahatAktif(st), wcm = wcAktif(st.sid), kick = jget('kick_' + st.sid, []);
+  const c = cache(), brk = istirahatAktif(st) || st.ruang === 'perpus', wcm = wcAktif(st.sid), kick = jget('kick_' + st.sid, []);
   const list = dalamKelas(st).filter(x => x.id !== m.id && kick.indexOf(x.id) < 0);
   const ls = c.getAll(list.map(x => 'ls_' + x.id).concat('ls_guru'));
   const out = [];
@@ -561,10 +583,10 @@ function hapusSiswa(token, id, semua) {
   if (!id || id === 'guru') throw new Error('Siswa tidak valid');
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
-  let nama = '';
+  let nama = '', kelasSiswa = '';
   try {
     const s = sh('Siswa'), v = s.getDataRange().getValues();
-    for (let i = 1; i < v.length; i++) if (v[i][0] === id) { nama = String(v[i][1]); s.deleteRow(i + 1); break; }
+    for (let i = 1; i < v.length; i++) if (v[i][0] === id) { nama = String(v[i][1]); kelasSiswa = String(v[i][2]); s.deleteRow(i + 1); break; }
     if (!nama) throw new Error('Siswa tidak ditemukan');
     const ps = profSheet_(), pv = ps.getDataRange().getValues();
     for (let i = pv.length - 1; i >= 1; i--) if (pv[i][0] === id) ps.deleteRow(i + 1);
@@ -574,7 +596,7 @@ function hapusSiswa(token, id, semua) {
     }
   } finally { lock.releaseLock(); }
   const c = cache(), sid = sesi().sid || 0;
-  ['sl', 'pk3', 'pg'].forEach(k => c.remove(k));
+  ['sl', 'pk3', 'pg_', 'pg_' + kk(kelasSiswa)].forEach(k => c.remove(k));
   ['p_', 'ls_', 'bn_', 'fd_', 'trk_', 'wt_'].forEach(p => c.remove(p + id));
   if (sid) {
     ['h_', 'q_', 'wq_', 'kick_'].forEach(p => { const l = jget(p + sid, []); if (l.indexOf(id) >= 0) c.put(p + sid, JSON.stringify(l.filter(x => x !== id)), 21600); });
