@@ -7,7 +7,7 @@
 // supaya tidak ada yang bisa memalsukan token guru.
 
 // Naikkan angka ini setiap Api.gs diperbarui; index.html memeriksanya dan memberi peringatan bila server masih lama.
-const VERSI = 7;
+const VERSI = 8;
 
 const BOLEH = [
   'versi',
