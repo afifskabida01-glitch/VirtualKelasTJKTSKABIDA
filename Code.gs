@@ -342,7 +342,7 @@ function cacheBigDel_(key) {
 }
 
 // Bank soal disimpan di baris 2, dipecah ke kolom A sampai D (satu sel spreadsheet maksimal 50.000 huruf)
-const SOAL_POTONG = 45000, SOAL_KOLOM = 4, SOAL_MAKS = 170000, SOAL_Q_MAKS = 5000, SOAL_O_MAKS = 500;
+const SOAL_POTONG = 45000, SOAL_KOLOM = 4, SOAL_MAKS = 170000, SOAL_Q_MAKS = 5000, SOAL_O_MAKS = 500, SOAL_CT_MAKS = 8000;
 function soalFull() {
   let s = cacheBigGet_('sf');
   if (s === null) {
@@ -357,7 +357,7 @@ function getSoal(token) {
   const m = need(token);
   const j = soalFull();
   if (!j) return '';
-  return JSON.stringify(m.role === 'guru' ? j : j.map(x => ({ tipe: x.tipe, q: x.q, o: x.o })));
+  return JSON.stringify(m.role === 'guru' ? j : j.map(x => ({ tipe: x.tipe, q: x.q, o: x.o, cid: x.cid, ct: x.ct })));
 }
 function simpanSoal(token, json) {
   need(token, 'guru');
@@ -370,6 +370,9 @@ function simpanSoal(token, json) {
     if (!String(x.q).trim()) throw new Error('Ada soal kosong');
     if (x.tipe === 'pg' && (!Array.isArray(x.o) || x.o.length !== 4 || x.a < 0 || x.a > 3)) throw new Error('Pilihan ganda harus 4 pilihan');
     x.q = String(x.q).slice(0, SOAL_Q_MAKS);
+    // soal cerita: cid = kelompok soal, ct = teks cerita (hanya di soal pertama kelompok)
+    x.cid = String(x.cid || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+    if (!x.cid) { delete x.cid; delete x.ct; } else if (x.ct !== undefined) x.ct = String(x.ct).slice(0, SOAL_CT_MAKS); else delete x.ct;
     if (Array.isArray(x.o)) x.o = x.o.map(o => String(o).slice(0, SOAL_O_MAKS));
   });
   j.forEach(x => { x.poin = Math.max(1, Math.min(100, Number(x.poin) || 10)); });
